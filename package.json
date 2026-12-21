@@ -1,6 +1,6 @@
 {
   "name": "drachenflug",
-  "version": "0.1.2",
+  "version": "0.2.0",
   "description": "Drachenflug – NEXUS-Spielwelt: als Glutdrache über ein Alpental fliegen und Feuer speien",
   "scripts": {
     "spiel": "node scripts/spiel-bauen.mjs",

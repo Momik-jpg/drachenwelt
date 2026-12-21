@@ -74,6 +74,10 @@ function updatesEinrichten() {
 }
 
 ipcMain.handle('update-stand', () => updateStand);
+ipcMain.on('gpu-name', (_e, name) => {
+  log.info('WebGL-Grafikkarte:', name);
+  log.info('GPU-Status:', JSON.stringify(app.getGPUFeatureStatus()));
+});
 ipcMain.on('update-installieren', () => autoUpdater.quitAndInstall(false, true));
 ipcMain.on('update-pruefen', () => { if (app.isPackaged) autoUpdater.checkForUpdates().catch(() => {}); });
 

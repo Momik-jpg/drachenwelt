@@ -10,7 +10,14 @@ Wälder abbrennen, Stein zu Magma schmelzen. Läuft komplett offline und aktuali
    nicht signiert ist: **Weitere Informationen → Trotzdem ausführen**.
 3. Installationsordner wählen, fertig. Danach gibt es „Drachenflug“ auf dem Desktop und im Startmenü.
 
-**F11** schaltet Vollbild um. Steuerung steht im Startbildschirm.
+**F11** schaltet Vollbild um, **P** zeigt die Leistung (fps, GPU-Zeit, Auflösung, Grafikkarte).
+Steuerung steht im Startbildschirm.
+
+Die App passt die Auflösung selbst an, damit das Spiel möglichst mit 60 fps läuft (zwischen 50 und 100 %).
+Die Grafikkarte steht auf dem Startbildschirm; steht dort SwiftShader oder „Basic Render“, nutzt Windows
+keine echte Grafikkarte (Grafiktreiber aktualisieren).
+
+Fremd-Bausteine und ihre Lizenzen: [DRITTANBIETER.md](DRITTANBIETER.md). Das Spiel ist nicht mit Unity gebaut.
 
 ## Updates
 

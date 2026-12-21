@@ -46,12 +46,20 @@ const vorher = html;
 html = html.replace(/<link rel="preconnect"[^>]*>\s*/g, '');
 html = html.replace(/<link href="https:\/\/fonts\.googleapis\.com[^>]*>/, '<link href="schrift.css" rel="stylesheet">');
 html = html.replace(/<script type="importmap">[\s\S]*?<\/script>\s*/, '');
-html = html.replace(/<script type="module" src="js\/main\.js"><\/script>/, '<script type="module" src="spiel.js"></script>\n<script src="app-update.js"></script>');
+html = html.replace(/<script type="module" src="js\/main\.js"><\/script>/, '<script type="module" src="spiel.js"></script>\n<script src="app-update.js"></script>\n<script src="app-leistung.js"></script>');
 html = html.replace(/<meta name="claude:search"[^>]*>\s*/, '');
 if (html === vorher || !html.includes('spiel.js') || html.includes('importmap') || html.includes('googleapis')) {
   throw new Error('index.html hat sich verändert: spiel-bauen.mjs anpassen');
 }
 fs.writeFileSync(path.join(ZIEL, 'index.html'), html);
-fs.copyFileSync(path.join(WURZEL, 'app/app-update.js'), path.join(ZIEL, 'app-update.js'));
+for (const d of ['app-update.js', 'app-leistung.js']) fs.copyFileSync(path.join(WURZEL, 'app', d), path.join(ZIEL, d));
+
+// 4) Lizenzen der verwendeten Fremd-Bausteine mitliefern
+const liz = path.join(ZIEL, 'lizenzen');
+fs.mkdirSync(liz, { recursive: true });
+fs.copyFileSync(path.join(WURZEL, 'node_modules/three/LICENSE'), path.join(liz, 'three.js-MIT.txt'));
+fs.copyFileSync(path.join(WURZEL, 'node_modules/@fontsource/cinzel/LICENSE'), path.join(liz, 'Cinzel-OFL.txt'));
+fs.copyFileSync(path.join(WURZEL, 'node_modules/@fontsource/figtree/LICENSE'), path.join(liz, 'Figtree-OFL.txt'));
+fs.copyFileSync(path.join(WURZEL, 'DRITTANBIETER.md'), path.join(liz, 'LIESMICH.md'));
 
 console.log('Spiel gebaut in', path.relative(WURZEL, ZIEL));
