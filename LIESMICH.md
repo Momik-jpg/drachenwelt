@@ -41,3 +41,7 @@ legt ihn mit `latest.yml` als Release `vX.Y.Z` ab. Daraus holen sich die install
 | `build/` | App-Symbol. |
 
 Lokal testen: `npm install`, dann `npm start`. Installer ohne Hochladen: `npm run dist` (auf Windows).
+
+## Lizenz
+
+Nur Spielen erlaubt, alles andere vorbehalten: siehe [LICENSE.md](LICENSE.md).

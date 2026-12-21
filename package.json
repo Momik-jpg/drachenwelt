@@ -13,7 +13,7 @@
     "url": "git+https://github.com/momik-jpg/drachenwelt.git"
   },
   "author": "Momik",
-  "license": "UNLICENSED",
+  "license": "SEE LICENSE IN LICENSE.md",
   "bugs": {
     "url": "https://github.com/momik-jpg/drachenwelt/issues"
   },
@@ -66,7 +66,8 @@
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
       "shortcutName": "Drachenflug",
-      "deleteAppDataOnUninstall": false
+      "deleteAppDataOnUninstall": false,
+      "license": "LICENSE.md"
     },
     "publish": [
       {
