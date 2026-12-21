@@ -5,6 +5,7 @@ import { Bild } from './bild.js';
 import { lodBereit } from './lod.js';
 import { Welt, wasser, WELT } from './welt.js';
 import { Vegetation, wind } from './vegetation.js';
+import { Horizont } from './fernbild.js';
 import { Drache } from './drache.js';
 import { Feuer } from './feuer.js';
 import { Voegel } from './voegel.js';
@@ -126,7 +127,7 @@ function setzeQualitaet() {
 
 // ------------------------------------------------------------ Laden
 const welt = new Welt();
-let veg, drache, feuer, wasserObj, voegel, gestartet = false;
+let veg, horizont, drache, feuer, wasserObj, voegel, gestartet = false;
 
 async function laden() {
   const L = new Lader(65);
@@ -137,7 +138,7 @@ async function laden() {
   $('status').textContent = 'Baue Welt …';
   await new Promise(r => setTimeout(r, 20));
   await lodBereit;
-  veg.bauen();
+  veg.bauen(); veg.fernbilder(renderer); horizont = new Horizont(welt);
   feuer = new Feuer(scene, welt, veg);
   // Splat-Werte für das Feuerraster aus den Bildern lesen
   const sp = await splatLeser();
@@ -247,8 +248,8 @@ function frame(dt) {
   feuer.feuert = feuert;
   feuer.update(dt, zeit, drache, zielPunkt, kamera.position);
   wind.drache.value.set(drache.pos.x, drache.pos.y, drache.pos.z, drache.abwind || 0);
-  veg.update(kamera, zeit, (x, z) => feuer.kohleBei(x, z), qualitaet);
-  welt.update(kamera.position, zeit, qualitaet);
+  veg.update(kamera, zeit, (x, z) => feuer.kohleBei(x, z), qualitaet, horizont);
+  welt.update(kamera.position, zeit, qualitaet, horizont);
   drache.stufe(kamera.position);
   voegel.update(dt, zeit, drache.pos);
   if (wasserObj) wasserObj.update(zeit);
@@ -295,4 +296,4 @@ laden().then(() => {
 }).catch(e => { console.error(e); $('status').textContent = 'Fehler beim Laden: ' + e.message; });
 
 // Testzugang (nur ?test): Schritte ohne Echtzeit
-window.__spiel = { bloom, scene, renderer, composer, frame, ein, get drache() { return drache; }, get feuer() { return feuer; }, kamera, welt, starte: () => { gestartet = true; $('start').classList.add('weg'); $('hud').classList.add('an'); } };
+window.__spiel = { get veg() { return veg; }, get horizont() { return horizont; }, bloom, scene, renderer, composer, frame, ein, get drache() { return drache; }, get feuer() { return feuer; }, kamera, welt, starte: () => { gestartet = true; $('start').classList.add('weg'); $('hud').classList.add('an'); } };

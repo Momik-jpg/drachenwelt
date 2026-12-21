@@ -3,7 +3,9 @@
 import * as THREE from 'three';
 import { MeshoptSimplifier } from './meshopt_simplifier.module.js';
 
-export const lodBereit = MeshoptSimplifier.ready;
+// Falls eine Seite WebAssembly verbietet: ohne Zwischenstufen weiterspielen statt gar nicht laden
+let geht = false;
+export const lodBereit = MeshoptSimplifier.supported ? MeshoptSimplifier.ready.then(() => { geht = true; }, () => {}) : Promise.resolve();
 
 function indexVon(g) {
   if (g.index) return new Uint32Array(g.index.array);
@@ -19,6 +21,7 @@ function positionen(g) {
 // Index auf einen Anteil der Dreiecke vereinfachen (Eckpunkte bleiben dieselben)
 export function vereinfacht(g, anteil, fehler) {
   const idx = indexVon(g);
+  if (!geht) return idx;
   return MeshoptSimplifier.simplify(idx, positionen(g), 3, Math.max(3, Math.floor(idx.length * anteil / 3) * 3), fehler)[0];
 }
 // Nur die benutzten Eckpunkte behalten

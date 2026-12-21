@@ -159,7 +159,7 @@ export class Welt {
     return g;
   }
 
-  update(cam, zeit, qualitaet) {
+  update(cam, zeit, qualitaet, horizont) {
     this.uniforms.uZeit.value = zeit;
     const f = qualitaet ? 1 : 0.6;
     for (const k of this.kacheln) {
@@ -170,6 +170,7 @@ export class Welt {
         if (k.aktiv >= 0) k.stufen[k.aktiv].visible = false;
         k.stufen[s].visible = true; k.aktiv = s;
       }
+      if (horizont) k.stufen[s].visible = !(d > 300 && horizont.verdeckt(k.box ||= k.stufen[0].geometry.boundingBox.clone()));
     }
   }
 }

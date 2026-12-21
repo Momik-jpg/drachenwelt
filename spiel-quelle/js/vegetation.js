@@ -3,6 +3,7 @@
 // Brennende Bäume dunkeln ab und werden am Ende gegen verkohlte Stämme getauscht.
 import * as THREE from 'three';
 import { WELT, N } from './welt.js';
+import { fernbilder } from './fernbild.js';
 import { vereinfacht, alleDreiecke, stufenIndex, kompakt, karten, laub } from './lod.js';
 
 const VOLL = 45;  // m, bis hier das volle Modell
@@ -99,6 +100,21 @@ export class Vegetation {
     return { mat, blatt, g, karten: blatt ? karten(g) : null };
   }
 
+  // Fernbilder der stehenden Bäume (vom vollen Modell fotografiert)
+  fernbilder(renderer) {
+    const namen = Object.keys(this.klassen).filter(k => /^(fichte|kiefer|laubbaum|birke)_\d$/.test(k));
+    const f = this.fern = fernbilder(renderer, namen.map(k => ({ name: k, teile: this.klassen[k].teile.map(t => ({ g: t.geometry, mat: t.material })) })));
+    namen.forEach((k, i) => {
+      const max = this.klassen[k].max, im = new THREE.InstancedMesh(f.karte(i), f.mat, 1);
+      const matrizen = new THREE.InstancedBufferAttribute(new Float32Array(max * 16), 16).setUsage(THREE.DynamicDrawUsage), farben = new THREE.InstancedBufferAttribute(new Float32Array(max * 3).fill(1), 3).setUsage(THREE.DynamicDrawUsage);
+      im.instanceMatrix = matrizen; im.instanceColor = farben; im.count = 0; im.visible = false; im.frustumCulled = false; im.castShadow = false; im.receiveShadow = false; this.scene.add(im);
+      this.klassen[k + '_bild'] = { teile: [im], n: 0, max, matrizen, farben };
+    });
+    this.kBaum.forEach(a => { a[4] ||= null; }); for (let i = 0; i < this.anzahl; i++) this.kBaum[i][4] = this.klassen[this.bKlasse[i] + '_bild'] || null;
+    // ab hier ist ein Baum kleiner als sein Foto: der Wechsel kostet keine Schärfe
+    this.dirty = true;
+  }
+
   bauen() {
     const info = this.welt.info, W = this.welt;
     const arten = info.arten; // birke fichte kiefer laubbaum totholz
@@ -177,7 +193,7 @@ export class Vegetation {
     k.n++;
   }
 
-  update(kamera, zeit, feuerZellen, qualitaet) {
+  update(kamera, zeit, feuerZellen, qualitaet, horizont) {
     const cam = kamera.position;
     wind.zeit.value = zeit;
     this.gras.update(kamera, zeit, qualitaet);
@@ -189,16 +205,17 @@ export class Vegetation {
     for (const k in this.klassen) this.klassen[k].n = 0;
     const m = this.tmpM, q = this.tmpQ, s = this.tmpS, p = this.tmpP, e = this.tmpE, c = this.farbe;
     const F = qualitaet ? 1 : 0.65;
-    const voll2 = (VOLL * F) ** 2, nah2 = (NAH * F) ** 2, weit2 = (WEIT * F) ** 2, fern = qualitaet ? FERN : FERN * 0.7, fern2 = fern ** 2;
+    const voll2 = (VOLL * F) ** 2, nah2 = (NAH * F) ** 2, weit2 = (WEIT * F) ** 2, bild2 = Math.min(420, Math.max(200, innerHeight * 27 / (2 * Math.tan(kamera.fov * Math.PI / 360) * 128) * 1.1)) ** 2, fern = qualitaet ? FERN : FERN * 0.7, fern2 = fern ** 2;
     // Sichtpyramide mit etwas Rand (deckt die Bewegung bis zur nächsten Sortierung ab)
     const sk = this.sichtKam; sk.position.copy(cam); sk.quaternion.copy(kamera.quaternion);
     sk.fov = Math.min(150, kamera.fov + 7); sk.aspect = kamera.aspect * 1.08; sk.near = 0.1; sk.far = fern + 60; sk.updateProjectionMatrix(); sk.updateMatrixWorld();
     this.sicht.setFromProjectionMatrix(m.multiplyMatrices(sk.projectionMatrix, sk.matrixWorldInverse));
-    const da = [];
+    const da = []; this.weg = 0; if (horizont) horizont.setze(cam);
     for (const z of this.zellen) {
       z.d = Math.hypot(Math.max(z.box.min.x - cam.x, 0, cam.x - z.box.max.x), Math.max(z.box.min.z - cam.z, 0, cam.z - z.box.max.z));
       if (z.d > fern) continue;
       if (z.d > 60 && !this.sicht.intersectsBox(z.box)) continue;     // ganz nahe immer: ihre Schatten fallen ins Bild
+      if (z.d > 60 && horizont && horizont.verdeckt(z.box)) { this.weg++; continue; }   // ganz hinter einem Hügel
       da.push(z);
     }
     da.sort((a, b) => a.d - b.d);      // von vorne nach hinten: verdeckte Pixel werden gar nicht erst gerechnet
@@ -207,7 +224,7 @@ export class Vegetation {
       const dx = this.bx[i] - cam.x, dz = this.bz[i] - cam.z, d2 = dx * dx + dz * dz;
       if (d2 > fern2) continue;
       const z = this.zustand[i], kl = z === 2 ? this.kKohle[i] : this.kBaum[i];
-      const name = kl[d2 > weit2 ? 3 : d2 > nah2 ? 2 : d2 > voll2 ? 1 : 0];
+      const name = d2 > bild2 && kl[4] ? kl[4] : kl[d2 > weit2 ? 3 : d2 > nah2 ? 2 : d2 > voll2 ? 1 : 0];
       if (z === 1) {
         // brennende Bäume neigen sich leicht und werden dunkel
         this.brennt++;
