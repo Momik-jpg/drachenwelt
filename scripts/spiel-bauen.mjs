@@ -46,13 +46,13 @@ const vorher = html;
 html = html.replace(/<link rel="preconnect"[^>]*>\s*/g, '');
 html = html.replace(/<link href="https:\/\/fonts\.googleapis\.com[^>]*>/, '<link href="schrift.css" rel="stylesheet">');
 html = html.replace(/<script type="importmap">[\s\S]*?<\/script>\s*/, '');
-html = html.replace(/<script type="module" src="js\/main\.js"><\/script>/, '<script type="module" src="spiel.js"></script>\n<script src="app-update.js"></script>\n<script src="app-leistung.js"></script>');
+html = html.replace(/<script type="module" src="js\/main\.js"><\/script>/, '<script type="module" src="spiel.js"></script>\n<script src="app-update.js"></script>\n<script src="app-leistung.js"></script>\n<script src="app-unity.js"></script>');
 html = html.replace(/<meta name="claude:search"[^>]*>\s*/, '');
 if (html === vorher || !html.includes('spiel.js') || html.includes('importmap') || html.includes('googleapis')) {
   throw new Error('index.html hat sich verändert: spiel-bauen.mjs anpassen');
 }
 fs.writeFileSync(path.join(ZIEL, 'index.html'), html);
-for (const d of ['app-update.js', 'app-leistung.js']) fs.copyFileSync(path.join(WURZEL, 'app', d), path.join(ZIEL, d));
+for (const d of ['app-update.js', 'app-leistung.js', 'app-unity.js']) fs.copyFileSync(path.join(WURZEL, 'app', d), path.join(ZIEL, d));
 
 // 4) Lizenzen der verwendeten Fremd-Bausteine mitliefern
 const liz = path.join(ZIEL, 'lizenzen');

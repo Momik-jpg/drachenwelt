@@ -1,0 +1,40 @@
+name: Unity-Version veröffentlichen
+
+# Die Unity-Version (Windows-Build) liegt in Teilen auf dem Zweig "unity-build".
+# Dieser Workflow setzt sie zusammen und legt sie als Vorabversion unity-vX.Y.Z ab.
+# Die App lädt sie von dort (Vorabversionen stören das App-Update nicht).
+on:
+  push:
+    branches: [unity-build]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  unity:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: unity-build
+      - name: Teile zusammensetzen und prüfen
+        id: zip
+        run: |
+          V=$(cat unity/version.txt | tr -d ' \n\r')
+          echo "version=$V" >> "$GITHUB_OUTPUT"
+          cat unity/Drachenflug-Unity.zip.part* > "Drachenflug-Unity-$V.zip"
+          echo "$(cat unity/sha256.txt | tr -d ' \n\r')  Drachenflug-Unity-$V.zip" | sha256sum -c -
+          ls -la "Drachenflug-Unity-$V.zip"
+      - name: Vorabversion anlegen
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          V=${{ steps.zip.outputs.version }}
+          if gh release view "unity-v$V" >/dev/null 2>&1; then
+            gh release upload "unity-v$V" "Drachenflug-Unity-$V.zip" --clobber
+          else
+            gh release create "unity-v$V" "Drachenflug-Unity-$V.zip" --prerelease --target unity-build \
+              --title "Drachenflug Unity $V" \
+              --notes "Unity-Version (volle Leistung). Wird von der Drachenflug-App über den Knopf „Unity-Version“ geladen und gestartet."
+          fi

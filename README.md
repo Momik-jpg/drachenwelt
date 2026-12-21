@@ -17,7 +17,15 @@ Die App passt die Auflösung selbst an, damit das Spiel möglichst mit 60 fps l�
 Die Grafikkarte steht auf dem Startbildschirm; steht dort SwiftShader oder „Basic Render“, nutzt Windows
 keine echte Grafikkarte (Grafiktreiber aktualisieren).
 
-Fremd-Bausteine und ihre Lizenzen: [DRITTANBIETER.md](DRITTANBIETER.md). Das Spiel ist nicht mit Unity gebaut.
+Fremd-Bausteine und ihre Lizenzen: [DRITTANBIETER.md](DRITTANBIETER.md).
+
+## Unity-Version (volle Leistung)
+
+Auf dem Startbild lädt der Knopf „Unity-Version (volle Leistung)“ die native Unity-Fassung (einmalig rund 190 MB)
+und startet sie. Sie läuft direkt auf der Grafikkarte statt im Browser-Kern. Inhalt: Meilenstein 1 aus dem
+Drachen-Masterplan (Basaltklippe, See, Steinplatte, Horst). Steuerung: WASD, Maus, Leertaste springen/steigen,
+Strg sinken, Shift beschleunigen, linke Maus Biss, rechte Maus Feuerstoss, F Landeanflug, E Feueratem halten,
+Esc Menü (dort auch Tasten belegen). Neue Unity-Fassungen lädt die App selbst nach.
 
 ## Updates
 

@@ -10,5 +10,10 @@ hier mitgeliefert werden:
 | Chromium | diverse, siehe LICENSES.chromium.html im Programmordner | Browser-Kern von Electron |
 | electron-updater | MIT | automatische Updates |
 | Cinzel, Figtree (Schriften) | SIL Open Font License 1.1 | Schrift |
+| extract-zip | BSD-2-Clause | Entpacken der Unity-Version |
 
-Das Spiel ist **nicht** mit Unity oder Unreal gebaut; es braucht deshalb keinen Unity- oder Unreal-Hinweis.
+## Unity-Version
+
+Seit Version 0.3.0 kann die App zusätzlich die **Unity-Version** laden (Knopf „Unity-Version (volle Leistung)“).
+Diese ist mit der Unity Engine gebaut (Unity Personal, © Unity Technologies) und zeigt beim Start den
+Unity-Startbildschirm. Die Web-Version (three.js) ist nicht mit Unity oder Unreal gebaut.

@@ -4,6 +4,7 @@ const path = require('node:path');
 const { pathToFileURL } = require('node:url');
 const log = require('electron-log/main');
 const { autoUpdater } = require('electron-updater');
+const unity = require('./unity');
 
 const SPIEL = path.join(__dirname, '..', 'spiel');
 
@@ -74,6 +75,13 @@ function updatesEinrichten() {
 }
 
 ipcMain.handle('update-stand', () => updateStand);
+ipcMain.handle('unity-stand', () => unity.stand());
+ipcMain.handle('unity-starten', async () => {
+  try {
+    await unity.starten(fenster, (f) => fenster && !fenster.isDestroyed() && fenster.webContents.send('unity-fortschritt', f));
+    return { ok: true };
+  } catch (e) { log.warn('Unity', e); return { ok: false, fehler: e.message }; }
+});
 ipcMain.on('gpu-name', (_e, name) => {
   log.info('WebGL-Grafikkarte:', name);
   log.info('GPU-Status:', JSON.stringify(app.getGPUFeatureStatus()));
