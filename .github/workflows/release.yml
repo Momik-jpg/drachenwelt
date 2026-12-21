@@ -39,7 +39,7 @@ jobs:
         shell: bash
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: gh release create "${{ steps.tag.outputs.version }}" --title "Drachenflug ${{ steps.tag.outputs.version }}" --notes "Neue Version. Installierte Apps laden das Update selbst; neu installieren mit Drachenflug-Setup-*.exe."
+        run: gh release create "${{ steps.tag.outputs.version }}" --draft --title "Drachenflug ${{ steps.tag.outputs.version }}" --notes "Neue Version. Installierte Apps laden das Update selbst; neu installieren mit Drachenflug-Setup-*.exe."
       - name: Doppelte Releases ohne Installer aufräumen
         shell: bash
         env:
@@ -55,6 +55,12 @@ jobs:
         run: npm run release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Release veröffentlichen (erst jetzt sehen die Apps das Update)
+        if: steps.tag.outputs.neu == 'true'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release edit "${{ steps.tag.outputs.version }}" --draft=false --latest
       - uses: actions/upload-artifact@v4
         if: steps.tag.outputs.neu == 'true'
         with:
