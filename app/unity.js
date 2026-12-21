@@ -16,17 +16,42 @@ function installiert() {
   try { return JSON.parse(fs.readFileSync(path.join(ORDNER(), 'installiert.json'), 'utf8')); } catch (_) { return null; }
 }
 
+// Zuerst die kleine Zeigerdatei auf dem Zweig unity-build (kein API-Limit), sonst die Release-Liste der API.
 async function neueste() {
-  const r = await net.fetch(`https://api.github.com/repos/${REPO}/releases?per_page=30`, { headers: { Accept: 'application/vnd.github+json' } });
+  const roh = `https://raw.githubusercontent.com/${REPO}/unity-build/unity`;
+  try {
+    const [v, h] = await Promise.all(['version.txt', 'sha256.txt'].map(async (n) => {
+      const r = await net.fetch(`${roh}/${n}?t=${Date.now()}`, { cache: 'no-store' });
+      if (!r.ok) throw new Error(n + ' ' + r.status);
+      return (await r.text()).trim();
+    }));
+    if (/^\d+\.\d+\.\d+$/.test(v)) {
+      const url = `https://github.com/${REPO}/releases/download/unity-v${v}/Drachenflug-Unity-${v}.zip`;
+      log.info('Unity-Version laut Zeiger', v);
+      return { version: v, url, groesse: await groesse(v), sha256: /^[0-9a-f]{64}$/.test(h) ? h : '' };
+    }
+  } catch (e) { log.warn('Unity-Zeiger nicht lesbar', e.message); }
+  const r = await net.fetch(`https://api.github.com/repos/${REPO}/releases?per_page=30`, { cache: 'no-store', headers: { Accept: 'application/vnd.github+json' } });
   if (!r.ok) throw new Error('GitHub antwortet ' + r.status);
   const liste = await r.json();
-  for (const rel of liste) {
+  log.info('Releases gefunden', Array.isArray(liste) ? liste.map((x) => x.tag_name).join(',') : typeof liste);
+  for (const rel of Array.isArray(liste) ? liste : []) {
     if (!String(rel.tag_name).startsWith('unity-v') || rel.draft) continue;
     const zip = (rel.assets || []).find((a) => a.name.endsWith('.zip'));
     if (!zip) continue;
     return { version: rel.tag_name.slice(7), url: zip.browser_download_url, groesse: zip.size, sha256: (zip.digest || '').replace(/^sha256:/, '') };
   }
   return null;
+}
+
+// Grösse aus der API (nur für die Anzeige); scheitert sie, bleibt sie 0
+async function groesse(v) {
+  try {
+    const r = await net.fetch(`https://api.github.com/repos/${REPO}/releases/tags/unity-v${v}`, { cache: 'no-store', headers: { Accept: 'application/vnd.github+json' } });
+    if (!r.ok) return 0;
+    const z = ((await r.json()).assets || []).find((a) => a.name.endsWith('.zip'));
+    return z ? z.size : 0;
+  } catch (_) { return 0; }
 }
 
 async function stand() {

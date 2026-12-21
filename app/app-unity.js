@@ -17,10 +17,10 @@
   los.textContent = 'Web-Version spielen';
   los.style.cssText += ';background:#ffffff22;color:#f3ead8;font-size:15px;padding:10px 26px;min-height:40px';
 
-  const mb = (b) => Math.round(b / 1048576) + ' MB';
+  const mb = (b) => (b ? Math.round(b / 1048576) : 190) + ' MB';
   function zeigeStand(s) {
     if (!s.windows) { info.textContent = 'Die Unity-Version gibt es nur unter Windows.'; return; }
-    if (!s.neu && !s.installiert) { info.textContent = s.fehler ? 'Unity-Version nicht erreichbar (offline?)' : 'Unity-Version kommt bald.'; return; }
+    if (!s.neu && !s.installiert) { info.textContent = s.fehler ? 'Unity-Version nicht erreichbar: ' + s.fehler : 'Keine Unity-Version gefunden.'; return; }
     knopf.disabled = false;
     if (s.installiert && s.aktuell) info.textContent = 'Version ' + s.installiert + ' installiert';
     else if (s.installiert) info.textContent = 'Update ' + s.neu + ' wird beim Start geladen (' + mb(s.groesse) + ')';
