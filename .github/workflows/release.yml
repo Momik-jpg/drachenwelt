@@ -34,6 +34,20 @@ jobs:
             git tag "$V" && git push origin "$V"
             echo "neu=true" >> "$GITHUB_OUTPUT"
           fi
+      - name: Release anlegen (verhindert doppelte Releases beim parallelen Hochladen)
+        if: steps.tag.outputs.neu == 'true'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release create "${{ steps.tag.outputs.version }}" --title "Drachenflug ${{ steps.tag.outputs.version }}" --notes "Neue Version. Installierte Apps laden das Update selbst; neu installieren mit Drachenflug-Setup-*.exe."
+      - name: Doppelte Releases ohne Installer aufräumen
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh api "repos/${{ github.repository }}/releases?per_page=100" \
+            --jq '.[] | select(([.assets[].name] | map(endswith(".exe")) | any) | not) | select(.assets | length > 0) | .id' |
+          while read -r id; do echo "lösche Release $id"; gh api -X DELETE "repos/${{ github.repository }}/releases/$id"; done
       - run: npm ci
         if: steps.tag.outputs.neu == 'true'
       - name: Installer bauen und als Release hochladen
