@@ -1,0 +1,81 @@
+{
+  "name": "drachenflug",
+  "version": "0.1.0",
+  "description": "Drachenflug – NEXUS-Spielwelt: als Glutdrache über ein Alpental fliegen und Feuer speien",
+  "scripts": {
+    "spiel": "node scripts/spiel-bauen.mjs",
+    "start": "npm run spiel && electron .",
+    "dist": "npm run spiel && electron-builder --win --publish never",
+    "release": "npm run spiel && electron-builder --win --publish always"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/momik-jpg/drachenwelt.git"
+  },
+  "author": "Momik",
+  "license": "UNLICENSED",
+  "bugs": {
+    "url": "https://github.com/momik-jpg/drachenwelt/issues"
+  },
+  "homepage": "https://github.com/momik-jpg/drachenwelt#readme",
+  "devDependencies": {
+    "@fontsource/cinzel": "^5.3.1",
+    "@fontsource/figtree": "^5.3.1",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "esbuild": "^0.28.2",
+    "three": "^0.170.0"
+  },
+  "dependencies": {
+    "electron-log": "^5.4.4",
+    "electron-updater": "^6.8.11"
+  },
+  "productName": "Drachenflug",
+  "private": true,
+  "build": {
+    "appId": "ch.momik.drachenflug",
+    "productName": "Drachenflug",
+    "copyright": "Momik",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "app/**",
+      "spiel/**",
+      "package.json",
+      "!spiel-quelle/**"
+    ],
+    "asar": true,
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.png",
+      "artifactName": "Drachenflug-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Drachenflug",
+      "deleteAppDataOnUninstall": false
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "Momik-jpg",
+        "repo": "drachenwelt",
+        "releaseType": "release"
+      }
+    ]
+  },
+  "main": "app/main.js"
+}
