@@ -27,9 +27,9 @@ scripts/update-veroeffentlichen.sh minor    # 0.1.x -> 0.2.0
 ```
 
 Das Skript holt die aktuelle Browser-Version aus `/mnt/project-files/drachenwelt/site`
-(oder einem anderen Ordner als 2. Argument) nach `spiel-quelle/`, erhöht die Version, erstellt ein Tag
-`vX.Y.Z` und pusht. GitHub Actions (`.github/workflows/release.yml`) baut auf Windows den Installer und
-legt ihn mit `latest.yml` als Release ab. Daraus holen sich die installierten Apps das Update.
+(oder einem anderen Ordner als 2. Argument) nach `spiel-quelle/`, erhöht die Version und pusht nach `main`.
+Sobald sich die Version in `package.json` ändert, baut GitHub Actions (`.github/workflows/release.yml`) baut auf Windows den Installer und
+legt ihn mit `latest.yml` als Release `vX.Y.Z` ab. Daraus holen sich die installierten Apps das Update.
 
 ## Aufbau
 

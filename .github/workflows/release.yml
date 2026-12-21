@@ -1,8 +1,11 @@
 name: Windows-App bauen und veröffentlichen
 
+# Läuft, sobald auf main die Versionsnummer in package.json geändert wird.
+# electron-builder legt dabei das Release mit Tag vX.Y.Z selbst an.
 on:
   push:
-    tags: ['v*']
+    branches: [main]
+    paths: ['package.json']
   workflow_dispatch:
 
 permissions:

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Neue Spielversion als App-Update veröffentlichen:
 #   scripts/update-veroeffentlichen.sh [patch|minor|major] [Quelle]
-# Holt die aktuelle Browser-Version des Spiels, erhöht die Versionsnummer, erstellt Tag und pusht.
+# Holt die aktuelle Browser-Version des Spiels, erhöht die Versionsnummer, pusht nach main.
 # GitHub Actions baut daraus den Windows-Installer; installierte Apps holen sich das Update selbst.
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -15,6 +15,5 @@ npm run spiel >/dev/null   # prüft, dass sich das Spiel noch bauen lässt
 VERSION=$(npm version "$STUFE" --no-git-tag-version)
 git add -A
 git commit -m "Spiel-Update ${VERSION}"
-git tag "$VERSION"
-git push origin HEAD "$VERSION"
+git push origin HEAD:main
 echo "Veröffentlicht: $VERSION (Installer erscheint in ein paar Minuten unter Releases)"
