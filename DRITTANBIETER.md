@@ -6,6 +6,7 @@ hier mitgeliefert werden:
 | Baustein | Lizenz | Zweck |
 |---|---|---|
 | three.js 0.170 | MIT, © 2010–2024 three.js authors | 3D-Darstellung |
+| meshoptimizer 0.22 (Simplifier) | MIT, © 2016–2024 Arseny Kapoulkine | Detailstufen der Modelle |
 | Electron | MIT, © Electron contributors (LICENSE.electron.txt im Programmordner) | App-Hülle |
 | Chromium | diverse, siehe LICENSES.chromium.html im Programmordner | Browser-Kern von Electron |
 | electron-updater | MIT | automatische Updates |

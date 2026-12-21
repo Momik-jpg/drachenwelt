@@ -1,10 +1,8 @@
 // Drachenflug Testwelt: Start, Laden, Himmel/Licht, Eingabe, Kamera, Spielschleife.
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
-import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
-import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
-import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import { Bild } from './bild.js';
+import { lodBereit } from './lod.js';
 import { Welt, wasser, WELT } from './welt.js';
 import { Vegetation, wind } from './vegetation.js';
 import { Drache } from './drache.js';
@@ -58,7 +56,7 @@ function himmelMesh(r) {
         #include <colorspace_fragment>
       }`,
   }));
-  m.frustumCulled = false; m.renderOrder = -10;
+  m.frustumCulled = false; m.renderOrder = 10;   // nach dem Gelände: nur wo wirklich Himmel zu sehen ist
   return m;
 }
 const himmel = himmelMesh(4000); scene.add(himmel);
@@ -77,12 +75,7 @@ scene.environment = pmrem.fromScene(envSzene, 0, 1, 1000).texture;
 scene.environmentIntensity = 0.6;
 
 // eigenes Bildziel mit 4x MSAA (Kantenglättung), bei 'schnell' ohne
-const rtZiel = new THREE.WebGLRenderTarget(innerWidth, innerHeight, { type: THREE.HalfFloatType, samples: 4 });
-const composer = new EffectComposer(renderer, rtZiel);
-composer.addPass(new RenderPass(scene, kamera));
-const bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), 0.45, 0.45, 1.8);
-composer.addPass(bloom);
-composer.addPass(new OutputPass());
+const composer = new Bild(renderer, scene, kamera), bloom = composer.bloom;
 
 addEventListener('resize', () => {
   kamera.aspect = innerWidth / innerHeight; kamera.updateProjectionMatrix();
@@ -95,6 +88,7 @@ addEventListener('keydown', e => {
   if (['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.code)) e.preventDefault();
   ein.tasten[e.code] = true;
   if (e.code === 'KeyQ') { qualitaet = !qualitaet; setzeQualitaet(); meldung(qualitaet ? 'Grafik: hoch' : 'Grafik: schnell'); }
+  if (e.code === 'KeyU') { composer.auto = !composer.auto; meldung(composer.auto ? 'Auflösung: automatisch' : 'Auflösung: immer 100 %'); }
   if (e.code === 'KeyH') $('hilfe').classList.toggle('an');
   if (e.code === 'KeyR' && feuer) { feuer.zuruecksetzen(); meldung('Welt gelöscht, alles wächst nach'); }
 });
@@ -125,11 +119,8 @@ function meldung(t) { const m = $('meldung'); m.textContent = t; m.style.opacity
 
 let qualitaet = true;
 function setzeQualitaet() {
-  renderer.setPixelRatio(qualitaet ? 1 : 0.75);
-  composer.renderTarget1.samples = composer.renderTarget2.samples = qualitaet ? 4 : 0;
+  composer.setGlaettung(qualitaet ? 4 : 0);
   renderer.shadowMap.enabled = qualitaet; sonnenLicht.castShadow = qualitaet;
-  bloom.enabled = true;
-  composer.setSize(innerWidth, innerHeight);
   scene.traverse(o => { if (o.material) { const ms = Array.isArray(o.material) ? o.material : [o.material]; ms.forEach(m => m.needsUpdate = true); } });
 }
 
@@ -145,6 +136,7 @@ async function laden() {
   const [, drGltf] = await Promise.all([veg.laden('assets/models/', L), L.gltf('assets/models/drache.glb')]);
   $('status').textContent = 'Baue Welt …';
   await new Promise(r => setTimeout(r, 20));
+  await lodBereit;
   veg.bauen();
   feuer = new Feuer(scene, welt, veg);
   // Splat-Werte für das Feuerraster aus den Bildern lesen
@@ -162,8 +154,11 @@ async function laden() {
   drache.yaw = Math.atan2(1000 - f.x, 1000 - f.z) + 0.6; drache.pitch = -0.08; drache.tempo = 26;
   kamYaw = drache.yaw;
   karteVorbereiten();
-  // Shader vorkompilieren
-  renderer.compile(scene, kamera);
+  // Shader vorkompilieren: einmal mit Feuerlichtern, einmal ohne (gerechnet werden sie nur, wenn es brennt)
+  renderer.setRenderTarget(composer.ziel);
+  feuer.lichterAn(true); renderer.compile(scene, kamera);
+  feuer.lichterAn(false); renderer.compile(scene, kamera);
+  renderer.setRenderTarget(null);
   $('status').textContent = 'Bereit. Klick auf Spielen, dann ins Bild klicken für Maussteuerung.';
   $('los').disabled = false;
   $('los').focus();
@@ -254,6 +249,7 @@ function frame(dt) {
   wind.drache.value.set(drache.pos.x, drache.pos.y, drache.pos.z, drache.abwind || 0);
   veg.update(kamera, zeit, (x, z) => feuer.kohleBei(x, z), qualitaet);
   welt.update(kamera.position, zeit, qualitaet);
+  drache.stufe(kamera.position);
   voegel.update(dt, zeit, drache.pos);
   if (wasserObj) wasserObj.update(zeit);
   // Schatten folgen dem Drachen
@@ -263,32 +259,25 @@ function frame(dt) {
   // Rauch dämpft das Licht leicht
   feuer.rauchP.uni.uLicht.value.setRGB(1, 0.97, 0.93);
   himmel.position.copy(kamera.position);
-  autoQualitaet(dt);
-  if (!window.__ohneBild) composer.render(dt);
+  if (!window.__ohneBild) composer.render();
   hud(dt);
 }
 
-// läuft es zu langsam, schaltet die Grafik einmal selbst auf schnell
-let langsam = 0, autoGeschaltet = false;
-function autoQualitaet(dt) {
-  if (autoGeschaltet || TEST || !gestartet) return;
-  langsam = dt > 1 / 28 ? langsam + dt : Math.max(0, langsam - dt * 0.5);
-  if (langsam > 4) { autoGeschaltet = true; if (qualitaet) { qualitaet = false; setzeQualitaet(); meldung('Grafik auf schnell gestellt (Q für hoch)'); } }
-}
-
+let karteZeit = -1;
 function hud(dt) {
   fpsZ += dt; fpsN++;
-  if (fpsZ > 0.5) { fps = fpsN / fpsZ; fpsZ = 0; fpsN = 0; }
+  if (fpsZ > 0.5) { fps = TEST ? fpsN / fpsZ : 1000 / composer.bildMs; fpsZ = 0; fpsN = 0; }   // echte Bilddauer: dt ist auf 1/20 s begrenzt
   const d = drache, gh = welt.hoehe(d.pos.x, d.pos.z);
-  $('werte').textContent = `${d.boden ? 'am Boden' : 'fliegt'} · ${(d.tempo * 3.6).toFixed(0)} km/h · ${(d.pos.y - gh).toFixed(0)} m über Grund · ${feuer.brennendeBaeume.size} Bäume brennen · ${fps.toFixed(0)} fps`;
+  $('werte').textContent = `${d.boden ? 'am Boden' : 'fliegt'} · ${(d.tempo * 3.6).toFixed(0)} km/h · ${(d.pos.y - gh).toFixed(0)} m über Grund · ${feuer.brennendeBaeume.size} Bäume brennen · ${fps.toFixed(0)} fps · Bild ${Math.round(composer.skala * 100)} %`;
   const h = feuer.atemHitze;
   $('hitzebar').style.width = (h * 100).toFixed(0) + '%';
   $('hitzetext').textContent = h > 0.85 ? 'Blaues Feuer! Schmilzt Stein' : h > 0.55 ? 'Weissglut' : h > 0.01 ? 'Feueratem: halten für mehr Hitze' : 'Feueratem bereit (linke Maus oder F)';
-  if ((zeit * 10 | 0) % 2 === 0) karteZeichnen();
+  if (gestartet && zeit - karteZeit > 0.09) { karteZeit = zeit; karteZeichnen(); }
 }
 
 function schleife() {
-  const dt = Math.min(uhr.getDelta(), 1 / 20);
+  const echt = uhr.getDelta(), dt = Math.min(echt, 1 / 20);
+  if (gestartet) composer.regeln(echt);
   frame(dt);
   requestAnimationFrame(schleife);
 }

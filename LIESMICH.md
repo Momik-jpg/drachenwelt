@@ -10,7 +10,8 @@ Wälder abbrennen, Stein zu Magma schmelzen. Läuft komplett offline und aktuali
    nicht signiert ist: **Weitere Informationen → Trotzdem ausführen**.
 3. Installationsordner wählen, fertig. Danach gibt es „Drachenflug“ auf dem Desktop und im Startmenü.
 
-**F11** schaltet Vollbild um, **P** zeigt die Leistung (fps, GPU-Zeit, Auflösung, Grafikkarte).
+**F11** schaltet Vollbild um, **P** zeigt die Leistung (fps, GPU-Zeit, Auflösung, Grafikkarte),
+**U** schaltet die automatische Auflösung um (automatisch / immer 100 %).
 Steuerung steht im Startbildschirm.
 
 Die App passt die Auflösung selbst an, damit das Spiel möglichst mit 60 fps läuft (zwischen 50 und 100 %).

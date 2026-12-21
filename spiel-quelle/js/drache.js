@@ -1,6 +1,7 @@
 // Glutdrache: Flugsteuerung, Landen/Laufen, Animationen aus dem GLB, Maulposition für den Feueratem.
 import * as THREE from 'three';
 import { WELT } from './welt.js';
+import { vereinfacht, alleDreiecke, stufenIndex } from './lod.js';
 
 const SKALA = 8; // Modell ist 2 m lang -> 16 m Drache
 export const KIEFER = { winkel: 0.38 };
@@ -30,6 +31,21 @@ export class Drache {
     this.hals = ['hals1', 'hals2', 'hals3', 'kopf'].map(n => kn[n]).filter(Boolean);
     this.schwanz = ['schwanz1', 'schwanz2', 'schwanz3', 'schwanz4', 'schwanz5', 'schwanz6', 'schwanz7'].map(n => kn[n]).filter(Boolean);
     this.maulLokal();
+    // Detailstufen: das volle Netz (210'000 Dreiecke) nur ganz nah, der Schatten braucht viel weniger
+    this.lod = [];
+    m.traverse(o => {
+      if (!o.isSkinnedMesh) return;
+      const g = o.geometry, st = stufenIndex(g, [alleDreiecke(g), vereinfacht(g, 0.45, 0.002), vereinfacht(g, 0.2, 0.004), vereinfacht(g, 0.1, 0.01)]);
+      const l = { g, st, n: 0 }; this.lod.push(l);
+      const setze = (i) => g.setDrawRange(st[i][0], st[i][1]);
+      setze(0);
+      o.onBeforeShadow = () => setze(3); o.onAfterShadow = () => setze(l.n);
+      l.setze = (i) => { l.n = i; setze(i); };
+    });
+  }
+  stufe(kamera) {
+    const d = kamera.distanceTo(this.pos), i = d < 26 ? 0 : d < 60 ? 1 : 2;
+    for (const l of this.lod) if (l.n !== i) l.setze(i);
   }
 
   // Maul = vorderste Vertices, die am Kopf/Kiefer hängen (in Kopf-Knochen-Raum)

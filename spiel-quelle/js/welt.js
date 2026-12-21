@@ -94,7 +94,7 @@ export class Welt {
       uSplat0: { value: this.splat0 }, uSplat1: { value: this.splat1 }, uNW: { value: this.normalW },
       uFarbe: { value: this.farbe }, uAlb: { value: this.alb }, uNrm: { value: this.nrm },
       uFeuer: { value: feuer.texZustand }, uFluss: { value: feuer.texFluss }, uZeit: { value: 0 },
-      uWasser: { value: this.wasser },
+      uWasser: { value: this.wasser }, uFeuerDa: feuer.spuren,
     };
     mat.onBeforeCompile = (s) => {
       Object.assign(s.uniforms, U);
@@ -164,6 +164,7 @@ export class Welt {
     const f = qualitaet ? 1 : 0.6;
     for (const k of this.kacheln) {
       const d = Math.hypot(cam.x - k.mitte.x, (cam.y - k.mitte.y) * 0.5, cam.z - k.mitte.z);
+      for (const m of k.stufen) m.renderOrder = 2 + d * 1e-4;   // nach Bäumen und Gras, von vorne nach hinten
       const s = d < 260 * f ? 0 : d < 560 * f ? 1 : d < 1000 * f ? 2 : 3;
       if (s !== k.aktiv) {
         if (k.aktiv >= 0) k.stufen[k.aktiv].visible = false;
@@ -177,7 +178,7 @@ const TERRAIN_KOPF = /* glsl */`
 varying vec3 vW;
 uniform sampler2D uSplat0, uSplat1, uNW, uFarbe, uFeuer, uFluss;
 uniform mediump sampler2DArray uAlb, uNrm;
-uniform float uZeit, uWasser;
+uniform float uZeit, uWasser, uFeuerDa;
 vec3 tN; float tRau; vec3 tGlut;
 float h21(vec2 p){ p = fract(p*vec2(123.34,456.21)); p += dot(p,p+45.32); return fract(p.x*p.y); }
 float vnoise(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.0-2.0*f);
@@ -190,30 +191,39 @@ vec3 feuerFarbe(float t){
   return mix(c, vec3(0.42,0.62,1.0), smoothstep(0.82,0.97,t));
 }
 // Ebene Projektion mit Anti-Kachel-Trick (zwei Massstäbe, verdreht)
-float tDist;
+float tDist, tWy; vec3 tPx, tPy; float tWx1, tWy1;   // Ableitungen vorab: so überspringt die Grafikkarte unnötige Schichten wirklich
+vec4 lage(sampler2DArray t, vec2 uv, int L, vec2 dx, vec2 dy){ return textureGrad(t, vec3(uv, L), dx, dy); }
 void planar(int L, float k, vec2 p, float w, inout vec3 alb, inout vec2 nt){
   vec2 uv = p / k;
-  vec3 a = texture(uAlb, vec3(uv,L)).rgb;
+  vec2 dx = tPx.xz / k, dy = tPy.xz / k;
+  vec3 a = lage(uAlb, uv, L, dx, dy).rgb;
   if (tDist < 220.0) {   // Anti-Kachel-Mischung nur in der Nähe
-    vec2 uv2 = mat2(0.8,-0.6,0.6,0.8) * p / (k*2.7) + 0.37;
+    mat2 D = mat2(0.8,-0.6,0.6,0.8);
+    vec2 uv2 = D * p / (k*2.7) + 0.37;
     float m = smoothstep(0.3,0.7,vnoise(p*0.035)) * 0.6 * (1.0 - tDist/220.0);
-    a = mix(a, texture(uAlb, vec3(uv2,L)).rgb, m);
+    if (m > 0.004) a = mix(a, lage(uAlb, uv2, L, D*dx/2.7, D*dy/2.7).rgb, m);
   }
   alb += a*w;
-  if (tDist < 350.0) nt += (texture(uNrm, vec3(uv,L)).xy*2.0-1.0)*w;
+  if (tDist < 350.0) nt += (lage(uNrm, uv, L, dx, dy).xy*2.0-1.0)*w;
 }
 void triplanar(int L, float k, vec3 p, vec3 Ng, float w, inout vec3 alb, inout vec3 nw){
   vec3 b = pow(abs(Ng), vec3(4.0)); b /= (b.x+b.y+b.z);
   // Schichtung verbiegen und gegen eine zweite, gedrehte Lage mischen: keine geraden Zebrastreifen
-  float wy = (vnoise(p.xz*0.021) - 0.5) * 26.0 + (vnoise(p.xz*0.07) - 0.5) * 6.0;
-  vec2 uX = vec2(p.z, p.y + wy) / k, uZ = vec2(p.x, p.y + wy) / k;
+  vec2 uX = vec2(p.z, p.y + tWy) / k, uZ = vec2(p.x, p.y + tWy) / k, uY = p.xz / k;
+  vec2 Xx = vec2(tPx.z, tPx.y + tWx1) / k, Xy = vec2(tPy.z, tPy.y + tWy1) / k;
+  vec2 Zx = vec2(tPx.x, tPx.y + tWx1) / k, Zy = vec2(tPy.x, tPy.y + tWy1) / k, Yx = tPx.xz / k, Yy = tPy.xz / k;
   mat2 R = mat2(0.6, -0.8, 0.8, 0.6);
-  vec3 ax = texture(uAlb, vec3(uX, L)).rgb, ay = texture(uAlb, vec3(p.xz/k, L)).rgb, az = texture(uAlb, vec3(uZ, L)).rgb;
-  if (tDist < 500.0) {
-    ax = mix(ax, texture(uAlb, vec3(R*uX*0.43 + 0.3, L)).rgb, 0.45);
-    az = mix(az, texture(uAlb, vec3(R*uZ*0.43 + 0.6, L)).rgb, 0.45);
+  bool nah = tDist < 500.0;
+  vec3 ax = vec3(0.0), ay = vec3(0.0), az = vec3(0.0); vec2 nx = vec2(0.0), ny = vec2(0.0), nz = vec2(0.0);
+  if (b.x > 0.01) {
+    ax = lage(uAlb, uX, L, Xx, Xy).rgb; nx = lage(uNrm, uX, L, Xx, Xy).xy*2.0-1.0;
+    if (nah) ax = mix(ax, lage(uAlb, R*uX*0.43 + 0.3, L, R*Xx*0.43, R*Xy*0.43).rgb, 0.45);
   }
-  vec2 nx = texture(uNrm, vec3(uX, L)).xy*2.0-1.0, ny = texture(uNrm, vec3(p.xz/k, L)).xy*2.0-1.0, nz = texture(uNrm, vec3(uZ, L)).xy*2.0-1.0;
+  if (b.y > 0.01) { ay = lage(uAlb, uY, L, Yx, Yy).rgb; ny = lage(uNrm, uY, L, Yx, Yy).xy*2.0-1.0; }
+  if (b.z > 0.01) {
+    az = lage(uAlb, uZ, L, Zx, Zy).rgb; nz = lage(uNrm, uZ, L, Zx, Zy).xy*2.0-1.0;
+    if (nah) az = mix(az, lage(uAlb, R*uZ*0.43 + 0.6, L, R*Zx*0.43, R*Zy*0.43).rgb, 0.45);
+  }
   alb += (ax*b.x + ay*b.y + az*b.z)*w;
   nw += (vec3(0.0, nx.y, nx.x)*b.x*0.6 + vec3(ny.x, 0.0, ny.y)*b.y + vec3(nz.x, nz.y, 0.0)*b.z*0.6)*w;
 }
@@ -222,6 +232,8 @@ void triplanar(int L, float k, vec3 p, vec3 Ng, float w, inout vec3 alb, inout v
 const TERRAIN_FARBE = /* glsl */`
 vec2 wuv = vW.xz / 2000.0;
 tDist = distance(vW, cameraPosition);
+tPx = dFdx(vW); tPy = dFdy(vW);
+tWy = (vnoise(vW.xz*0.021) - 0.5) * 26.0 + (vnoise(vW.xz*0.07) - 0.5) * 6.0; tWx1 = dFdx(tWy); tWy1 = dFdy(tWy);
 vec3 s0 = texture(uSplat0, wuv).rgb, s1 = texture(uSplat1, wuv).rgb;
 vec3 Ng = normalize(texture(uNW, wuv).xyz*2.0-1.0);
 float w[6]; w[0]=s0.r; w[1]=s0.g; w[2]=s0.b; w[3]=s1.r; w[4]=s1.g; w[5]=s1.b;
@@ -229,7 +241,7 @@ float w[6]; w[0]=s0.r; w[1]=s0.g; w[2]=s0.b; w[3]=s1.r; w[4]=s1.g; w[5]=s1.b;
 float steil = smoothstep(0.72, 0.52, Ng.y + (vnoise(vW.xz*0.08)-0.5)*0.12);
 w[2] = max(w[2], steil); w[0]*=1.0-steil; w[1]*=1.0-steil; w[4]*=1.0-steil;
 // Ufer: Sand am Wasser
-float ufer = (uWasser>0.0) ? smoothstep(uWasser+2.5, uWasser+0.3, vW.y + vnoise(vW.xz*0.2)*1.2) : 0.0;
+float ufer = (uWasser>0.0 && vW.y < uWasser+2.6) ? smoothstep(uWasser+2.5, uWasser+0.3, vW.y + vnoise(vW.xz*0.2)*1.2) : 0.0;
 w[4] = max(w[4], ufer);
 float sum = w[0]+w[1]+w[2]+w[3]+w[4]+w[5] + 1e-4;
 float kach[6]; kach[0]=5.0; kach[1]=4.0; kach[2]=14.0; kach[3]=4.0; kach[4]=4.0; kach[5]=8.0;
@@ -248,10 +260,14 @@ tN = normalize(Ng + vec3(nt.x, 0.0, nt.y)*0.55 + nwT*0.55);
 tRau = mix(0.93, 0.55, ufer*0.6) - (w[5]/sum)*0.25;
 
 // Feuerzustand: r Flammen, g Kohle, b Magma-Glut, a Hitzestau im Fels
+tGlut = vec3(0.0);
+if (uFeuerDa > 0.5) {
+vec2 aD = tPx.xz/7.0, aE = tPy.xz/7.0;
 vec2 fuv = wuv + (vec2(vnoise(vW.xz*0.25), vnoise(vW.xz*0.25+7.7))-0.5)*0.0022;
-vec4 F = texture(uFeuer, fuv);
-vec4 L = texture(uFluss, fuv);
-vec3 asche = texture(uAlb, vec3(vW.xz/7.0, 6)).rgb;
+vec4 F = textureLod(uFeuer, fuv, 0.0);
+vec4 L = textureLod(uFluss, fuv, 0.0);
+if (max(max(F.r, F.g), max(max(F.b, F.a), L.r)) > 0.003) {
+vec3 asche = lage(uAlb, vW.xz/7.0, 6, aD, aE).rgb;
 float kohle = F.g * (0.75 + 0.25*vnoise(vW.xz*0.6));
 alb = mix(alb, asche*0.28, smoothstep(0.0, 0.8, kohle));
 float glutRisse = smoothstep(0.62, 0.9, vnoise(vW.xz*0.9 + uZeit*0.05)) * F.g;
@@ -260,7 +276,7 @@ tGlut = feuerFarbe(0.38 + 0.25*fl) * F.r * (0.4 + 1.6*fl) * 2.2;
 tGlut += feuerFarbe(0.3) * glutRisse * 0.6 * (1.0 - F.b);
 // Magma: leuchtende Lava mit dunkler Kruste
 float lavaN = vnoise(vW.xz*0.35 + vec2(uZeit*0.07, 0.0));
-vec3 lavaA = texture(uAlb, vec3(vW.xz/10.0, 7)).rgb;
+vec3 lavaA = lage(uAlb, vW.xz/10.0, 7, aD*0.7, aE*0.7).rgb;
 alb = mix(alb, lavaA*0.5, smoothstep(0.02, 0.3, F.b));
 tGlut += mix(vec3(1.0,0.22,0.02), vec3(1.0,0.62,0.15), lavaN) * pow(F.b, 1.3) * (0.7 + 1.8*smoothstep(0.4,0.8,lavaN)) * 4.5;
 tGlut += vec3(0.9,0.08,0.01) * F.a * F.a * 1.4;   // Fels glüht rot vor dem Schmelzen
@@ -268,6 +284,7 @@ tGlut += vec3(0.9,0.08,0.01) * F.a * F.a * 1.4;   // Fels glüht rot vor dem Sch
 float m = smoothstep(0.02, 0.5, L.r);
 tGlut += feuerFarbe(L.g) * m * (0.6 + 0.8*fl) * 5.0;
 tRau = mix(tRau, 0.6, smoothstep(0.02,0.3,F.b));
+} }
 diffuseColor.rgb = alb;
 `;
 

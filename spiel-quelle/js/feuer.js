@@ -128,7 +128,7 @@ class Partikel {
     this.mesh.renderOrder = rauch ? 2 : 3;
     scene.add(this.mesh); this.geo = g;
   }
-  textur(t) { this.uni.uTex.value = t; this.mesh.visible = true; }
+  textur(t) { this.uni.uTex.value = t; }
   // typ 0 Atem (rollt am Boden weiter), 1 Flamme, 2 Funke, 3 Rauch
   neu(x, y, z, vx, vy, vz, gr, wachs, temp, leben, typ, auf = 0, reib = 0.6) {
     if (this.n >= this.max) return -1;
@@ -146,7 +146,8 @@ class Partikel {
     this.leben[i] = this.leben[j]; this.alter[i] = this.alter[j]; this.wachs[i] = this.wachs[j]; this.typ[i] = this.typ[j]; this.auf[i] = this.auf[j]; this.reib[i] = this.reib[j];
   }
   hochladen(zeit) {
-    this.geo.instanceCount = this.n; this.uni.uZeit.value = zeit;
+    this.geo.instanceCount = this.n; this.uni.uZeit.value = zeit; this.mesh.visible = this.n > 0 && !!this.uni.uTex.value;
+    if (!this.n) return;          // sonst würde der ganze leere Puffer hochgeladen
     for (const a of [this.aPos, this.aVel, this.aDat, this.aTyp]) { a.clearUpdateRanges(); a.addUpdateRange(0, this.n * a.itemSize); a.needsUpdate = true; }
   }
 }
@@ -176,7 +177,11 @@ export class Feuer {
     for (let i = 0; i < 4; i++) { const l = new THREE.PointLight(0xff7a2a, 0, 140, 1.4); scene.add(l); this.lichter.push(l); }
     this.maulLicht = new THREE.PointLight(0xff8a3a, 0, 90, 1.3); scene.add(this.maulLicht);
     this.brennendeBaeume = new Set();
+    this.spuren = { value: 0 };   // 1, sobald irgendwo Feuer, Kohle oder Magma liegt (Boden-Shader spart sonst alles)
+    this.lichterAn(false);
   }
+  lichterAn(an) { if (this.lichtAn === an) return; this.lichtAn = an; for (const l of this.lichter) l.visible = an; this.maulLicht.visible = an; }
+
 
   init(splatPixel) {
     // splatPixel(x,z) -> [gras, wald, fels, geroell, sand, schnee]
@@ -211,7 +216,7 @@ export class Feuer {
     this.texZustand.needsUpdate = this.texFluss.needsUpdate = true;
     this.init(this.splatPixel);
     this.veg.zustand.fill(0); this.veg.brennZeit.fill(0); this.veg.dirty = true; this.brennendeBaeume.clear();
-    this.box = null; this.feuerP.n = 0; this.rauchP.n = 0;
+    this.box = null; this.feuerP.n = 0; this.rauchP.n = 0; this.spuren.value = 0; this.nBrennend = 0;
   }
 
   markiere(i, j) {
@@ -240,6 +245,7 @@ export class Feuer {
   // ---- Simulation, fest 10 Hz
   schritt(dt) {
     if (!this.box) return;
+    this.spuren.value = 1;
     const b = this.box, x0 = Math.max(2, b[0] - 3), z0 = Math.max(2, b[1] - 3), x1 = Math.min(G - 3, b[2] + 3), z1 = Math.min(G - 3, b[3] + 3);
     this.box = null;
     const M = this.masse, VX = this.vx, VZ = this.vz, H = this.hitze, HZ = this.hz;
@@ -501,5 +507,6 @@ export class Feuer {
       this.lichter.forEach((l, i) => { l.userData.ziel = gew[i] ? 420 : 0; if (gew[i]) l.position.set(gew[i][0], gew[i][1], gew[i][2]); });
     }
     this.lichter.forEach((l, i) => { const z = (l.userData.ziel || 0) * (0.8 + 0.25 * Math.sin(zeit * 13 + i * 2.1) * Math.sin(zeit * 7.3 + i)); l.intensity += (z - l.intensity) * Math.min(1, dt * 4); });
+    this.lichterAn(this.feuert || this.maulLicht.intensity > 0.3 || this.lichter.some(l => l.intensity > 0.3 || l.userData.ziel > 0));
   }
 }

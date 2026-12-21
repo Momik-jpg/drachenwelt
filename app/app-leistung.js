@@ -1,9 +1,6 @@
-// Leistung in der App: Grafikkarte anzeigen, Bild-/GPU-Zeit messen, Auflösung automatisch anpassen.
+// Leistung in der App: Grafikkarte, Bildrate, GPU-Zeit und Auflösung anzeigen.
 // Taste P blendet die Leistungsanzeige ein/aus. Läuft nur in der App, die Browser-Version bleibt unverändert.
 (() => {
-  const ZIEL_MS = 1000 / 60;          // Ziel: 60 fps
-  const MIN_SKALA = 0.5, MAX_SKALA = 1;
-
   function gpuName() {
     try {
       const gl = document.createElement('canvas').getContext('webgl2');
@@ -46,60 +43,15 @@
     einrichten(s);
   }, 200);
 
+  // Messung und automatische Auflösung stecken im Spiel selbst (js/bild.js), hier wird nur angezeigt.
   function einrichten(s) {
-    const { renderer, composer } = s;
-    const gl = renderer.getContext();
-    const tq = gl.getExtension('EXT_disjoint_timer_query_webgl2');
-    const offen = [];
-    let gpuMs = 0;
-
-    // GPU-Zeit je Bild messen (falls der Treiber es kann)
-    const render = composer.render.bind(composer);
-    composer.render = (dt) => {
-      let q = null;
-      if (tq && offen.length < 4) { q = gl.createQuery(); gl.beginQuery(tq.TIME_ELAPSED_EXT, q); }
-      render(dt);
-      if (q) { gl.endQuery(tq.TIME_ELAPSED_EXT); offen.push(q); }
-      while (offen.length && gl.getQueryParameter(offen[0], gl.QUERY_RESULT_AVAILABLE)) {
-        const alt = offen.shift();
-        if (!gl.getParameter(tq.GPU_DISJOINT_EXT)) gpuMs = gpuMs * 0.8 + (gl.getQueryParameter(alt, gl.QUERY_RESULT) / 1e6) * 0.2;
-        gl.deleteQuery(alt);
-      }
-    };
-
-    let skala = renderer.getPixelRatio();
-    function setzeSkala(x) {
-      skala = Math.min(MAX_SKALA, Math.max(MIN_SKALA, Math.round(x * 20) / 20));
-      renderer.setPixelRatio(skala);
-      composer.setPixelRatio(skala);
-    }
-
-    let letzte = performance.now(), summe = 0, n = 0, bildMs = 16, pruefZeit = 0;
-    function takt(t) {
-      const dt = t - letzte; letzte = t;
-      if (dt < 1000) { summe += dt; n++; }
-      pruefZeit += dt;
-      if (pruefZeit > 1500 && n >= 3) {
-        bildMs = summe / n; summe = 0; n = 0; pruefZeit = 0;
-        const imSpiel = document.getElementById('start')?.classList.contains('weg');
-        if (imSpiel) {
-          // Die Spiel-Taste Q setzt die Auflösung selbst; danach geht die Automatik von dort weiter.
-          if (renderer.getPixelRatio() !== composer._pixelRatio) setzeSkala(renderer.getPixelRatio());
-          const gpuGebunden = !tq || gpuMs > bildMs * 0.6;
-          if (bildMs > ZIEL_MS * 1.15 && gpuGebunden && skala > MIN_SKALA) setzeSkala(skala * Math.sqrt(ZIEL_MS / bildMs));
-          else if (bildMs < ZIEL_MS * 0.8 && skala < MAX_SKALA) setzeSkala(skala + 0.05);
-        }
-        if (sichtbar) zeigen();
-      }
-      requestAnimationFrame(takt);
-    }
-    function zeigen() {
-      const b = renderer.domElement;
-      box.innerHTML = `<b>${(1000 / bildMs).toFixed(0)} fps</b> · Bild ${bildMs.toFixed(1)} ms` +
-        (tq ? ` · GPU ${gpuMs.toFixed(1)} ms` : '') +
-        ` · Auflösung ${b.width}×${b.height} (${Math.round(skala * 100)} %)<br>` +
-        `<span style="opacity:.7">${kurzGpu} · P blendet aus</span>`;
-    }
-    requestAnimationFrame(takt);
+    const c = s.composer;
+    setInterval(() => {
+      if (!sichtbar) return;
+      box.innerHTML = `<b>${(1000 / c.bildMs).toFixed(0)} fps</b> · Bild ${c.bildMs.toFixed(1)} ms` +
+        (c.tq ? ` · GPU ${c.gpuMs.toFixed(1)} ms` : '') +
+        ` · 3D-Bild ${c.ziel.width}×${c.ziel.height} (${Math.round(c.skala * 100)} %${c.auto ? ', automatisch' : ', fest'})<br>` +
+        `<span style="opacity:.7">${kurzGpu} · U schaltet die automatische Auflösung um · P blendet aus</span>`;
+    }, 500);
   }
 })();

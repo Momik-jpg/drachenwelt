@@ -58,6 +58,7 @@ for (const d of ['app-update.js', 'app-leistung.js', 'app-unity.js']) fs.copyFil
 const liz = path.join(ZIEL, 'lizenzen');
 fs.mkdirSync(liz, { recursive: true });
 fs.copyFileSync(path.join(WURZEL, 'node_modules/three/LICENSE'), path.join(liz, 'three.js-MIT.txt'));
+fs.copyFileSync(path.join(WURZEL, 'app/lizenz-meshoptimizer.txt'), path.join(liz, 'meshoptimizer-MIT.txt'));
 fs.copyFileSync(path.join(WURZEL, 'node_modules/@fontsource/cinzel/LICENSE'), path.join(liz, 'Cinzel-OFL.txt'));
 fs.copyFileSync(path.join(WURZEL, 'node_modules/@fontsource/figtree/LICENSE'), path.join(liz, 'Figtree-OFL.txt'));
 fs.copyFileSync(path.join(WURZEL, 'DRITTANBIETER.md'), path.join(liz, 'LIESMICH.md'));
