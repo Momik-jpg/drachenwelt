@@ -18,3 +18,13 @@ hier mitgeliefert werden:
 Seit Version 0.3.0 kann die App zusätzlich die **Unity-Version** laden (Knopf „Unity-Version (volle Leistung)“).
 Diese ist mit der Unity Engine gebaut (Unity Personal, © Unity Technologies) und zeigt beim Start den
 Unity-Startbildschirm. Die Web-Version (three.js) ist nicht mit Unity oder Unreal gebaut.
+
+Ab Unity-Version 0.4.0 stecken darin ausserdem:
+
+| Baustein | Lizenz | Zweck |
+|---|---|---|
+| Poly Haven (polyhaven.com): Truhe, Feuerstelle, Fass, Kiste, Laterne, Äxte, Schild, Schwert, Statue, Baumstümpfe, Holz-, Rinden- und Stofftexturen | CC0 (gemeinfrei) | Gegenstände und Bauteile |
+| MakeHuman-Grundkörper | CC0 (gemeinfrei) | Körper der Spielfigur |
+| Kleidung von Rehman Polanski | CC0 (gemeinfrei) | Kleidung der Spielfigur |
+| CMU Graphics Lab Motion Capture Database (mocap.cs.cmu.edu) | frei nutzbar | Bewegungen der Spielfigur |
+| Cinzel, Alegreya Sans (Schriften der Unity-Version) | SIL Open Font License 1.1 | Anzeige |
