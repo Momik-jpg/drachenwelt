@@ -8,6 +8,7 @@ export const KIEFER = { winkel: 0.38 };
 let KIEFER_WINKEL = 0.38;
 
 export class Drache {
+  static bodenhalt = true;   // nur Tests schalten das ab
   constructor(scene, welt) {
     this.scene = scene; this.welt = welt;
     this.pos = new THREE.Vector3(); this.yaw = 0; this.pitch = 0; this.bank = 0;
@@ -15,6 +16,7 @@ export class Drache {
     this.maul = new THREE.Vector3(); this.maulRichtung = new THREE.Vector3();
     this.kieferAuf = 0; this._q = new THREE.Quaternion();
     this.pitchZiel = 0; this.pitchTempo = 0; this.yawRate = 0; this.zielen = 0; this.blickZiel = null; this.gewicht = {}; this.abhebZeit = 0;
+    this.hub = 0; this.hangX = 0; this.hangZ = 0; this._p = new THREE.Vector3();
   }
 
   laden(gltf) {
@@ -30,6 +32,15 @@ export class Drache {
     m.traverse(o => { if (o.isBone) { kn[o.name] = o; if (o.name === 'kopf') this.kopf = o; if (o.name === 'kiefer') this.kiefer = o; } });
     this.hals = ['hals1', 'hals2', 'hals3', 'kopf'].map(n => kn[n]).filter(Boolean);
     this.schwanz = ['schwanz1', 'schwanz2', 'schwanz3', 'schwanz4', 'schwanz5', 'schwanz6', 'schwanz7'].map(n => kn[n]).filter(Boolean);
+    // Stützpunkte: Abstand der Knochen zum Boden in der Ruhehaltung
+    if (this.clips.ruhe) {
+      this.clips.ruhe.play(); this.mixer.update(0); this.root.updateMatrixWorld(true);
+      this.stuetzen = Object.values(kn).filter(b => /^(fuss|zeh|huefte|brust|hals|kopf|kiefer|schwanz)/.test(b.name)).map(b => {
+        const y = Math.max(0, new THREE.Vector3().setFromMatrixPosition(b.matrixWorld).y), fuss = /^(fuss|zeh)/.test(b.name);
+        return { b, r: fuss ? y : y * 0.45, rumpf: fuss || /^(huefte|brust)/.test(b.name) };
+      });
+      this.clips.ruhe.stop();
+    }
     this.maulLokal();
     // Detailstufen: das volle Netz (210'000 Dreiecke) nur ganz nah, der Schatten braucht viel weniger
     this.lod = [];
@@ -120,18 +131,20 @@ export class Drache {
     this.pos.z = THREE.MathUtils.clamp(this.pos.z, 20, WELT - 20);
     if (this.pos.y > 900) this.pos.y = 900;
 
-    this.root.position.copy(this.pos);
+    this.neigen(dt);
+    this.root.position.copy(this.pos); this.root.position.y += this.hub;
     this.root.rotation.set(0, 0, 0);
     this.root.rotation.order = 'YXZ';
     this.root.rotation.y = this.yaw;
-    this.root.rotation.x = -this.pitch * (this.boden ? 0 : 0.85);
-    this.root.rotation.z = -this.bank;
+    this.root.rotation.x = -this.pitch * (this.boden ? 0 : 0.85) + this.hangX;
+    this.root.rotation.z = -this.bank + this.hangZ;
     // Kiefer-Versatz nicht aufsummieren: vor der Animation die unveränderte Lage wiederherstellen
     if (this.kiefer && this.kieferRoh) this.kiefer.quaternion.copy(this.kieferRoh);
     this.mische(dt);
     this.mixer.update(dt);
     if (this.kiefer) (this.kieferRoh ||= new THREE.Quaternion()).copy(this.kiefer.quaternion);
     this.root.updateMatrixWorld(true);
+    this.heben(dt);
     // Schwanz schwingt gegen die Kurve und hängt beim Steigen etwas nach
     if (this.schwanz.length) {
       const hoch = new THREE.Vector3(0, 1, 0).applyQuaternion(this.root.quaternion);
@@ -162,6 +175,33 @@ export class Drache {
     } else this.maul.copy(this.pos).addScaledVector(this.vorne(), 9);
     // Flügel-Abwind für Gras/Bäume
     this.abwind = this.boden ? 0 : THREE.MathUtils.clamp(1.5 - (this.pos.y - gh) / 30, 0, 1) * (this.flatter > 0.5 ? 1.4 : 0.6);
+  }
+
+  // Am Boden neigt sich der Drache mit dem Hang
+  neigen(dt) {
+    let x = 0, z = 0;
+    if (this.boden && Drache.bodenhalt) {
+      const s = Math.sin(this.yaw), c = Math.cos(this.yaw), L = 3, B = 1.6;
+      const h = (q, l) => Math.max(this.welt.hoehe(this.pos.x + c * q + s * l, this.pos.z - s * q + c * l), this.welt.wasser - 2.5);
+      const vr = h(B, L), vl = h(-B, L), hr = h(B, -L), hl = h(-B, -L);
+      x = -THREE.MathUtils.clamp(Math.atan2((vr + vl - hr - hl) / 2, 2 * L), -0.56, 0.56);
+      z = THREE.MathUtils.clamp(Math.atan2((vr + hr - vl - hl) / 2, 2 * B), -0.38, 0.38);
+    }
+    const k = 1 - Math.exp(-(this.boden ? 7 : 4) * dt);
+    this.hangX += (x - this.hangX) * k; this.hangZ += (z - this.hangZ) * k;
+  }
+  // und wird so weit gehoben, dass Füsse und Rumpf (im Flug auch Kopf und Schwanz) nie im Gelände stecken
+  heben(dt) {
+    if (!Drache.bodenhalt || !this.stuetzen) { this.hub = 0; return; }
+    let tief = 0; const p = this._p;
+    for (const s of this.stuetzen) {
+      if (this.boden && !s.rumpf) continue;
+      p.setFromMatrixPosition(s.b.matrixWorld);
+      tief = Math.max(tief, Math.max(this.welt.hoehe(p.x, p.z), this.welt.wasser - 3) + s.r - (p.y - this.hub));
+    }
+    const alt = this.hub;
+    this.hub = tief > alt ? tief : alt + (tief - alt) * Math.min(1, dt * 5);
+    this.root.position.y += this.hub - alt; this.root.updateMatrixWorld(true);
   }
 
   fliegen(dt, ein, gh, feuert) {
