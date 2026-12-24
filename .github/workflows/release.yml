@@ -26,8 +26,8 @@ jobs:
         run: |
           V="v$(node -p "require('./package.json').version")"
           echo "version=$V" >> "$GITHUB_OUTPUT"
-          git fetch --tags --quiet
-          if git rev-parse "$V" >/dev/null 2>&1; then
+          # nur nachfragen, nicht holen: an den unity-Tags hängen viele Gigabyte Spieldaten
+          if git ls-remote --exit-code --tags origin "refs/tags/$V" >/dev/null 2>&1; then
             echo "Tag $V gibt es schon – Version in package.json erhöhen, um ein Update zu veröffentlichen."
             echo "neu=false" >> "$GITHUB_OUTPUT"
           else
