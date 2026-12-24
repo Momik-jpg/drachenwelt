@@ -18,23 +18,29 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: unity-build
-      - name: Teile zusammensetzen und prüfen
+      - name: Teile zusammensetzen, prüfen und für GitHub (höchstens 2 GB je Datei) neu teilen
         id: zip
         run: |
-          V=$(cat unity/version.txt | tr -d ' \n\r')
+          V=$(jq -r .version unity/neu.json); N=$(jq -r .teile unity/neu.json)
           echo "version=$V" >> "$GITHUB_OUTPUT"
-          cat unity/Drachenflug-Unity.zip.part* > "Drachenflug-Unity-$V.zip"
-          echo "$(cat unity/sha256.txt | tr -d ' \n\r')  Drachenflug-Unity-$V.zip" | sha256sum -c -
-          ls -la "Drachenflug-Unity-$V.zip"
+          Z="Drachenflug-Unity-$V.zip"
+          cat unity/Drachenflug-Unity.zip.part* > "$Z"
+          echo "$(jq -r .sha256 unity/neu.json)  $Z" | sha256sum -c -
+          [ "$(stat -c %s "$Z")" = "$(jq -r .groesse unity/neu.json)" ]
+          rm -f unity/Drachenflug-Unity.zip.part*
+          split -b 1900m -a 3 --numeric-suffixes=1 "$Z" "$Z."
+          [ "$(ls "$Z".0* | wc -l)" = "$N" ]
+          cat "$Z".0* | cmp - "$Z"
+          ls -la "$Z"*
       - name: Vorabversion anlegen
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           V=${{ steps.zip.outputs.version }}
           if gh release view "unity-v$V" >/dev/null 2>&1; then
-            gh release upload "unity-v$V" "Drachenflug-Unity-$V.zip" --clobber
+            gh release upload "unity-v$V" Drachenflug-Unity-$V.zip.0* --clobber
           else
-            gh release create "unity-v$V" "Drachenflug-Unity-$V.zip" --prerelease --target unity-build \
+            gh release create "unity-v$V" Drachenflug-Unity-$V.zip.0* --prerelease --target unity-build \
               --title "Drachenflug Unity $V" \
-              --notes "Unity-Version (volle Leistung). Wird von der Drachenflug-App über den Knopf „Unity-Version“ geladen und gestartet."
+              --notes "Unity-Version (volle Leistung) in Teilen. Wird von der Drachenflug-App (ab 0.5.2) über den Knopf „Unity-Version“ geladen und gestartet."
           fi
