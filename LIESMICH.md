@@ -22,7 +22,7 @@ Fremd-Bausteine und ihre Lizenzen: [DRITTANBIETER.md](DRITTANBIETER.md).
 
 ## Unity-Version (volle Leistung)
 
-Auf dem Startbild lädt der Knopf „Unity-Version (volle Leistung)“ die native Unity-Fassung (einmalig rund 190 MB)
+Auf dem Startbild lädt der Knopf „Unity-Version (volle Leistung)“ die native Unity-Fassung (beim ersten Mal und bei Updates mehrere GB, ab 0.5.0 in zwei Teilen)
 und startet sie. Sie läuft direkt auf der Grafikkarte statt im Browser-Kern. Inhalt: Meilenstein 1 aus dem
 Drachen-Masterplan (Basaltklippe, See, Steinplatte, Horst). Steuerung: WASD, Maus, Leertaste springen/steigen,
 Strg sinken, Shift beschleunigen, linke Maus Biss, rechte Maus Feuerstoss, F Landeanflug, E Feueratem halten,
