@@ -1,4 +1,4 @@
-// Drachenflug als Windows-App: Fenster, lokales Spiel über app://, automatische Updates über GitHub Releases.
+// Drachenflug als Windows-App: Startseite, lädt und startet das Unity-Spiel, automatische Updates der App über GitHub Releases.
 const { app, BrowserWindow, protocol, net, ipcMain, Menu, shell } = require('electron');
 const path = require('node:path');
 const { pathToFileURL } = require('node:url');
@@ -6,15 +6,15 @@ const log = require('electron-log/main');
 const { autoUpdater } = require('electron-updater');
 const unity = require('./unity');
 
-const SPIEL = path.join(__dirname, '..', 'spiel');
+const SEITEN = path.join(__dirname, 'start');
+const TEXTE = { '/LICENSE.md': path.join(__dirname, '..', 'LICENSE.md'), '/DRITTANBIETER.md': path.join(__dirname, '..', 'DRITTANBIETER.md') };
 
 protocol.registerSchemesAsPrivileged([
   { scheme: 'app', privileges: { standard: true, secure: true, supportFetchAPI: true, stream: true } },
 ]);
 
-// Spiel soll die starke Grafikkarte nehmen und nicht auf 60 fps gedrosselt werden, wenn der Monitor mehr kann.
-app.commandLine.appendSwitch('force_high_performance_gpu');
-app.commandLine.appendSwitch('ignore-gpu-blocklist');
+// Die Startseite braucht keine Grafikkarte. So gehört sie ganz dem Spiel.
+app.disableHardwareAcceleration();
 
 if (!app.requestSingleInstanceLock()) app.quit();
 
@@ -28,8 +28,8 @@ function sende(stand) {
 
 function fensterOeffnen() {
   fenster = new BrowserWindow({
-    width: 1600,
-    height: 900,
+    width: 1280,
+    height: 720,
     minWidth: 960,
     minHeight: 540,
     backgroundColor: '#0b0d10',
@@ -41,10 +41,9 @@ function fensterOeffnen() {
       preload: path.join(__dirname, 'preload.js'),
       contextIsolation: true,
       sandbox: true,
-      backgroundThrottling: false,
     },
   });
-  fenster.once('ready-to-show', () => { fenster.maximize(); fenster.show(); });
+  fenster.once('ready-to-show', () => { fenster.show(); });
   fenster.webContents.on('before-input-event', (e, ein) => {
     if (ein.type !== 'keyDown') return;
     if (ein.key === 'F11') { fenster.setFullScreen(!fenster.isFullScreen()); e.preventDefault(); }
@@ -54,7 +53,7 @@ function fensterOeffnen() {
   fenster.webContents.setWindowOpenHandler(({ url }) => { shell.openExternal(url); return { action: 'deny' }; });
   fenster.webContents.on('will-navigate', (e, url) => { if (!url.startsWith('app://')) e.preventDefault(); });
   fenster.webContents.on('did-finish-load', () => sende({}));
-  fenster.loadURL('app://spiel/index.html');
+  fenster.loadURL('app://start/index.html');
 }
 
 function updatesEinrichten() {
@@ -82,10 +81,6 @@ ipcMain.handle('unity-starten', async () => {
     return { ok: true };
   } catch (e) { log.warn('Unity', e); return { ok: false, fehler: e.message }; }
 });
-ipcMain.on('gpu-name', (_e, name) => {
-  log.info('WebGL-Grafikkarte:', name);
-  log.info('GPU-Status:', JSON.stringify(app.getGPUFeatureStatus()));
-});
 ipcMain.on('update-installieren', () => autoUpdater.quitAndInstall(false, true));
 ipcMain.on('update-pruefen', () => { if (app.isPackaged) autoUpdater.checkForUpdates().catch(() => {}); });
 
@@ -95,8 +90,8 @@ app.whenReady().then(() => {
   Menu.setApplicationMenu(null);
   protocol.handle('app', (anfrage) => {
     const { pathname } = new URL(anfrage.url);
-    const datei = path.normalize(path.join(SPIEL, decodeURIComponent(pathname)));
-    if (!datei.startsWith(SPIEL)) return new Response('verboten', { status: 403 });
+    const datei = TEXTE[pathname] || path.normalize(path.join(SEITEN, decodeURIComponent(pathname)));
+    if (!TEXTE[pathname] && !datei.startsWith(SEITEN + path.sep)) return new Response('verboten', { status: 403 });
     return net.fetch(pathToFileURL(datei).toString());
   });
   fensterOeffnen();

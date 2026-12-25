@@ -1,8 +1,6 @@
-// Starter für die Unity-Version (volle Leistung): sucht die neueste Unity-Ausgabe in den GitHub-Releases
-// (Tag unity-vX.Y.Z, Vorabversion, damit sie das App-Update nicht stört), lädt sie, entpackt sie und startet sie.
-// Ab 0.5.0 ist das Spiel grösser als GitHub je Datei erlaubt (2 GB): Es liegt in Teilen (….zip.001, .002) bereit,
-// die beim Laden wieder zu einer Zip-Datei werden. Beschrieben in unity/stand.json auf dem Zweig unity-build.
-// version.txt und sha256.txt bleiben für alte Apps auf der letzten Version, die in eine Datei passt.
+// Starter für das Unity-Spiel: sucht die neueste Ausgabe (Release unity-vX.Y.Z, Vorabversion, damit sie das App-Update nicht stört),
+// lädt sie, entpackt sie und startet sie. Das Spiel ist grösser als GitHub je Datei erlaubt (2 GB): Es liegt in Teilen
+// (….zip.001, .002) bereit, die beim Laden wieder zu einer Zip-Datei werden. Beschrieben in unity/stand.json auf dem Zweig unity-build.
 const { app, net } = require('electron');
 const path = require('node:path');
 const fs = require('node:fs');
@@ -26,48 +24,14 @@ function ausStand(z) {
   return { version: z.version, urls: Array.from({ length: z.teile }, (_, i) => `${basis}.${String(i + 1).padStart(3, '0')}`), groesse: Number(z.groesse) || 0, entpackt: Number(z.entpackt) || 0, sha256: z.sha256 };
 }
 
-// Zuerst die kleinen Zeigerdateien auf dem Zweig unity-build (kein API-Limit), sonst die Release-Liste der API.
+// Neueste Spielversion laut stand.json auf dem Zweig unity-build (kein API-Limit). Klappt das nicht, startet das installierte Spiel.
 async function neueste() {
-  const roh = `https://raw.githubusercontent.com/${REPO}/unity-build/unity`;
-  try {
-    const r = await net.fetch(`${roh}/stand.json?t=${Date.now()}`, { cache: 'no-store' });
-    if (!r.ok) throw new Error('stand.json ' + r.status);
-    const s = ausStand(await r.json());
-    if (s) { log.info('Unity-Version laut Stand', s.version, s.urls.length, 'Teile'); return s; }
-  } catch (e) { log.warn('Unity-Stand nicht lesbar', e.message); }
-  try {
-    const [v, h] = await Promise.all(['version.txt', 'sha256.txt'].map(async (n) => {
-      const r = await net.fetch(`${roh}/${n}?t=${Date.now()}`, { cache: 'no-store' });
-      if (!r.ok) throw new Error(n + ' ' + r.status);
-      return (await r.text()).trim();
-    }));
-    if (/^\d+\.\d+\.\d+$/.test(v)) {
-      const url = `https://github.com/${REPO}/releases/download/unity-v${v}/Drachenflug-Unity-${v}.zip`;
-      log.info('Unity-Version laut Zeiger', v);
-      return { version: v, urls: [url], groesse: await groesse(v), sha256: /^[0-9a-f]{64}$/.test(h) ? h : '' };
-    }
-  } catch (e) { log.warn('Unity-Zeiger nicht lesbar', e.message); }
-  const r = await net.fetch(`https://api.github.com/repos/${REPO}/releases?per_page=30`, { cache: 'no-store', headers: { Accept: 'application/vnd.github+json' } });
-  if (!r.ok) throw new Error('GitHub antwortet ' + r.status);
-  const liste = await r.json();
-  log.info('Releases gefunden', Array.isArray(liste) ? liste.map((x) => x.tag_name).join(',') : typeof liste);
-  for (const rel of Array.isArray(liste) ? liste : []) {
-    if (!String(rel.tag_name).startsWith('unity-v') || rel.draft) continue;
-    const zip = (rel.assets || []).find((a) => a.name.endsWith('.zip'));
-    if (!zip) continue;
-    return { version: rel.tag_name.slice(7), urls: [zip.browser_download_url], groesse: zip.size, sha256: (zip.digest || '').replace(/^sha256:/, '') };
-  }
-  return null;
-}
-
-// Grösse aus der API (nur für die Anzeige); scheitert sie, bleibt sie 0
-async function groesse(v) {
-  try {
-    const r = await net.fetch(`https://api.github.com/repos/${REPO}/releases/tags/unity-v${v}`, { cache: 'no-store', headers: { Accept: 'application/vnd.github+json' } });
-    if (!r.ok) return 0;
-    const z = ((await r.json()).assets || []).find((a) => a.name.endsWith('.zip'));
-    return z ? z.size : 0;
-  } catch (_) { return 0; }
+  const r = await net.fetch(`https://raw.githubusercontent.com/${REPO}/unity-build/unity/stand.json?t=${Date.now()}`, { cache: 'no-store' });
+  if (!r.ok) throw new Error('stand.json ' + r.status);
+  const s = ausStand(await r.json());
+  if (!s) throw new Error('stand.json ist ungültig');
+  log.info('Unity-Version laut Stand', s.version, s.urls.length, 'Teile');
+  return s;
 }
 
 async function stand() {
@@ -136,7 +100,7 @@ function finde(ordner) {
 
 // Lädt bei Bedarf die neueste Version und startet sie. fenster wird versteckt, solange das Spiel läuft.
 async function starten(fenster, fortschritt) {
-  if (process.platform !== 'win32') throw new Error('Die Unity-Version gibt es nur für Windows');
+  if (process.platform !== 'win32') throw new Error('Das Spiel gibt es nur für Windows');
   let da = installiert(), neu = null;
   try { neu = await neueste(); } catch (e) { if (!da) throw e; }
   if (neu && (!da || da.version !== neu.version)) { await laden(neu, fortschritt); da = installiert(); }
@@ -144,10 +108,18 @@ async function starten(fenster, fortschritt) {
   const exe = finde(path.join(ORDNER(), da.version));
   if (!exe) throw new Error('Spieldatei fehlt, bitte neu herunterladen');
   fortschritt({ schritt: 'start' });
-  const p = spawn(exe, [], { cwd: path.dirname(exe), detached: false, stdio: 'ignore' });
-  p.on('error', (e) => { log.warn('Unity-Start', e); fenster.show(); fortschritt({ schritt: 'fehler', text: e.message }); });
-  setTimeout(() => fenster.hide(), 1500);
-  p.on('exit', (code) => { log.info('Unity beendet', code); fenster.show(); fortschritt({ schritt: 'beendet' }); });
+  // Das Spiel kann um einen Neustart mit DirectX 11 oder 12 bitten (Grafikweg.cs): Es endet dann mit Code 211 oder 212.
+  const weg = setTimeout(() => fenster.hide(), 1500);
+  const los = (args) => {
+    const p = spawn(exe, args, { cwd: path.dirname(exe), detached: false, stdio: 'ignore', env: { ...process.env, DRACHENFLUG_STARTER: '1' } });
+    p.on('error', (e) => { log.warn('Unity-Start', e); clearTimeout(weg); fenster.show(); fortschritt({ schritt: 'fehler', text: e.message }); });
+    p.on('exit', (code) => {
+      log.info('Unity beendet', code);
+      if (code === 211 || code === 212) return los([code === 212 ? '-force-d3d12' : '-force-d3d11', '-nexusWeg']);
+      clearTimeout(weg); fenster.show(); fortschritt({ schritt: 'beendet' });
+    });
+  };
+  los([]);
 }
 
 module.exports = { stand, starten, ausStand, laden, neueste };

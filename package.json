@@ -1,12 +1,11 @@
 {
   "name": "drachenflug",
-  "version": "0.5.2",
-  "description": "Drachenflug – NEXUS-Spielwelt: als Glutdrache über ein Alpental fliegen und Feuer speien",
+  "version": "0.6.0",
+  "description": "Drachenflug: lädt, aktualisiert und startet das Unity-Spiel",
   "scripts": {
-    "spiel": "node scripts/spiel-bauen.mjs",
-    "start": "npm run spiel && electron .",
-    "dist": "npm run spiel && electron-builder --win --publish never",
-    "release": "npm run spiel && electron-builder --win --publish always"
+    "start": "electron .",
+    "dist": "electron-builder --win --publish never",
+    "release": "electron-builder --win --publish always"
   },
   "repository": {
     "type": "git",
@@ -19,12 +18,8 @@
   },
   "homepage": "https://github.com/momik-jpg/drachenwelt#readme",
   "devDependencies": {
-    "@fontsource/cinzel": "^5.3.1",
-    "@fontsource/figtree": "^5.3.1",
     "electron": "^45.8.2",
-    "electron-builder": "^26.18.0",
-    "esbuild": "^0.28.2",
-    "three": "^0.170.0"
+    "electron-builder": "^26.18.0"
   },
   "dependencies": {
     "electron-log": "^5.4.4",
@@ -43,9 +38,9 @@
     },
     "files": [
       "app/**",
-      "spiel/**",
       "package.json",
-      "!spiel-quelle/**"
+      "LICENSE.md",
+      "DRITTANBIETER.md"
     ],
     "asar": true,
     "win": {
@@ -77,6 +72,10 @@
         "repo": "drachenwelt",
         "releaseType": "draft"
       }
+    ],
+    "electronLanguages": [
+      "de",
+      "en-US"
     ]
   },
   "main": "app/main.js"

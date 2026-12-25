@@ -8,5 +8,4 @@ contextBridge.exposeInMainWorld('drachenApp', {
   unityStand: () => ipcRenderer.invoke('unity-stand'),
   unityStarten: () => ipcRenderer.invoke('unity-starten'),
   unityFortschritt: (fn) => ipcRenderer.on('unity-fortschritt', (_e, f) => fn(f)),
-  gpuMelden: (name) => ipcRenderer.send('gpu-name', String(name).slice(0, 300)),
 });

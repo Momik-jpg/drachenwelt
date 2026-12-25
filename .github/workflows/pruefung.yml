@@ -1,0 +1,30 @@
+name: App unter Windows prüfen (ohne Veröffentlichung)
+on:
+  push:
+    branches: [pruefung-app-060]
+permissions:
+  contents: write
+jobs:
+  pruefen:
+    runs-on: windows-latest
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - name: Installer bauen, nicht hochladen
+        run: npm run dist
+      - name: Prüflauf
+        run: node pruefung/lauf.mjs
+      - name: Bericht und Bilder auf den Zweig pruefung-ergebnis legen
+        if: always()
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cd ergebnis && git init -q -b pruefung-ergebnis
+          git add -A
+          git -c user.name=Andrin -c user.email=178569394+Momik-jpg@users.noreply.github.com commit -q -m "Ergebnis der Prüfung"
+          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" pruefung-ergebnis

@@ -1,19 +1,10 @@
 #!/usr/bin/env bash
-# Neue Spielversion als App-Update veröffentlichen:
-#   scripts/update-veroeffentlichen.sh [patch|minor|major] [Quelle]
-# Holt die aktuelle Browser-Version des Spiels, erhöht die Versionsnummer, pusht nach main.
-# GitHub Actions baut daraus den Windows-Installer; installierte Apps holen sich das Update selbst.
+# Neue Fassung der App (nicht des Spiels) veröffentlichen: scripts/update-veroeffentlichen.sh [patch|minor|major]
+# Erhöht die Versionsnummer und pusht nach main. GitHub Actions baut den Installer, installierte Apps holen sich das Update selbst.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-STUFE="${1:-patch}"
-QUELLE="${2:-/mnt/project-files/drachenwelt/site}"
-if [ -d "$QUELLE" ]; then
-  rm -rf spiel-quelle && mkdir spiel-quelle && cp -r "$QUELLE"/. spiel-quelle/
-  find spiel-quelle -name '*.glb' -delete
-fi
-npm run spiel >/dev/null   # prüft, dass sich das Spiel noch bauen lässt
-VERSION=$(npm version "$STUFE" --no-git-tag-version)
+VERSION=$(npm version "${1:-patch}" --no-git-tag-version)
 git add -A
-git commit -m "Spiel-Update ${VERSION}"
+git commit -m "App ${VERSION}"
 git push origin HEAD:main
 echo "Veröffentlicht: $VERSION (Installer erscheint in ein paar Minuten unter Releases)"
