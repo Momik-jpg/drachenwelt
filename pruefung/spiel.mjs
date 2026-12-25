@@ -27,6 +27,7 @@ const roh = path.join(process.env.RUNNER_TEMP, 'bilder'); fs.mkdirSync(roh);
 const ps = (...a) => (spawnSync('powershell', ['-NoProfile', '-ExecutionPolicy', 'Bypass', ...a], { encoding: 'utf8' }).stdout || '').trim();
 const stand = path.join(process.env.USERPROFILE, 'AppData', 'LocalLow', 'Momik', 'Drachenflug');
 if (name.startsWith('alt')) { fs.mkdirSync(stand, { recursive: true }); fs.copyFileSync('pruefung/spielstand_alt.json', path.join(stand, 'spielstand.json')); bericht('alter Spielstand eingesetzt'); }
+if (/^(vk|blick)/.test(name)) bericht('Bildschirm ' + ps('-Command', 'Set-DisplayResolution -Width 1920 -Height 1080 -Force; Add-Type -AssemblyName System.Windows.Forms; [System.Windows.Forms.Screen]::PrimaryScreen.Bounds.ToString()'));   // sonst kürzt Windows das Fenster auf 1024x768
 // normaler Start: Auswahl ansehen, mit Enter ins Spiel, jede Minute ein Bild vom Bildschirm, Pausenmenü, am Schluss Spielstand mitnehmen
 const plan2 = teile === 'start' ? [[45, '', 'auswahl'], [50, '{ENTER}', ''], [140, '', 'spiel1'], [200, 'w', 'spiel2'], [230, '{ESC}', ''], [240, '', 'pause'], [250, '{ESC}', ''], [300, '', 'spiel3']] : [];
 const p = spawn(exe, ['-screen-fullscreen', '0', '-screen-width', breite, '-screen-height', String(Math.round(breite * 9 / 16)), ...(teile === 'start' ? [] : teile === 'mess' ? ['-nexusMess', roh] : ['-nexusSpiel', roh, '-nexusNur', teile, '-nexusKurz']), ...schalter.split(' ').filter(Boolean), '-logFile', path.join(aus, 'log.txt')], { stdio: 'ignore' });
