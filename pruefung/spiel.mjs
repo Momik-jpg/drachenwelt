@@ -24,15 +24,22 @@ if (fs.existsSync('pruefung/Assembly-CSharp.dll')) {   // Messfassung der Skript
   fs.writeFileSync(j, JSON.stringify(l)); bericht('Messfassung eingesetzt, Vorlage ' + JSON.stringify(l.root.find((x) => x.className !== 'SpeicherBericht')));
 }
 const roh = path.join(process.env.RUNNER_TEMP, 'bilder'); fs.mkdirSync(roh);
-const p = spawn(exe, ['-screen-fullscreen', '0', '-screen-width', breite, '-screen-height', String(Math.round(breite * 9 / 16)), ...(teile === 'start' ? [] : ['-nexusSpiel', roh, '-nexusNur', teile, '-nexusKurz']), ...schalter.split(' ').filter(Boolean), '-logFile', path.join(aus, 'log.txt')], { stdio: 'ignore' });
+const ps = (...a) => (spawnSync('powershell', ['-NoProfile', '-ExecutionPolicy', 'Bypass', ...a], { encoding: 'utf8' }).stdout || '').trim();
+const stand = path.join(process.env.USERPROFILE, 'AppData', 'LocalLow', 'Momik', 'Drachenflug');
+if (name.startsWith('alt')) { fs.mkdirSync(stand, { recursive: true }); fs.copyFileSync('pruefung/spielstand_alt.json', path.join(stand, 'spielstand.json')); bericht('alter Spielstand eingesetzt'); }
+// normaler Start: Auswahl ansehen, mit Enter ins Spiel, jede Minute ein Bild vom Bildschirm, Pausenmenü, am Schluss Spielstand mitnehmen
+const plan2 = teile === 'start' ? [[45, '', 'auswahl'], [50, '{ENTER}', ''], [140, '', 'spiel1'], [200, 'w', 'spiel2'], [230, '{ESC}', ''], [240, '', 'pause'], [250, '{ESC}', ''], [300, '', 'spiel3']] : [];
+const p = spawn(exe, ['-screen-fullscreen', '0', '-screen-width', breite, '-screen-height', String(Math.round(breite * 9 / 16)), ...(teile === 'start' ? [] : teile === 'mess' ? ['-nexusMess', roh] : ['-nexusSpiel', roh, '-nexusNur', teile, '-nexusKurz']), ...schalter.split(' ').filter(Boolean), '-logFile', path.join(aus, 'log.txt')], { stdio: 'ignore' });
 let hoch = 0, ende = null; p.on('exit', (c) => { ende = c; });
 const t0 = Date.now();
 while (ende === null && Date.now() - t0 < sek * 1000) {
   await new Promise((ok) => setTimeout(ok, 5000));
+  while (plan2.length && Date.now() - t0 > plan2[0][0] * 1000) { const [, taste, bild] = plan2.shift(); ps('-File', 'pruefung/taste.ps1', ...(taste ? ['-taste', taste] : []), ...(bild ? ['-bild', path.join(aus, bild + '.jpg')] : [])); bericht(`Taste ${taste} Bild ${bild}`); }
   const m = Number((spawnSync('powershell', ['-NoProfile', '-Command', `(Get-Process -Id ${p.pid} -ErrorAction SilentlyContinue).PeakWorkingSet64`], { encoding: 'utf8' }).stdout || '').trim()); if (m > hoch) hoch = m;
   if (teile === 'start' || name.startsWith('speicher')) bericht(spawnSync('powershell', ['-NoProfile', '-Command', `$p = Get-Process -Id ${p.pid} -ErrorAction SilentlyContinue; "belegt $([math]::Round($p.WorkingSet64/1MB)) privat $([math]::Round($p.PrivateMemorySize64/1MB)) MB"`], { encoding: 'utf8' }).stdout.trim());
 }
 if (ende === null) { bericht('Zeit um, beendet'); p.kill(); await new Promise((ok) => setTimeout(ok, 5000)); }
+if (fs.existsSync(stand)) for (const d of fs.readdirSync(stand)) if (d.endsWith('.json')) fs.copyFileSync(path.join(stand, d), path.join(aus, 'nachher_' + d));
 const log = fs.readFileSync(path.join(aus, 'log.txt'), 'utf8').split('\n');
 bericht(`${name}: Endcode ${ende}, ${Math.round((Date.now() - t0) / 1000)} s, Speicher höchstens ${(hoch / 2 ** 30).toFixed(1)} GB, Ausnahmen ${log.filter((z) => z.includes('Exception')).length}, OK ${log.filter((z) => z.includes('OK  ')).length}`);
 for (const z of log.filter((z) => /ENDE|FEHLER|Exception|Renderer:/.test(z)).slice(0, 30)) bericht(z.trim().slice(0, 220));
