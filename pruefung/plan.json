@@ -3,25 +3,13 @@
  "anzahl": 3,
  "sha256": "024538e0650f92b9865fd05e884d6f6e07a691bf5b131afc1944772169e31504",
  "teile": [
-  "blick5|3600|reichblick|-nexusUltra -nexusHalmeEilig -nexusBlick berg:-240,2060,3,25,-4;hoehle:527,2316,5,0,8;hoehle2:527,2316,5,180,8;norrvik:1805,2184,6,45,2|1600",
-  "katzen|3000|fabel4|-nexusFabel hoehlenloewe,saebelzahnkatze,luchs,schneeleopard,eisbaer",
-  "tiere|3000|fabel4|-nexusFabel adler,baer,fuchs,waschbaer",
-  "sammeln|2700|sammeln,sammelgriff|",
-  "kampf|2700|kampf,schwung,waffen,speichern|",
-  "abl1|3000|ablauf,ablaufaufgaben,ablaufleder,ablaufbeet,ablaufkopf,ablaufweich|",
-  "abl3|3000|ablaufsuche,ablauftreffer,ablaufblick,ablaufkarte,ablaufumzug|",
-  "abl4|3000|ablaufstand,ablaufpause,ablauftempo,werdegang,menue|",
-  "volk|3300|fabel4|-nexusFabel goblin,bugbear,bergoger,goblin_dieb,goblin_schamane,hobgoblin,kobold,medusa,oger,ogerin,rotkappe,wildmannli",
-  "insel|3000|inseln|-nexusKarte insel",
-  "tierwelt|2700|tierwelt|",
-  "dorf|2700|dorf|-nexusDorf norrvik,tannbrunn",
-  "wolf|3000|fabel4|-nexusFabel wolf,baer,fuchs,reh,hirsch",
-  "alt|420|start||1024",
-  "himmel|3600|reichblick|-nexusUltra -nexusHalmeEilig -nexusBlick berg:-240,2060,3,25,-4;herbst:2432,1752,3,40,4;meer:1005,765,30,0,2|1600",
-  "busch|3000|reichblick|-nexusUltra -nexusHalmeEilig -nexusBilder 30 -nexusSkala 0.6 -nexusBlick buschnah:1060,820,1.4,60,2;buschweit:1005,765,3,40,2|1600",
-  "vk1|4800|reichblick|-nexusUltra -popupwindow -nexusVierK -nexusHalmeEilig -nexusBlick nestnah:1005,765,5,0,14;wald:1060,820,2.2,60,2|640",
-  "vk2|4800|reichblick|-nexusUltra -popupwindow -nexusVierK -nexusHalmeEilig -nexusBlick herbst:2432,1752,3,40,4;berg:-240,2060,3,25,-4|640",
-  "vk3|4800|reichblick|-nexusUltra -popupwindow -nexusVierK -nexusHalmeEilig -nexusBlick norrvik:1805,2184,6,45,2;see:1005,765,30,0,2|640",
-  "feuer|3300|ablaufflamme,ablaufasche,ablaufgross,ablaufloesch|"
+  "ld0|3000|reichblick|-nexusUltra -nexusHalmeEilig -nexusBlick hoehle2:527,2316,5,180,8;meer:1005,765,30,0,2|1600",
+  "ld1|3000|reichblick|-nexusUltra -nexusHalmeEilig -nexusOhneVerdeckung -nexusBlick hoehle2:527,2316,5,180,8;meer:1005,765,30,0,2|1600",
+  "ld2|3000|reichblick|-nexusUltra -nexusHalmeEilig -nexusOhneBerg -nexusBlick hoehle2:527,2316,5,180,8;meer:1005,765,30,0,2|1600",
+  "ld3|3000|reichblick|-nexusUltra -nexusHalmeEilig -nexusFuellAlt -nexusBlick hoehle2:527,2316,5,180,8;meer:1005,765,30,0,2|1600",
+  "ld4|3000|reichblick|-nexusUltra -nexusHalmeEilig -nexusLichtAlt -nexusBlick hoehle2:527,2316,5,180,8;meer:1005,765,30,0,2|1600",
+  "ld5|3000|reichblick|-nexusUltra -nexusHalmeEilig -nexusOhneStimmung -nexusBlick hoehle2:527,2316,5,180,8;meer:1005,765,30,0,2|1600",
+  "ld6|3000|reichblick|-nexusUltra -nexusHalmeEilig -nexusOhneFarben -nexusBlick hoehle2:527,2316,5,180,8;meer:1005,765,30,0,2|1600",
+  "ld7|3000|reichblick|-nexusHoch -nexusHalmeEilig -nexusBlick hoehle2:527,2316,5,180,8|1600"
  ]
 }
