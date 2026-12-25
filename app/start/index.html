@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'">
+<title>Drachenflug</title>
+<style>
+@font-face{font-family:Cinzel;font-weight:800;src:url(schrift/cinzel-latin-800-normal.woff2) format("woff2")}
+@font-face{font-family:Figtree;font-weight:400;src:url(schrift/figtree-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Figtree;font-weight:600;src:url(schrift/figtree-latin-600-normal.woff2) format("woff2")}
+:root{color-scheme:dark;--ink:#f6ecd9;--gold:#e8b468;--nacht:#100c08}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--nacht);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow:hidden;user-select:none}
+#bild{position:fixed;inset:0;background:url(bild.jpg) center 60%/cover}
+#bild::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0d0906f2 0%,#0d0906c0 32%,#0d090600 68%)}
+main{position:fixed;left:clamp(36px,7vw,130px);top:0;bottom:0;width:min(470px,70vw);display:flex;flex-direction:column;justify-content:center}
+h1{font:800 clamp(44px,5.4vw,82px)/1 Cinzel,serif;margin:0 0 34px;color:#fbe3bd}
+button{font:600 21px Figtree,sans-serif;border:0;border-radius:8px;cursor:pointer;background:var(--gold);color:#231203;min-height:64px;width:min(320px,100%)}
+button:hover{background:#f5c883}
+button:disabled{background:#ffffff24;color:#f6ecd9a0;cursor:default}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#info{margin:16px 0 0;min-height:48px;max-width:420px}
+#balken{height:6px;border-radius:3px;background:#ffffff26;overflow:hidden;width:min(320px,100%);margin-top:16px;visibility:hidden}
+#balken i{display:block;height:100%;width:0;background:var(--gold)}
+footer{position:fixed;left:clamp(36px,7vw,130px);bottom:22px;font-size:14px;color:#f6ecd9c0;display:flex;gap:18px;align-items:center}
+footer button,footer a{all:unset;cursor:pointer;text-decoration:underline;text-underline-offset:3px;color:var(--ink)}
+footer button:focus-visible,footer a:focus-visible{outline:2px solid #fff;outline-offset:3px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div id="bild"></div>
+<main>
+  <h1>Drachenflug</h1>
+  <button id="los" disabled autofocus>Spielen</button>
+  <div id="balken"><i></i></div>
+  <p id="info" role="status">Suche die neueste Version …</p>
+</main>
+<footer><span id="app"></span><button id="neu" hidden>Jetzt neu starten</button><a href="lizenzen.html">Lizenzen</a><span>Made with Unity</span></footer>
+<script src="start.js"></script>
+</body>
+</html>

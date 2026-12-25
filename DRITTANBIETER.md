@@ -1,25 +1,23 @@
 # Verwendete Fremd-Bausteine
 
-Drachenflug selbst ist nicht frei (siehe LICENSE.md). Es nutzt diese freien Bausteine, deren Lizenzen
-hier mitgeliefert werden:
+Drachenflug selbst ist nicht frei (siehe LICENSE.md). Es nutzt diese freien Bausteine.
+
+## App
 
 | Baustein | Lizenz | Zweck |
 |---|---|---|
-| three.js 0.170 | MIT, © 2010–2024 three.js authors | 3D-Darstellung |
-| meshoptimizer 0.22 (Simplifier) | MIT, © 2016–2024 Arseny Kapoulkine | Detailstufen der Modelle |
 | Electron | MIT, © Electron contributors (LICENSE.electron.txt im Programmordner) | App-Hülle |
-| Chromium | diverse, siehe LICENSES.chromium.html im Programmordner | Browser-Kern von Electron |
-| electron-updater | MIT | automatische Updates |
-| Cinzel, Figtree (Schriften) | SIL Open Font License 1.1 | Schrift |
-| extract-zip | BSD-2-Clause | Entpacken der Unity-Version |
+| Chromium | diverse, siehe LICENSES.chromium.html im Programmordner | Kern von Electron |
+| electron-updater, electron-log | MIT | automatische Updates, Protokoll |
+| extract-zip | BSD-2-Clause | Entpacken des Spiels |
+| Cinzel, Figtree (Schriften) | SIL Open Font License 1.1 (Texte in app/start/schrift) | Schrift |
 
-## Unity-Version
+## Spiel
 
-Seit Version 0.3.0 kann die App zusätzlich die **Unity-Version** laden (Knopf „Unity-Version (volle Leistung)“).
-Diese ist mit der Unity Engine gebaut (Unity Personal, © Unity Technologies) und zeigt beim Start den
-Unity-Startbildschirm. Die Web-Version (three.js) ist nicht mit Unity oder Unreal gebaut.
+Das Spiel ist mit der Unity Engine gebaut (Unity Personal, © Unity Technologies) und zeigt beim Start den Unity-Startbildschirm.
+Die Klangquellen stehen im Spiel im Pausenmenü unter Ton, Knopf "Klangquellen".
 
-Ab Unity-Version 0.4.0 stecken darin ausserdem:
+Darin stecken ausserdem:
 
 | Baustein | Lizenz | Zweck |
 |---|---|---|
@@ -27,4 +25,4 @@ Ab Unity-Version 0.4.0 stecken darin ausserdem:
 | MakeHuman-Grundkörper | CC0 (gemeinfrei) | Körper der Spielfigur |
 | Kleidung von Rehman Polanski | CC0 (gemeinfrei) | Kleidung der Spielfigur |
 | CMU Graphics Lab Motion Capture Database (mocap.cs.cmu.edu) | frei nutzbar | Bewegungen der Spielfigur |
-| Cinzel, Alegreya Sans (Schriften der Unity-Version) | SIL Open Font License 1.1 | Anzeige |
+| Cinzel, Alegreya Sans (Schriften im Spiel) | SIL Open Font License 1.1 | Anzeige |
