@@ -3,8 +3,8 @@
  "anzahl": 3,
  "sha256": "cecb39f6d8e2e76bf8f4a51c8065c5124b9d5c11aeac371bcbe1064390060556",
  "teile": [
-  "welt|2400|welt|",
-  "blick|2400|reichblick|-nexusUltra -nexusHalmeEilig -nexusBlick nestnah:1005,765,5,0,14;wald:1060,820,2.2,60,2|1600",
-  "kampf|2400|kampf|"
+  "start_ultra|330|start|-nexusKarte reich -nexusUltra",
+  "start_schnell|330|start|-nexusKarte reich -nexusSchnell",
+  "start_test|600|welt|-nexusUltra"
  ]
 }

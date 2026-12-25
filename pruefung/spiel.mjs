@@ -18,12 +18,13 @@ fs.closeSync(datei); const gut = hash.digest('hex') === plan.sha256; bericht('Pr
 spawnSync('C:\\Windows\\System32\\tar.exe', ['-xf', zip, '-C', ort], { stdio: 'inherit' }); fs.rmSync(zip);
 const exe = fs.globSync(path.join(ort, '**/Drachenflug.exe'))[0]; bericht('entpackt ' + exe);
 const roh = path.join(process.env.RUNNER_TEMP, 'bilder'); fs.mkdirSync(roh);
-const p = spawn(exe, ['-screen-fullscreen', '0', '-screen-width', breite, '-screen-height', String(Math.round(breite * 9 / 16)), '-nexusSpiel', roh, '-nexusNur', teile, ...schalter.split(' ').filter(Boolean), '-nexusKurz', '-logFile', path.join(aus, 'log.txt')], { stdio: 'ignore' });
+const p = spawn(exe, ['-screen-fullscreen', '0', '-screen-width', breite, '-screen-height', String(Math.round(breite * 9 / 16)), ...(teile === 'start' ? [] : ['-nexusSpiel', roh, '-nexusNur', teile, '-nexusKurz']), ...schalter.split(' ').filter(Boolean), '-logFile', path.join(aus, 'log.txt')], { stdio: 'ignore' });
 let hoch = 0, ende = null; p.on('exit', (c) => { ende = c; });
 const t0 = Date.now();
 while (ende === null && Date.now() - t0 < sek * 1000) {
   await new Promise((ok) => setTimeout(ok, 5000));
   const m = Number((spawnSync('powershell', ['-NoProfile', '-Command', `(Get-Process -Id ${p.pid} -ErrorAction SilentlyContinue).PeakWorkingSet64`], { encoding: 'utf8' }).stdout || '').trim()); if (m > hoch) hoch = m;
+  if (teile === 'start') bericht(spawnSync('powershell', ['-NoProfile', '-Command', `$p = Get-Process -Id ${p.pid} -ErrorAction SilentlyContinue; "belegt $([math]::Round($p.WorkingSet64/1MB)) privat $([math]::Round($p.PrivateMemorySize64/1MB)) MB"`], { encoding: 'utf8' }).stdout.trim());
 }
 if (ende === null) { bericht('Zeit um, beendet'); p.kill(); await new Promise((ok) => setTimeout(ok, 5000)); }
 const log = fs.readFileSync(path.join(aus, 'log.txt'), 'utf8').split('\n');
