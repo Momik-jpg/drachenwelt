@@ -1,0 +1,41 @@
+name: Spiel unter Windows prüfen (ohne Veröffentlichung)
+on:
+  push:
+    branches: [pruefung-spiel]
+permissions:
+  contents: write
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: { liste: "${{ steps.l.outputs.liste }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - id: l
+        run: echo "liste=$(jq -c .teile pruefung/plan.json)" >> "$GITHUB_OUTPUT"
+  spiel:
+    needs: plan
+    runs-on: windows-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix: { teil: "${{ fromJSON(needs.plan.outputs.liste) }}" }
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - run: node pruefung/spiel.mjs "${{ matrix.teil }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "e_${{ strategy.job-index }}", path: ergebnis }
+  sammeln:
+    needs: spiel
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: ergebnis, merge-multiple: true }
+      - env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cd ergebnis && git init -q -b pruefung-ergebnis && git add -A
+          git -c user.name=Andrin -c user.email=178569394+Momik-jpg@users.noreply.github.com commit -q -m "Ergebnis der Prüfung"
+          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" pruefung-ergebnis
