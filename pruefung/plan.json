@@ -3,8 +3,7 @@
  "anzahl": 3,
  "sha256": "cecb39f6d8e2e76bf8f4a51c8065c5124b9d5c11aeac371bcbe1064390060556",
  "teile": [
-  "start_ultra|330|start|-nexusKarte reich -nexusUltra",
-  "start_schnell|330|start|-nexusKarte reich -nexusSchnell",
-  "start_test|600|welt|-nexusUltra"
+  "speicher_u|700|welt|-nexusUltra -log-memory-performance-stats",
+  "speicher_s|700|welt|-nexusSchnell -log-memory-performance-stats"
  ]
 }

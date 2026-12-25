@@ -24,7 +24,7 @@ const t0 = Date.now();
 while (ende === null && Date.now() - t0 < sek * 1000) {
   await new Promise((ok) => setTimeout(ok, 5000));
   const m = Number((spawnSync('powershell', ['-NoProfile', '-Command', `(Get-Process -Id ${p.pid} -ErrorAction SilentlyContinue).PeakWorkingSet64`], { encoding: 'utf8' }).stdout || '').trim()); if (m > hoch) hoch = m;
-  if (teile === 'start') bericht(spawnSync('powershell', ['-NoProfile', '-Command', `$p = Get-Process -Id ${p.pid} -ErrorAction SilentlyContinue; "belegt $([math]::Round($p.WorkingSet64/1MB)) privat $([math]::Round($p.PrivateMemorySize64/1MB)) MB"`], { encoding: 'utf8' }).stdout.trim());
+  if (teile === 'start' || name.startsWith('speicher')) bericht(spawnSync('powershell', ['-NoProfile', '-Command', `$p = Get-Process -Id ${p.pid} -ErrorAction SilentlyContinue; "belegt $([math]::Round($p.WorkingSet64/1MB)) privat $([math]::Round($p.PrivateMemorySize64/1MB)) MB"`], { encoding: 'utf8' }).stdout.trim());
 }
 if (ende === null) { bericht('Zeit um, beendet'); p.kill(); await new Promise((ok) => setTimeout(ok, 5000)); }
 const log = fs.readFileSync(path.join(aus, 'log.txt'), 'utf8').split('\n');
