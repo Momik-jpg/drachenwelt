@@ -1,0 +1,34 @@
+00:00:38 GUT    alte App installiert C:\Users\runneradmin\AppData\Local\Programs\Drachenflug
+00:00:41 Version vorher 0.6.0.0
+00:00:43 GUT    neue Startseite kennt das Spiel Aktualisieren und spielen | Neu: Spielversion 0.5.4, 4,0 GB. Du hast 0.5.3. | App 0.6.0, aktuell
+00:00:44 Bild D:\a\drachenwelt\drachenwelt\ergebnis\2_neu.jpg 1024x768
+00:00:44 GUT    App bietet 0.5.4 an und kennt 0.5.3 
+00:00:44 GUT    richtige App-Version auf der Seite 
+00:00:44 Anzeige: Neu: Spielversion 0.5.4, 4,0 GB. Du hast 0.5.3.
+00:01:14 Anzeige: Entpacke das Spiel. Das dauert einige Minuten.
+00:03:04 Anzeige: Das Spiel startet …
+00:03:04 GUT    Spiel geladen und entpackt Das Spiel startet …
+00:03:04 Spielordner 0.5.4, installiert.json
+00:03:04 GUT    alte Spielversion aufgeräumt 
+00:03:06 GUT    Spiel läuft 964 386 MB
+00:03:52 Spiel 964 398 MB
+00:03:53 Bild D:\a\drachenwelt\drachenwelt\ergebnis\3_spiel_1.jpg 1024x768
+00:04:39 Spiel 964 398 MB
+00:04:40 Bild D:\a\drachenwelt\drachenwelt\ergebnis\3_spiel_2.jpg 1024x768
+00:05:26 Spiel 964 278 MB
+00:05:27 Bild D:\a\drachenwelt\drachenwelt\ergebnis\3_spiel_3.jpg 1024x768
+00:06:17 Spiel 964 8930 MB
+00:06:18 Bild D:\a\drachenwelt\drachenwelt\ergebnis\3_spiel_4.jpg 1024x768
+00:07:04 Spiel 964 8081 MB
+00:07:05 Bild D:\a\drachenwelt\drachenwelt\ergebnis\3_spiel_5.jpg 1024x768
+00:07:51 Spiel 964 6513 MB
+00:07:52 Bild D:\a\drachenwelt\drachenwelt\ergebnis\3_spiel_6.jpg 1024x768
+00:08:39 Spiel 964 4662 MB
+00:08:40 Bild D:\a\drachenwelt\drachenwelt\ergebnis\3_spiel_7.jpg 1024x768
+00:09:26 Spiel 964 3570 MB
+00:09:28 Bild D:\a\drachenwelt\drachenwelt\ergebnis\3_spiel_8.jpg 1024x768
+00:09:32 GUT    Spiel läuft nach 6 Minuten noch 964 3475 MB
+00:09:37 GUT    Startseite ist versteckt 
+00:09:51 Bild D:\a\drachenwelt\drachenwelt\ergebnis\4_zurueck.jpg 1024x768
+00:09:53 GUT    App ist nach dem Spiel wieder da Spielversion 0.5.4
+00:10:04 Ende, Fehler: 0

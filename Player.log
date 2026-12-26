@@ -1,0 +1,137 @@
+Mono path[0] = 'C:/Users/runneradmin/AppData/Roaming/Drachenflug/unity/0.5.4/Drachenflug_Data/Managed'
+Mono config path = 'C:/Users/runneradmin/AppData/Roaming/Drachenflug/unity/0.5.4/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.3.31f1 (52445af23368)
+[Subsystems] Discovering subsystems at path C:/Users/runneradmin/AppData/Roaming/Drachenflug/unity/0.5.4/Drachenflug_Data/UnitySubsystems
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: Microsoft Basic Render Driver (ID=0x8c)
+    Vendor:   Microsoft
+    VRAM:     8189 MB
+FMOD failed to initialize any audio devices, running on emulated software output with no sound. Please check your audio drivers and/or hardware for malfunction.
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.136 seconds
+- Finished resetting the current domain, in  0.003 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+Shader 'Nature/Terrain/Diffuse': dependency 'Details1' shader 'Hidden/TerrainEngine/Details/WavingDoublePass' not found
+Failed to create the D3D11 device
+Dedicated video D3D11 device creation failed (error: 0x887a0004). This device is used specifically for video decoding, we will use software video decoding instead.
+<RI> Initializing input.
+XInput1_3.dll not found. Trying XInput9_1_0.dll instead...
+<RI> Input initialized.
+UnloadTime: 0.854400 ms
+NEXUS Nachladen: an, geladen 8 MB, gewünscht 0 MB, alles voll 0 MB, fest 8 MB, Texturen 0, Budget 1024 MB
+NEXUS Nachladen: an, geladen 8 MB, gewünscht 0 MB, alles voll 0 MB, fest 8 MB, Texturen 0, Budget 1024 MB
+NEXUS Karte: lade Drachenflug
+Internal: JobTempAlloc has allocations that are more than the maximum lifespan of 4 frames old - this is not allowed and likely a leak
+To Debug, run app with -diag-job-temp-memory-leak-validation cmd line argument. This will output the callstacks of the leaked allocations.
+Internal: deleting an allocation that is older than its permitted lifetime of 4 frames (age = 11)
+Unloading 6 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 2.814300 ms
+NEXUS Adern: 30 reiche Adern, 190 Brocken
+NEXUS Dorf: 7 Dörfer in dieser Welt
+NEXUS Wolkenschatten: Shader Hidden/NEXUS/Wolkenschatten
+NEXUS Grafikstufen: an, Zusatz 2, Microsoft Basic Render Driver (8189 MB) sparsam, Shader gut
+NEXUS Bergschatten: bereit
+NEXUS Lichtbild: an, Stufe 3, Shader gut, Stimmung True, Dunst True, Farben True
+NEXUS Oberfläche: an, Stufe 3, Felsschicht 2, Drachenhaut gut, 1 Materialien
+NEXUS Höhlen: 25
+NEXUS Reich: 26 Biome, 51 neue Runen, 50 neue Truhen, 61 neue Marken
+NEXUS Orte: 76 Orte, 71 Runen, 97 Truhen, 8 Flugbahnen, höchster Gipfel (1476.00, 323.86, 972.00)
+NEXUS Drachenei: (1210.86, 160.59, 793.09)
+NEXUS Drachen: 33 wilde Drachen: frostwyrm (1476, 324, 972), sturmdrache (1380, 270, 540), schattenschwinge (588, 245, 1068), giftlindwurm (1404, 200, 1332), knochen (1332, 198, 1668), magma (176, 30, 1836), wald (1811, 83, 181), tiefsee (755, 114, 1783), kristall (1831, 73, 1838), sonne (1816, 46, 686), glutkoenig (165, 90, 1336), jadewaechter (1846, 41, 1244), goldhueter (936, 73, 1287), obsidianjaeger (1351, 69, 195), abend (537, 81, 1417), firn (196, 58, 940), glutherz (1160, 106, 904), hain (179, 86, 173), flut (1646, 63, 1552), firn (-236, 92, 2670), sturmdrache (2201, 151, 2342), magma (2600, 265, 514), sonne (2295, 151, -729), goldhueter (1896, 91, -189), hain (443, 132, -611), kristall (2014, 136, 678), jadewaechter (-400, 154, -49), schattenschwinge (-49, 134, 1732), flut (-424, 49, -330), wald (1639, 134, 2107), knochen (2084, 146, -72), abend (2553, 116, 1943), giftlindwurm (92, 33, -424)
+NEXUS Wesen: hydra nur 1 von 2 Plätzen gefunden
+NEXUS Wesen: schlickhand nur 3 von 8 Plätzen gefunden
+NEXUS Wesen: Tiefenkrake bei (861.47, 59.15, 1499.59), Tiefe 8.3
+NEXUS Wesen: Neunhalshydra bei (941.95, 73.58, 1267.21)
+NEXUS Wesen: Sturmroch bei (1205.91, 95.47, 1150.88)
+NEXUS Wesen: sandlaeufer nur 3 von 6 Plätzen gefunden
+NEXUS Wesen: schilfork nur 2 von 5 Plätzen gefunden
+NEXUS Wesen: Salzkathedrale bei (761.10, 50.12, 64.86)
+NEXUS Wesen: waschbaer nur 1 von 5 Plätzen gefunden
+NEXUS Reich: 609 neue Bewohner, 0 Gruppen ohne Platz
+NEXUS Wesen: 1372 leben in der Welt
+NEXUS Dorf: 32 Wesen wohnen jetzt vor den Dörfern
+NEXUS Bauteile: Mauer aus Fels
+NEXUS Orte: 11 Händler
+NEXUS Wesen: Horizontschlange vor der Küste bei (1000.00, 18.13, -1062.00), Kopf gefunden
+NEXUS Ozean: 8 Orte, 11 Truhen
+NEXUS Ozean: bereit in 1897 ms, Spiegel 18.1, Eis ab 1000000000
+NEXUS Zeitglättung: bereit
+NEXUS Kronendach: 48003 Kronen, 2048 x 2048, 2.0 m je Bildpunkt
+NEXUS Grafikstufen: 19 Wasserflächen spiegeln
+Instancing: Unhandled property 'unity_ObjectToWorldArray'. Values are undefined.
+Instancing: Unhandled property 'unity_WorldToObjectArray'. Values are undefined.
+Unloading 18 unused Assets to reduce memory usage. Loaded Objects now: 67457.
+Total: 42.624700 ms (FindLiveObjects: 7.224900 ms CreateObjectMapping: 4.517400 ms MarkObjects: 30.690900 ms  DeleteObjects: 0.191000 ms)
+
+NEXUS Dorf: 393 Bäume und Felsen weichen den Dörfern
+Instancing: Unhandled property 'unity_ObjectToWorldArray'. Values are undefined.
+Instancing: Unhandled property 'unity_WorldToObjectArray'. Values are undefined.
+NEXUS Nachladen: an, geladen 1406 MB, gewünscht 1406 MB, alles voll 2653 MB, fest 1335 MB, Texturen 739, Budget 2235 MB
+Instancing: Unhandled property 'unity_ObjectToWorldArray'. Values are undefined.
+Instancing: Unhandled property 'unity_WorldToObjectArray'. Values are undefined.
+Instancing: Unhandled property 'unity_ObjectToWorldArray'. Values are undefined.
+Instancing: Unhandled property 'unity_WorldToObjectArray'. Values are undefined.
+Instancing: Unhandled property 'unity_ObjectToWorldArray'. Values are undefined.
+Instancing: Unhandled property 'unity_WorldToObjectArray'. Values are undefined.
+Instancing: Unhandled property 'unity_ObjectToWorldArray'. Values are undefined.
+Instancing: Unhandled property 'unity_WorldToObjectArray'. Values are undefined.
+Instancing: Unhandled property 'unity_ObjectToWorldArray'. Values are undefined.
+Instancing: Unhandled property 'unity_WorldToObjectArray'. Values are undefined.
+Instancing: Unhandled property 'unity_ObjectToWorldArray'. Values are undefined.
+Instancing: Unhandled property 'unity_WorldToObjectArray'. Values are undefined.
+NEXUS Nachladen: an, geladen 1471 MB, gewünscht 1478 MB, alles voll 2666 MB, fest 1336 MB, Texturen 739, Budget 2236 MB
+Instancing: Unhandled property 'unity_ObjectToWorldArray'. Values are undefined.
+Instancing: Unhandled property 'unity_WorldToObjectArray'. Values are undefined.
+Instancing: Unhandled property 'unity_ObjectToWorldArray'. Values are undefined.
+Instancing: Unhandled property 'unity_WorldToObjectArray'. Values are undefined.
+Instancing: Unhandled property 'unity_ObjectToWorldArray'. Values are undefined.
+Instancing: Unhandled property 'unity_WorldToObjectArray'. Values are undefined.
+Instancing: Unhandled property 'unity_ObjectToWorldArray'. Values are undefined.
+Instancing: Unhandled property 'unity_WorldToObjectArray'. Values are undefined.
+Instancing: Unhandled property 'unity_ObjectToWorldArray'. Values are undefined.
+Instancing: Unhandled property 'unity_WorldToObjectArray'. Values are undefined.
+Instancing: Unhandled property 'unity_ObjectToWorldArray'. Values are undefined.
+Instancing: Unhandled property 'unity_WorldToObjectArray'. Values are undefined.
+Instancing: Unhandled property 'unity_ObjectToWorldArray'. Values are undefined.
+Instancing: Unhandled property 'unity_WorldToObjectArray'. Values are undefined.
+Instancing: Unhandled property 'unity_ObjectToWorldArray'. Values are undefined.
+Instancing: Unhandled property 'unity_WorldToObjectArray'. Values are undefined.
+Instancing: Unhandled property 'unity_ObjectToWorldArray'. Values are undefined.
+Instancing: Unhandled property 'unity_WorldToObjectArray'. Values are undefined.
+NEXUS Nachladen: an, geladen 1481 MB, gewünscht 1481 MB, alles voll 2669 MB, fest 1339 MB, Texturen 739, Budget 2239 MB
+Instancing: Unhandled property 'unity_ObjectToWorldArray'. Values are undefined.
+Instancing: Unhandled property 'unity_WorldToObjectArray'. Values are undefined.
+Instancing: Unhandled property 'unity_ObjectToWorldArray'. Values are undefined.
+Instancing: Unhandled property 'unity_WorldToObjectArray'. Values are undefined.
+Instancing: Unhandled property 'unity_ObjectToWorldArray'. Values are undefined.
+Instancing: Unhandled property 'unity_WorldToObjectArray'. Values are undefined.
+Instancing: Unhandled property 'unity_ObjectToWorldArray'. Values are undefined.
+Instancing: Unhandled property 'unity_WorldToObjectArray'. Values are undefined.
+Instancing: Unhandled property 'unity_ObjectToWorldArray'. Values are undefined.
+Instancing: Unhandled property 'unity_WorldToObjectArray'. Values are undefined.
+Instancing: Unhandled property 'unity_ObjectToWorldArray'. Values are undefined.
+Instancing: Unhandled property 'unity_WorldToObjectArray'. Values are undefined.
+Instancing: Unhandled property 'unity_ObjectToWorldArray'. Values are undefined.
+Instancing: Unhandled property 'unity_WorldToObjectArray'. Values are undefined.
+Instancing: Unhandled property 'unity_ObjectToWorldArray'. Values are undefined.
+Instancing: Unhandled property 'unity_WorldToObjectArray'. Values are undefined.
+Instancing: Unhandled property 'unity_ObjectToWorldArray'. Values are undefined.
+Instancing: Unhandled property 'unity_WorldToObjectArray'. Values are undefined.
+Instancing: Unhandled property 'unity_ObjectToWorldArray'. Values are undefined.
+Instancing: Unhandled property 'unity_WorldToObjectArray'. Values are undefined.
+Instancing: Unhandled property 'unity_ObjectToWorldArray'. Values are undefined.
+Instancing: Unhandled property 'unity_WorldToObjectArray'. Values are undefined.
+Instancing: Unhandled property 'unity_ObjectToWorldArray'. Values are undefined.
+Instancing: Unhandled property 'unity_WorldToObjectArray'. Values are undefined.
+Instancing: Unhandled property 'unity_ObjectToWorldArray'. Values are undefined.
+Instancing: Unhandled property 'unity_WorldToObjectArray'. Values are undefined.
