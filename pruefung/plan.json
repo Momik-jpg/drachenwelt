@@ -3,9 +3,7 @@
  "anzahl": 3,
  "sha256": "7b564cdea2a5ba61e4ba5fbda7ba562ecfab684307e1d27816fda5aec03e89cc",
  "teile": [
-  "dorf|2700|dorf|-nexusDorf norrvik,tannbrunn",
-  "abl12|3300|ablauftierkamera,ablaufkohle,ablaufbusch|",
-  "blitz|1500|ablaufblitz|",
-  "blitz2|1500|ablaufblitz|"
+  "birke_a|3600|reichblick|-nexusUltra -nexusHalmeEilig -nexusZaehlen 1 -nexusBlick birke1:3300,2441,1.8,0,-2,10.5;birke2:3300,2441,1.8,120,-2,10.5;birkeweit:3300,2441,35,60,6,10.5|1920",
+  "birke_b|3600|reichblick|-nexusUltra -nexusHalmeEilig -nexusZaehlen 1 -nexusBlick waldweit:1060,820,40,60,8,10.5;birke3:3300,2441,1.8,240,-2,17;norr2:1805,2184,30,45,5,10.5|1920"
  ]
 }
