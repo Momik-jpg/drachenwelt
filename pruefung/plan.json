@@ -1,8 +1,8 @@
 {
- "version": "0.6.6",
+ "version": "0.6.4",
  "anzahl": 3,
- "sha256": "ee20573e88b8e7666e997259a5b61f0d045211829d308bc53e0835caeff1bb7f",
+ "sha256": "f425d3df2a0a0c086834dd5622814b71253d5c4fb701d42bf3fa0b97993f6098",
  "teile": [
-  "kamera|3000|kunstsicht|"
+  "huelle|3000|huelle|0.6.6"
  ]
 }
