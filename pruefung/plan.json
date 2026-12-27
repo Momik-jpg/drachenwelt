@@ -3,6 +3,9 @@
  "anzahl": 3,
  "sha256": "bc467acfceb09332dfa628d964b9b1c638b29c858c585d5d380126a6860df2b7",
  "teile": [
-  "reich|4200|reich|"
+  "kamerawand|3000|kunstsicht|-nexusZiel wand",
+  "kamerawand2|3000|kunstsicht|-nexusZiel wand",
+  "kamerawand3|3000|kunstsicht|-nexusZiel wand",
+  "kamera|3000|kunstsicht|"
  ]
 }
