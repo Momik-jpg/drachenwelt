@@ -3,6 +3,9 @@
  "anzahl": 3,
  "sha256": "f425d3df2a0a0c086834dd5622814b71253d5c4fb701d42bf3fa0b97993f6098",
  "teile": [
-  "huelle|3000|huelle|0.6.5"
+  "blickXa|3600|reichblick|-nexusUltra -nexusHalmeEilig -nexusStark -nexusVergleich -nexusBlick wald:1060,820,2.2,60,2|1920",
+  "blickXb|3600|reichblick|-nexusUltra -nexusHalmeEilig -nexusStark -nexusVergleich -nexusBlick berg:-240,2060,3,25,-4|1920",
+  "blickXc|3600|reichblick|-nexusUltra -nexusHalmeEilig -nexusStark -nexusVergleich -nexusBlick herbst:2432,1752,3,40,4|1920",
+  "blickXd|3600|reichblick|-nexusUltra -nexusHalmeEilig -nexusStark -nexusVergleich -nexusBlick norrvik:1805,2184,6,45,2|1920"
  ]
 }
