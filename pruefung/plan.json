@@ -1,11 +1,16 @@
 {
- "version": "0.6.4",
+ "version": "0.6.5",
  "anzahl": 3,
- "sha256": "f425d3df2a0a0c086834dd5622814b71253d5c4fb701d42bf3fa0b97993f6098",
+ "sha256": "bc467acfceb09332dfa628d964b9b1c638b29c858c585d5d380126a6860df2b7",
  "teile": [
-  "blickXa|3600|reichblick|-nexusUltra -nexusHalmeEilig -nexusStark -nexusVergleich -nexusBlick wald:1060,820,2.2,60,2|1920",
-  "blickXb|3600|reichblick|-nexusUltra -nexusHalmeEilig -nexusStark -nexusVergleich -nexusBlick berg:-240,2060,3,25,-4|1920",
-  "blickXc|3600|reichblick|-nexusUltra -nexusHalmeEilig -nexusStark -nexusVergleich -nexusBlick herbst:2432,1752,3,40,4|1920",
-  "blickXd|3600|reichblick|-nexusUltra -nexusHalmeEilig -nexusStark -nexusVergleich -nexusBlick norrvik:1805,2184,6,45,2|1920"
+  "klang|3000|klang,volk|",
+  "klang2|3000|klang,volk|",
+  "klang3|3000|klang,volk|",
+  "reiten|3900|reiten|-nexusReiten mammut,saebelzahnkatze,eisbaer,elch,rentier,wollnashorn,hoehlenloewe",
+  "reiten2|3900|reiten|-nexusReiten mammut",
+  "kampf|2700|kampf,schwung,waffen,speichern|",
+  "kampf2|2700|kampf,schwung,waffen,speichern|",
+  "kamerawand|3000|kunstsicht|-nexusZiel wand",
+  "kamerawand2|3000|kunstsicht|-nexusZiel wand"
  ]
 }
