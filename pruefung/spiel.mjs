@@ -43,5 +43,10 @@ if (ende === null) { bericht('Zeit um, beendet'); p.kill(); await new Promise((o
 if (fs.existsSync(stand)) for (const d of fs.readdirSync(stand)) if (d.endsWith('.json')) fs.copyFileSync(path.join(stand, d), path.join(aus, 'nachher_' + d));
 const log = fs.readFileSync(path.join(aus, 'log.txt'), 'utf8').split('\n');
 bericht(`${name}: Endcode ${ende}, ${Math.round((Date.now() - t0) / 1000)} s, Speicher höchstens ${(hoch / 2 ** 30).toFixed(1)} GB, Ausnahmen ${log.filter((z) => z.includes('Exception')).length}, OK ${log.filter((z) => z.includes('OK  ')).length}`);
+if (ende) {   // Absturz: Modul und Stelle stehen im Ereignisprotokoll von Windows
+  await new Promise((ok) => setTimeout(ok, 8000));
+  const e = ps('-Command', "Get-WinEvent -FilterHashtable @{LogName='Application'; ProviderName='Application Error','Windows Error Reporting'} -MaxEvents 4 -ErrorAction SilentlyContinue | ForEach-Object { $_.Message }");
+  for (const z of e.split('\n').filter((z) => z.trim()).slice(0, 40)) bericht('ABSTURZ ' + z.trim().slice(0, 200));
+}
 for (const z of log.filter((z) => /ENDE|FEHLER|Exception|Renderer:/.test(z)).slice(0, 30)) bericht(z.trim().slice(0, 220));
 spawnSync('powershell', ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', 'pruefung/klein.ps1', roh, aus], { stdio: 'inherit' });
