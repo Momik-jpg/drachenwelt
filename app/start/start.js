@@ -23,6 +23,7 @@ function fehler(text) { balken.style.visibility = 'hidden'; info.textContent = '
 api.unityFortschritt((f) => {
   if (f.schritt === 'laden') { balken.style.visibility = 'visible'; balken.firstElementChild.style.width = f.prozent + '%'; info.textContent = `Lade das Spiel: ${f.prozent} %, ${gb(f.mb * 1048576)}`; }
   else if (f.schritt === 'entpacken') info.textContent = 'Entpacke das Spiel. Das dauert einige Minuten.';
+  else if (f.schritt === 'zusammensetzen') { balken.style.visibility = 'visible'; balken.firstElementChild.style.width = f.prozent + '%'; info.textContent = `Setze die neue Version zusammen: ${f.prozent} %`; }
   else if (f.schritt === 'start') { balken.style.visibility = 'hidden'; info.textContent = 'Das Spiel startet …'; }
   else if (f.schritt === 'beendet') suchen();
   else if (f.schritt === 'fehler') fehler(f.text);
