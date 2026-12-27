@@ -3,9 +3,8 @@
  "anzahl": 3,
  "sha256": "f425d3df2a0a0c086834dd5622814b71253d5c4fb701d42bf3fa0b97993f6098",
  "teile": [
-  "vkVa|3600|reichblick|-nexusUltra -nexusHalmeEilig -nexusStark -nexusVergleich -nexusBlick nestnah:1005,765,5,0,14;wald:1060,820,2.2,60,2|1920",
-  "vkVb|3600|reichblick|-nexusUltra -nexusHalmeEilig -nexusStark -nexusVergleich -nexusBlick herbst:2432,1752,3,40,4;norrvik:1805,2184,6,45,2|1920",
-  "vkVc|3600|reichblick|-nexusUltra -nexusHalmeEilig -nexusStark -nexusVergleich -nexusBlick lavaseenacht:2519,452,3.5,0,8,22;berg:-240,2060,3,25,-4|1920",
-  "vkVd|3600|reichblick|-nexusKarte insel -nexusUltra -nexusHalmeEilig -nexusStark -nexusVergleich -nexusBlick ilavasee:3049,3101,3.5,0,8,10.5;ilavastrom:2953,2973,2.8,301,10,10.5|1920"
+  "vkWa|3600|reichblick|-nexusUltra -nexusHalmeEilig -nexusStark -nexusVergleich -nexusBlick wald:1060,820,2.2,60,2;berg:-240,2060,3,25,-4|1920",
+  "vkWb|3600|reichblick|-nexusUltra -nexusHalmeEilig -nexusStark -nexusVergleich -nexusRueckwurf 1.7 -nexusBlick wald:1060,820,2.2,60,2;berg:-240,2060,3,25,-4|1920",
+  "vkWc|3600|reichblick|-nexusUltra -nexusHalmeEilig -nexusStark -nexusVergleich -nexusBlick herbst:2432,1752,3,40,4;lavaseenacht:2519,452,3.5,0,8,22|1920"
  ]
 }
