@@ -1,12 +1,17 @@
 {
- "version": "0.6.2",
+ "version": "0.6.3",
  "anzahl": 3,
- "sha256": "964ffe7f779f9f083090dd1c115f6f9665a4e6c872d05b3aeb40e28c207c2da9",
+ "sha256": "8a3c04e33dcf290b64bf396982cc4e3c70e45647ad48a995abf0ba43cf6bc1b9",
  "teile": [
-  "roh_birke2|3600|reichblick|-nexusUltra -nexusHalmeEilig -nexusStark -nexusBilder 4 -nexusTakt 80 -nexusRohbilder 24 -nexusBlick birke2:2080,1520,1.8,120,-2,10.5|1920",
-  "roh_wald|3600|reichblick|-nexusUltra -nexusHalmeEilig -nexusStark -nexusBilder 4 -nexusTakt 80 -nexusRohbilder 24 -nexusBlick wald:1060,820,2.2,60,2|1920",
-  "neu80|3600|reichblick|-nexusUltra -nexusHalmeEilig -nexusStark -nexusBilder 24 -nexusTakt 80 -nexusBlick birke2:2080,1520,1.8,120,-2,10.5;wald:1060,820,2.2,60,2|1920",
-  "neust|3600|reichblick|-nexusUltra -nexusHalmeEilig -nexusStark -nexusBilder 24 -nexusTakt 100000 -nexusBlick birke2:2080,1520,1.8,120,-2,10.5;wald:1060,820,2.2,60,2|1920",
-  "alt80|3600|reichblick|-nexusUltra -nexusHalmeEilig -nexusStark -nexusBilder 24 -nexusTakt 80 -nexusVierfach -nexusBlick birke2:2080,1520,1.8,120,-2,10.5;wald:1060,820,2.2,60,2|1920"
+  "tief_mit_wald|1500|mess|-nexusStufe 3 -nexusStark -nexusGenau -nexusNurBild -nexusSkala 1 -nexusOrt wald|1280",
+  "tief_ohne_wald|1500|mess|-nexusStufe 3 -nexusStark -nexusGenau -nexusNurBild -nexusSkala 1 -nexusOrt wald -nexusOhneVortiefe|1280",
+  "tief_mit_wiese|1500|mess|-nexusStufe 3 -nexusStark -nexusGenau -nexusNurBild -nexusSkala 1 -nexusOrt wiese|1280",
+  "tief_ohne_wiese|1500|mess|-nexusStufe 3 -nexusStark -nexusGenau -nexusNurBild -nexusSkala 1 -nexusOrt wiese -nexusOhneVortiefe|1280",
+  "loch_mit|3600|reichblick|-nexusUltra -nexusHalmeEilig -nexusStark -nexusBilder 14 -nexusTakt 100000 -nexusBlick wald:1060,820,2.2,60,2;birke2:2080,1520,1.8,120,-2,10.5;herbst:2432,1752,3,40,4;nestnah:1005,765,5,0,14|1920",
+  "loch_ohne|3600|reichblick|-nexusUltra -nexusHalmeEilig -nexusStark -nexusBilder 14 -nexusTakt 100000 -nexusOhneVortiefe -nexusBlick wald:1060,820,2.2,60,2;birke2:2080,1520,1.8,120,-2,10.5;herbst:2432,1752,3,40,4;nestnah:1005,765,5,0,14|1920",
+  "roh67_birke2|3600|reichblick|-nexusUltra -nexusHalmeEilig -nexusStark -nexusBilder 4 -nexusTakt 80 -nexusSkala 0.67 -nexusRohbilder 28 -nexusBlick birke2:2080,1520,1.8,120,-2,10.5|1920",
+  "roh67_wald|3600|reichblick|-nexusUltra -nexusHalmeEilig -nexusStark -nexusBilder 4 -nexusTakt 80 -nexusSkala 0.67 -nexusRohbilder 28 -nexusBlick wald:1060,820,2.2,60,2|1920",
+  "roh85_birke2|3600|reichblick|-nexusUltra -nexusHalmeEilig -nexusStark -nexusBilder 4 -nexusTakt 80 -nexusSkala 0.85 -nexusRohbilder 28 -nexusBlick birke2:2080,1520,1.8,120,-2,10.5|1920",
+  "roh85_wald|3600|reichblick|-nexusUltra -nexusHalmeEilig -nexusStark -nexusBilder 4 -nexusTakt 80 -nexusSkala 0.85 -nexusRohbilder 28 -nexusBlick wald:1060,820,2.2,60,2|1920"
  ]
 }
