@@ -43,6 +43,10 @@ if (ende === null) { bericht('Zeit um, beendet'); p.kill(); await new Promise((o
 if (fs.existsSync(stand)) for (const d of fs.readdirSync(stand)) if (d.endsWith('.json')) fs.copyFileSync(path.join(stand, d), path.join(aus, 'nachher_' + d));
 const log = fs.readFileSync(path.join(aus, 'log.txt'), 'utf8').split('\n');
 bericht(`${name}: Endcode ${ende}, ${Math.round((Date.now() - t0) / 1000)} s, Speicher höchstens ${(hoch / 2 ** 30).toFixed(1)} GB, Ausnahmen ${log.filter((z) => z.includes('Exception')).length}, OK ${log.filter((z) => z.includes('OK  ')).length}`);
+if (name.startsWith('ende')) for (let i = 2; i <= 8; i++) {   // nur das Beenden prüfen: denselben kurzen Teil noch siebenmal
+  const lg = path.join(aus, `log${i}.txt`), c = await new Promise((ok) => { const q = spawn(exe, ['-screen-fullscreen', '0', '-screen-width', breite, '-screen-height', String(Math.round(breite * 9 / 16)), '-nexusSpiel', roh, '-nexusNur', teile, '-nexusKurz', '-logFile', lg], { stdio: 'ignore' }); const zu = setTimeout(() => q.kill(), 400000); q.on('exit', (x) => { clearTimeout(zu); ok(x); }); });
+  bericht(`Lauf ${i}: Ende ${c}, ${fs.readFileSync(lg, 'utf8').includes('Spieltest: ENDE') ? 'bis zum Schluss' : 'NICHT bis zum Schluss'}`); if (c) ende = c;
+}
 if (ende) {   // Absturz: Modul und Stelle stehen im Ereignisprotokoll von Windows
   await new Promise((ok) => setTimeout(ok, 8000));
   const e = ps('-Command', "Get-WinEvent -FilterHashtable @{LogName='Application'; ProviderName='Application Error','Windows Error Reporting'} -MaxEvents 4 -ErrorAction SilentlyContinue | ForEach-Object { $_.Message }");
