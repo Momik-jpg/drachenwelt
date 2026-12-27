@@ -44,3 +44,23 @@ jobs:
               --title "Drachenflug Unity $V" \
               --notes "Unity-Version (volle Leistung) in Teilen. Wird von der Drachenflug-App (ab 0.5.2) über den Knopf „Unity-Version“ geladen und gestartet."
           fi
+      - name: Teil-Updates bauen (nur die Unterschiede zur freigegebenen und zur vorigen Version)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          V=${{ steps.zip.outputs.version }}
+          mkdir -p w/app w/scripts neu
+          curl -fsS --retry 3 -o w/app/teilupdate.js "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/main/app/teilupdate.js"
+          curl -fsS --retry 3 -o w/scripts/teilupdate-bauen.mjs "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/main/scripts/teilupdate-bauen.mjs"
+          rm -f "Drachenflug-Unity-$V.zip".0*
+          unzip -q "Drachenflug-Unity-$V.zip" -d neu && rm "Drachenflug-Unity-$V.zip"
+          for A in $(jq -r '[.version] + ((.von // {}) | keys) | unique | .[]' unity/stand.json); do
+            [ "$A" = "$V" ] && continue
+            mkdir -p alt teile && gh release download "unity-v$A" --pattern '*.zip.0*' --dir teile
+            cat teile/*.zip.0* > alt.zip && rm -r teile && unzip -q alt.zip -d alt && rm alt.zip
+            T="Drachenflug-Unity-$V-von-$A.teil"
+            node w/scripts/teilupdate-bauen.mjs alt neu "$T" "$A" "$V" probe
+            rm -r alt probe
+            if [ "$(stat -c %s "$T")" -lt 1900000000 ]; then gh release upload "unity-v$V" "$T" "$T.json" --clobber; fi
+            rm "$T" "$T.json"; df -h . | tail -1
+          done
