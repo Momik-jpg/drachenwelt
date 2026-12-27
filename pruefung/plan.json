@@ -1,10 +1,23 @@
 {
- "version": "0.5.6",
+ "version": "0.5.7",
  "anzahl": 3,
- "sha256": "7b564cdea2a5ba61e4ba5fbda7ba562ecfab684307e1d27816fda5aec03e89cc",
+ "sha256": "4578f6da7e2151040b9f11c27844b2bbccf1be1a7a28beb77e80e308911f081a",
  "teile": [
+  "sammeln|2700|sammeln,sammelgriff|",
+  "hoch|2700|reichblick|-nexusHoch -nexusHalmeEilig -nexusBlick nestnah:1005,765,5,0,14;wald:1060,820,2.2,60,2;herbst:2432,1752,3,40,4|1600",
+  "schnee|2700|ernte,schnee|",
+  "blick6|3600|reichblick|-nexusUltra -nexusHalmeEilig -nexusBlick nestnah:1005,765,5,0,14;wald:1060,820,2.2,60,2;herbst:2432,1752,3,40,4|1600",
+  "busch|3000|reichblick|-nexusUltra -nexusHalmeEilig -nexusBilder 30 -nexusSkala 0.6 -nexusBlick buschnah:1060,820,1.4,60,2;buschweit:1005,765,3,40,2|1600",
+  "vk2|4800|reichblick|-nexusUltra -nexusHalmeEilig -nexusBlick herbst:2432,1752,3,40,4;berg:-240,2060,3,25,-4|1920",
+  "abl11|3300|ablaufatem,ablaufflucht,ablaufblitz|",
+  "abl12|3300|ablauftierkamera,ablaufkohle,ablaufbusch|",
+  "fels_a|3600|reichblick|-nexusUltra -nexusHalmeEilig -nexusZaehlen 1 -nexusBlick alpental:1005,765,30,0,2;nah:1005,765,5,180,2;norrvik:1805,2184,6,45,2|1920",
+  "fels_i|3600|reichblick|-nexusKarte insel -nexusUltra -nexusHalmeEilig -nexusZaehlen 1 -nexusBlick schlucht:3500,625,2,60,0;luft:3380,520,90,50,20;kueste:3400,1312,25,300,5|1920",
   "birke_a|3600|reichblick|-nexusUltra -nexusHalmeEilig -nexusZaehlen 1 -nexusBlick birke1:2300,1441,1.8,0,-2,10.5;birke2:2080,1520,1.8,120,-2,10.5;birkeweit:2000,1520,40,80,8,10.5|1920",
   "birke_b|3600|reichblick|-nexusUltra -nexusHalmeEilig -nexusZaehlen 1 -nexusBlick fichte:1360,2720,1.8,45,-2,10.5;dschungel:640,-720,1.8,60,-2,10.5;dschungelweit:640,-720,60,60,8,10.5|1920",
-  "birke_i|3600|reichblick|-nexusKarte insel -nexusUltra -nexusHalmeEilig -nexusZaehlen 1 -nexusBlick ibirke:1240,600,1.8,30,-2,10.5;ibirkeweit:1080,760,40,30,8,10.5|1920"
+  "birke_i|3600|reichblick|-nexusKarte insel -nexusUltra -nexusHalmeEilig -nexusZaehlen 1 -nexusBlick ibirke:1240,600,1.8,30,-2,10.5;ibirkeweit:1080,760,40,30,8,10.5|1920",
+  "birke_j|3600|reichblick|-nexusUltra -nexusHalmeEilig -nexusZaehlen 1 -nexusBlick herbst1:2300,1441,1.8,0,-2,10.5,2.2;winter1:2300,1441,1.8,0,-2,10.5,3.2;fruehling1:2300,1441,1.8,0,-2,10.5,0.3|1920",
+  "birke_h|3600|reichblick|-nexusHoch -nexusHalmeEilig -nexusZaehlen 1 -nexusBlick birke1:2300,1441,1.8,0,-2,10.5;birkeweit:2000,1520,40,80,8,10.5|1920",
+  "birke_s|3600|reichblick|-nexusSchnell -nexusHalmeEilig -nexusZaehlen 1 -nexusBlick birke1:2300,1441,1.8,0,-2,10.5;birkeweit:2000,1520,40,80,8,10.5|1920"
  ]
 }
