@@ -1,10 +1,11 @@
 {
- "version": "0.6.5",
+ "version": "0.6.4",
  "anzahl": 3,
- "sha256": "bc467acfceb09332dfa628d964b9b1c638b29c858c585d5d380126a6860df2b7",
+ "sha256": "f425d3df2a0a0c086834dd5622814b71253d5c4fb701d42bf3fa0b97993f6098",
  "teile": [
-  "lava|2700|lava|",
-  "ilava|2700|lava|-nexusKarte insel",
-  "lavanx|3600|reichblick|-nexusUltra -nexusHalmeEilig -nexusBlick lavaschollen:2799,926,2.8,212,8,10.5;lavastromlang:2210,722,4,120,2,18;lavaweit:2380,330,30,37,8,10.5|1920"
+  "blickYa|3600|reichblick|-nexusUltra -nexusHalmeEilig -nexusStark -nexusVergleich -nexusRueckwurf 7 -nexusBlick lavanacht:2519,452,3.5,0,8,22|1920",
+  "blickYb|3600|reichblick|-nexusUltra -nexusHalmeEilig -nexusStark -nexusVergleich -nexusRueckwurf 7 -nexusBlick feuernacht:1805,2184,6,45,2,21.5|1920",
+  "blickYc|3600|reichblick|-nexusUltra -nexusHalmeEilig -nexusStark -nexusVergleich -nexusRueckwurf 7 -nexusBlick berg:-240,2060,3,25,-4|1920",
+  "blickYd|3600|reichblick|-nexusUltra -nexusHalmeEilig -nexusStark -nexusVergleich -nexusRueckwurf 7 -nexusBlick wald:1060,820,2.2,60,2,17.5|1920"
  ]
 }
