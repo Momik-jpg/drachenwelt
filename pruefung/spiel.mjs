@@ -5,7 +5,7 @@ import crypto from 'node:crypto';
 import { spawn, spawnSync } from 'node:child_process';
 const plan = JSON.parse(fs.readFileSync('pruefung/plan.json', 'utf8'));
 const [name, sek, teile, schalter = '', mass = '960'] = process.argv[2].split('|');
-const [breite, hoch = String(Math.round(mass * 9 / 16))] = mass.split('x');   // 1920 oder 1920x804
+const [breite, zeilen = String(Math.round(mass * 9 / 16))] = mass.split('x');   // 1920 oder 1920x804
 const aus = path.resolve('ergebnis', name); fs.mkdirSync(aus, { recursive: true });
 const bericht = (t) => { const z = new Date().toISOString().slice(11, 19) + ' ' + t; console.log(z); fs.appendFileSync(path.join(aus, 'bericht.txt'), z + '\n'); };
 const ort = path.join(process.env.RUNNER_TEMP, 'spiel'), zip = ort + '.zip'; fs.mkdirSync(ort, { recursive: true });
@@ -84,7 +84,7 @@ if (name.startsWith('alt')) { fs.mkdirSync(stand, { recursive: true }); fs.copyF
 if (/^(vk|blick)/.test(name)) bericht('Bildschirm ' + ps('-Command', 'Set-DisplayResolution -Width 1920 -Height 1080 -Force; Add-Type -AssemblyName System.Windows.Forms; [System.Windows.Forms.Screen]::PrimaryScreen.Bounds.ToString()'));   // sonst kürzt Windows das Fenster auf 1024x768
 // normaler Start: Auswahl ansehen, mit Enter ins Spiel, jede Minute ein Bild vom Bildschirm, Pausenmenü, am Schluss Spielstand mitnehmen
 const plan2 = teile === 'start' ? [[45, '', 'auswahl'], [50, '{ENTER}', ''], [140, '', 'spiel1'], [200, 'w', 'spiel2'], [230, '{ESC}', ''], [240, '', 'pause'], [250, '{ESC}', ''], [300, '', 'spiel3']] : [];
-const p = spawn(exe, ['-screen-fullscreen', '0', '-screen-width', breite, '-screen-height', hoch, ...(teile === 'start' ? [] : teile === 'mess' ? ['-nexusMess', roh] : ['-nexusSpiel', roh, '-nexusNur', teile, '-nexusKurz']), ...schalter.split(' ').filter(Boolean), '-logFile', path.join(aus, 'log.txt')], { stdio: 'ignore' });
+const p = spawn(exe, ['-screen-fullscreen', '0', '-screen-width', breite, '-screen-height', zeilen, ...(teile === 'start' ? [] : teile === 'mess' ? ['-nexusMess', roh] : ['-nexusSpiel', roh, '-nexusNur', teile, '-nexusKurz']), ...schalter.split(' ').filter(Boolean), '-logFile', path.join(aus, 'log.txt')], { stdio: 'ignore' });
 let hoch = 0, ende = null; p.on('exit', (c) => { ende = c; });
 const t0 = Date.now();
 while (ende === null && Date.now() - t0 < sek * 1000) {
@@ -98,7 +98,7 @@ if (fs.existsSync(stand)) for (const d of fs.readdirSync(stand)) if (d.endsWith(
 const log = fs.readFileSync(path.join(aus, 'log.txt'), 'utf8').split('\n');
 bericht(`${name}: Endcode ${ende}, ${Math.round((Date.now() - t0) / 1000)} s, Speicher höchstens ${(hoch / 2 ** 30).toFixed(1)} GB, Ausnahmen ${log.filter((z) => z.includes('Exception')).length}, OK ${log.filter((z) => z.includes('OK  ')).length}`);
 if (name.startsWith('ende')) for (let i = 2; i <= 8; i++) {   // nur das Beenden prüfen: denselben kurzen Teil noch siebenmal
-  const lg = path.join(aus, `log${i}.txt`), c = await new Promise((ok) => { const q = spawn(exe, ['-screen-fullscreen', '0', '-screen-width', breite, '-screen-height', hoch, '-nexusSpiel', roh, '-nexusNur', teile, '-nexusKurz', '-logFile', lg], { stdio: 'ignore' }); const zu = setTimeout(() => q.kill(), 400000); q.on('exit', (x) => { clearTimeout(zu); ok(x); }); });
+  const lg = path.join(aus, `log${i}.txt`), c = await new Promise((ok) => { const q = spawn(exe, ['-screen-fullscreen', '0', '-screen-width', breite, '-screen-height', zeilen, '-nexusSpiel', roh, '-nexusNur', teile, '-nexusKurz', '-logFile', lg], { stdio: 'ignore' }); const zu = setTimeout(() => q.kill(), 400000); q.on('exit', (x) => { clearTimeout(zu); ok(x); }); });
   bericht(`Lauf ${i}: Ende ${c}, ${fs.readFileSync(lg, 'utf8').includes('Spieltest: ENDE') ? 'bis zum Schluss' : 'NICHT bis zum Schluss'}`); if (c) ende = c;
 }
 if (ende) {   // Absturz: Modul und Stelle stehen im Ereignisprotokoll von Windows
