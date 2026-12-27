@@ -3,7 +3,7 @@
  "anzahl": 3,
  "sha256": "93df58df89842751cfdbe986280856e9770607a7a806c6d9956736430587fb18",
  "teile": [
-  "updates59|1800|vergleich|0.5.9,3",
-  "updates60|1800|vergleich|0.6.0,3"
+  "teil60|2400|vergleich|0.6.0,3,bauen",
+  "teil59|2400|vergleich|0.5.9,3,bauen"
  ]
 }
