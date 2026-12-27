@@ -25,9 +25,9 @@ if (fs.existsSync('pruefung/Assembly-CSharp.dll')) {   // Messfassung der Skript
 }
 const roh = path.join(process.env.RUNNER_TEMP, 'bilder'); fs.mkdirSync(roh);
 if (teile === 'zeile') {   // die Messzeile für Spieler genau so ausführen, nur kleiner und ohne die langen Teile
-  const z = path.join(process.env.APPDATA, 'Drachenflug', 'unity'); fs.mkdirSync(z, { recursive: true }); fs.symlinkSync(ort, path.join(z, plan.version), 'junction');
+  const ad = path.join(process.env.RUNNER_TEMP, 'appdata'), z = path.join(ad, 'Drachenflug', 'unity'); fs.mkdirSync(z, { recursive: true }); fs.renameSync(ort, path.join(z, plan.version));
   const t = fs.readFileSync('pruefung/messen.ps1', 'utf8').replace('$a -logFile', '$a -nexusNurBild -screen-fullscreen 0 -screen-width 640 -screen-height 360 -logFile'); fs.writeFileSync('messen_test.ps1', t + '\nWrite-Host "ZWISCHENABLAGE"; Get-Clipboard\n');
-  const r = spawnSync('powershell', ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', 'messen_test.ps1'], { encoding: 'utf8' }); for (const q of (r.stdout + '\n' + r.stderr).split('\n')) if (q.trim()) bericht(q.trim().slice(0, 240)); bericht('zeile: Endcode ' + r.status); process.exit(0);
+  const r = spawnSync('powershell', ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', 'messen_test.ps1'], { encoding: 'utf8', env: { ...process.env, APPDATA: ad } }); for (const q of (r.stdout + '\n' + r.stderr).split('\n')) if (q.trim()) bericht(q.trim().slice(0, 240)); bericht('zeile: Endcode ' + r.status); process.exit(0);
 }
 const ps = (...a) => (spawnSync('powershell', ['-NoProfile', '-ExecutionPolicy', 'Bypass', ...a], { encoding: 'utf8' }).stdout || '').trim();
 const stand = path.join(process.env.USERPROFILE, 'AppData', 'LocalLow', 'Momik', 'Drachenflug');
