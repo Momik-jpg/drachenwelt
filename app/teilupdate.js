@@ -1,5 +1,5 @@
 // Teil-Updates: Eine neue Spielversion besteht zum grössten Teil aus denselben Daten wie die alte. Diese Datei beschreibt den Unterschied als
-// Liste von Stücken: "aus der alten Version kopieren" oder "neu, gepackt in dieser Datei". So lädt die App rund 0,4 statt 4,2 GB.
+// Liste von Stücken: "aus der alten Version kopieren" oder "neu, gepackt in dieser Datei". So lädt die App oft nur ein paar hundert MB statt 4,2 GB.
 // bauen() läuft beim Veröffentlichen (scripts/teilupdate-bauen.mjs), anwenden() in der App. Ohne Electron, damit es sich einzeln prüfen lässt.
 // Aufbau der Datei: 9 Byte Kennung, 4 Byte Länge des Verzeichnisses (LE), Verzeichnis (JSON, gepackt), danach die neuen Stücke.
 const path = require('node:path');

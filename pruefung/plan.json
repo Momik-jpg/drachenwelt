@@ -1,9 +1,15 @@
 {
- "version": "0.6.1",
+ "version": "0.6.2",
  "anzahl": 3,
- "sha256": "93df58df89842751cfdbe986280856e9770607a7a806c6d9956736430587fb18",
+ "sha256": "964ffe7f779f9f083090dd1c115f6f9665a4e6c872d05b3aeb40e28c207c2da9",
  "teile": [
-  "teil60|2400|vergleich|0.6.0,3,bauen",
-  "teil59|2400|vergleich|0.5.9,3,bauen"
+  "scharf0_neu|3600|reichblick|-nexusUltra -nexusHalmeEilig -nexusStark -nexusBilder 30 -nexusBlick wald:1060,820,2.2,60,2;herbst:2432,1752,3,40,4|1920",
+  "scharf0_alt|3600|reichblick|-nexusUltra -nexusHalmeEilig -nexusStark -nexusBilder 30 -nexusVierfach -nexusBlick wald:1060,820,2.2,60,2;herbst:2432,1752,3,40,4|1920",
+  "scharf0_sieb|3600|reichblick|-nexusUltra -nexusHalmeEilig -nexusStark -nexusBilder 30 -nexusHalmeOhneSieb -nexusBlick wald:1060,820,2.2,60,2;herbst:2432,1752,3,40,4|1920",
+  "scharf1_neu|3600|reichblick|-nexusUltra -nexusHalmeEilig -nexusStark -nexusBilder 30 -nexusBlick nestnah:1005,765,5,0,14;birke2:2080,1520,1.8,120,-2,10.5|1920",
+  "scharf1_alt|3600|reichblick|-nexusUltra -nexusHalmeEilig -nexusStark -nexusBilder 30 -nexusVierfach -nexusBlick nestnah:1005,765,5,0,14;birke2:2080,1520,1.8,120,-2,10.5|1920",
+  "scharf1_sieb|3600|reichblick|-nexusUltra -nexusHalmeEilig -nexusStark -nexusBilder 30 -nexusHalmeOhneSieb -nexusBlick nestnah:1005,765,5,0,14;birke2:2080,1520,1.8,120,-2,10.5|1920",
+  "neu|200|start||1024",
+  "startinsel|160|start|-nexusKarte insel|1024"
  ]
 }
