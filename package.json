@@ -1,6 +1,6 @@
 {
   "name": "drachenflug",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "description": "Drachenflug: lädt, aktualisiert und startet das Unity-Spiel",
   "scripts": {
     "start": "electron .",
