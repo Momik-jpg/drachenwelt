@@ -3,8 +3,9 @@
  "anzahl": 3,
  "sha256": "93df58df89842751cfdbe986280856e9770607a7a806c6d9956736430587fb18",
  "teile": [
-  "neu|200|start||1024",
-  "startinsel|160|start|-nexusKarte insel|1024",
-  "ozean|2400|ozean|"
+  "nativ_wald|1500|mess|-nexusStufe 3 -nexusStark -nexusGenau -nexusNurBild -nexusSkala 1 -nexusOrt wald|1280",
+  "vierfach_wald|1500|mess|-nexusStufe 3 -nexusStark -nexusGenau -nexusNurBild -nexusSkala 1 -nexusOrt wald -nexusVierfach|1280",
+  "nativ_wiese|1500|mess|-nexusStufe 3 -nexusStark -nexusGenau -nexusNurBild -nexusSkala 1 -nexusOrt wiese|1280",
+  "vierfach_wiese|1500|mess|-nexusStufe 3 -nexusStark -nexusGenau -nexusNurBild -nexusSkala 1 -nexusOrt wiese -nexusVierfach|1280"
  ]
 }
