@@ -3,11 +3,6 @@
  "anzahl": 3,
  "sha256": "f425d3df2a0a0c086834dd5622814b71253d5c4fb701d42bf3fa0b97993f6098",
  "teile": [
-  "bild5a|3300|ablaufbild|-nexusBilder 30|1600",
-  "abl12a|3300|ablauftierkamera,ablaufkohle,ablaufbusch|",
-  "bild5b|3300|ablaufbild|-nexusBilder 30|1600",
-  "abl12b|3300|ablauftierkamera,ablaufkohle,ablaufbusch|",
-  "bild5c|3300|ablaufbild|-nexusBilder 30|1600",
-  "abl12c|3300|ablauftierkamera,ablaufkohle,ablaufbusch|"
+  "huelle|3000|huelle|0.6.4"
  ]
 }
