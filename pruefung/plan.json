@@ -1,9 +1,10 @@
 {
- "version": "0.6.5",
+ "version": "0.6.4",
  "anzahl": 3,
- "sha256": "bc467acfceb09332dfa628d964b9b1c638b29c858c585d5d380126a6860df2b7",
+ "sha256": "f425d3df2a0a0c086834dd5622814b71253d5c4fb701d42bf3fa0b97993f6098",
  "teile": [
-  "blickF|3600|reichblick|-nexusUltra -nexusHalmeEilig -nexusStark -nexusBilder 16 -nexusTakt 80 -nexusBlick frostwand:215.4,2553.6,3,218,-20,10.5;frostnah:215.4,2553.6,1.7,230,5,10.5;wand1:-775.8,317.2,3,110,-20,10.5;herbstboden:2432,1752,1.6,40,25,10.5|1920",
-  "blickG|3600|reichblick|-nexusUltra -nexusHalmeEilig -nexusStark -nexusBilder 16 -nexusTakt 80 -nexusBlick schneeboden:-461,2512,1.8,45,15,10.5;savanne:1004,-691,2.6,45,4,10.5;fernberg:671,592,40,330,-6,10.5|1920"
+  "blick4a|5400|reichblick|-nexusUltra -nexusHalmeEilig -nexusStark -nexusVierK -nexusOhneRueckwurf -nexusOhneSichttiefe -nexusBilder 16 -nexusTakt 80 -nexusBlick lavastrom:2210,722,4,120,2,18;birken:2313,1262,2.6,180,6,10.5|1920",
+  "blick4b|5400|reichblick|-nexusUltra -nexusHalmeEilig -nexusStark -nexusVierK -nexusOhneRueckwurf -nexusOhneSichttiefe -nexusBilder 16 -nexusTakt 80 -nexusBlick inselgruppe:671,592,40,330,-6,10.5;berg:-240,2060,3,25,-4,10.5|1920",
+  "blick4c|5400|reichblick|-nexusUltra -nexusHalmeEilig -nexusStark -nexusVierK -nexusOhneRueckwurf -nexusOhneSichttiefe -nexusBilder 16 -nexusTakt 80 -nexusBlick wasserfall:-775.8,317.2,3,110,-20,10.5;wald:1060,820,2.2,60,2,17.5|1920"
  ]
 }
