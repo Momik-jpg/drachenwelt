@@ -3,6 +3,11 @@
  "anzahl": 3,
  "sha256": "93df58df89842751cfdbe986280856e9770607a7a806c6d9956736430587fb18",
  "teile": [
+  "lava|2700|lava|",
+  "ilava|2700|lava|-nexusKarte insel",
+  "lava_z|3600|reichblick|-nexusUltra -nexusHalmeEilig -nexusZaehlen 1 -nexusBlick lavasee:2519,452,3.5,0,8,10.5;lavastrom:2326,667,2.8,210,10,10.5|1920",
+  "lava_n|3600|reichblick|-nexusUltra -nexusHalmeEilig -nexusBlick lavaseenacht:2519,452,3.5,0,8,22;lavastromlang:2210,722,4,120,2,18;lavaweit:2380,330,30,37,8,10.5|1920",
+  "ilava_b|3600|reichblick|-nexusKarte insel -nexusUltra -nexusHalmeEilig -nexusZaehlen 1 -nexusBlick ilavasee:3049,3101,3.5,0,8,10.5;ilavastrom:2953,2973,2.8,301,10,10.5|1920",
   "bild5|3300|ablaufbild|-nexusBilder 30|1600",
   "blick5|3600|reichblick|-nexusUltra -nexusHalmeEilig -nexusBlick berg:-240,2060,3,25,-4;hoehle:527,2316,5,0,8;hoehle2:527,2316,5,180,8;norrvik:1805,2184,6,45,2|1600",
   "katzen|3000|fabel4|-nexusFabel hoehlenloewe,saebelzahnkatze,luchs,schneeleopard,eisbaer",
@@ -73,11 +78,6 @@
   "boden_b|3600|reichblick|-nexusUltra -nexusHalmeEilig -nexusBlick lava:2520,500,2.6,45,4,10.5;eis:-461,2512,2.6,45,4,10.5;feen:-625,746,2.6,45,4,10.5;savanne:1004,-691,2.6,45,4,10.5|1920",
   "boden_c|3600|reichblick|-nexusUltra -nexusHalmeEilig -nexusBlick wiese:-555,1836,2.6,45,4,10.5;hochgebirge:230,2500,2.6,45,4,10.5;karst:-550,-40,2.6,45,0,10.5;tundra:-234,2289,2.6,45,4,10.5|1920",
   "baum_a|3600|reichblick|-nexusUltra -nexusHalmeEilig -nexusBlick laubwald:1725,325,2.6,45,-2,10.5;ahorn:2475,1725,2.6,45,-2,10.5;mammut:2575,1225,2.6,45,-2,10.5;feenwald:-405,1215,2.6,45,-2,10.5|1920",
-  "wiese_z|3600|reichblick|-nexusUltra -nexusHalmeEilig -nexusZaehlen 1 -nexusBlick wiese:-555,1836,2.6,45,4,10.5;wieseweit:-555,1836,14,200,12,10.5|1920",
-  "lava|2700|lava|",
-  "ilava|2700|lava|-nexusKarte insel",
-  "lava_z|3600|reichblick|-nexusUltra -nexusHalmeEilig -nexusZaehlen 1 -nexusBlick lavasee:2519,452,3.5,0,8,10.5;lavastrom:2326,667,2.8,210,10,10.5|1920",
-  "lava_n|3600|reichblick|-nexusUltra -nexusHalmeEilig -nexusBlick lavaseenacht:2519,452,3.5,0,8,22;lavastromlang:2210,722,4,120,2,18;lavaweit:2380,330,30,37,8,10.5|1920",
-  "ilava_b|3600|reichblick|-nexusKarte insel -nexusUltra -nexusHalmeEilig -nexusZaehlen 1 -nexusBlick ilavasee:3049,3101,3.5,0,8,10.5;ilavastrom:2953,2973,2.8,301,10,10.5|1920"
+  "wiese_z|3600|reichblick|-nexusUltra -nexusHalmeEilig -nexusZaehlen 1 -nexusBlick wiese:-555,1836,2.6,45,4,10.5;wieseweit:-555,1836,14,200,12,10.5|1920"
  ]
 }
