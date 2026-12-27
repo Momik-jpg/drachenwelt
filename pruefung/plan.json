@@ -5,7 +5,6 @@
  "teile": [
   "lava|2700|lava|",
   "ilava|2700|lava|-nexusKarte insel",
-  "fallx|3600|reichblick|-nexusUltra -nexusHalmeEilig -nexusBilder 12 -nexusTakt 80 -nexusBlick fall1:-775.8,317.2,3,110,-20,10.5|1920",
-  "lavanx|3600|reichblick|-nexusUltra -nexusHalmeEilig -nexusBlick lavaseenacht:2519,452,3.5,0,8,22;lavastromlang:2210,722,4,120,2,18;lavaweit:2380,330,30,37,8,10.5|1920"
+  "lavanx|3600|reichblick|-nexusUltra -nexusHalmeEilig -nexusBlick lavaschollen:2799,926,2.8,212,8,10.5;lavastromlang:2210,722,4,120,2,18;lavaweit:2380,330,30,37,8,10.5|1920"
  ]
 }
