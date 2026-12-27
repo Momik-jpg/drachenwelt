@@ -1,8 +1,14 @@
 {
- "version": "0.6.1",
+ "version": "0.6.4",
  "anzahl": 3,
- "sha256": "93df58df89842751cfdbe986280856e9770607a7a806c6d9956736430587fb18",
+ "sha256": "f425d3df2a0a0c086834dd5622814b71253d5c4fb701d42bf3fa0b97993f6098",
  "teile": [
-  "huelle|3000|huelle|0.6.4"
+  "vkRa|3600|reichblick|-nexusUltra -nexusHalmeEilig -nexusStark -nexusBlick nestnah:1005,765,5,0,14;wald:1060,820,2.2,60,2;see:1005,765,30,0,2,18.5|1920",
+  "vkOa|3600|reichblick|-nexusUltra -nexusOhneRueckwurf -nexusHalmeEilig -nexusStark -nexusBlick nestnah:1005,765,5,0,14;wald:1060,820,2.2,60,2;see:1005,765,30,0,2,18.5|1920",
+  "vkRb|3600|reichblick|-nexusUltra -nexusHalmeEilig -nexusStark -nexusBlick herbst:2432,1752,3,40,4;berg:-240,2060,3,25,-4;norrvik:1805,2184,6,45,2|1920",
+  "vkOb|3600|reichblick|-nexusUltra -nexusOhneRueckwurf -nexusHalmeEilig -nexusStark -nexusBlick herbst:2432,1752,3,40,4;berg:-240,2060,3,25,-4;norrvik:1805,2184,6,45,2|1920",
+  "vkRc|3600|reichblick|-nexusUltra -nexusHalmeEilig -nexusStark -nexusBlick lavaseenacht:2519,452,3.5,0,8,22;lavastrom:2326,667,2.8,210,10,10.5|1920",
+  "vkOc|3600|reichblick|-nexusUltra -nexusOhneRueckwurf -nexusHalmeEilig -nexusStark -nexusBlick lavaseenacht:2519,452,3.5,0,8,22;lavastrom:2326,667,2.8,210,10,10.5|1920",
+  "wurfnetz|2700|welt|-nexusUltra -nexusStark"
  ]
 }

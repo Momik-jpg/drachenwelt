@@ -19,6 +19,7 @@ spawnSync('C:\\Windows\\System32\\tar.exe', ['-xf', zip, '-C', ort], { stdio: 'i
 const exe = fs.globSync(path.join(ort, '**/Drachenflug.exe'))[0]; bericht('entpackt ' + exe);
 if (fs.existsSync('pruefung/Assembly-CSharp.dll')) {   // Messfassung der Skripte einsetzen
   const dat = path.join(path.dirname(exe), 'Drachenflug_Data'); fs.copyFileSync('pruefung/Assembly-CSharp.dll', path.join(dat, 'Managed', 'Assembly-CSharp.dll'));
+  for (const f of ['pruef.bund', 'UnityEngine.AssetBundleModule.dll']) { const z = path.join(dat, 'Managed', f); if (fs.existsSync('pruefung/' + f) && !fs.existsSync(z)) { fs.copyFileSync('pruefung/' + f, z); bericht('dazu ' + f); } }
   const j = path.join(dat, 'RuntimeInitializeOnLoads.json'), l = JSON.parse(fs.readFileSync(j, 'utf8'));
   if (!l.root.some((x) => x.className === 'SpeicherBericht')) l.root.push({ assemblyName: 'Assembly-CSharp', nameSpace: '', className: 'SpeicherBericht', methodName: 'Start0', loadTypes: 0, isUnityClass: false });
   fs.writeFileSync(j, JSON.stringify(l)); bericht('Messfassung eingesetzt, Vorlage ' + JSON.stringify(l.root.find((x) => x.className !== 'SpeicherBericht')));
