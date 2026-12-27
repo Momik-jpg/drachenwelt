@@ -3,8 +3,9 @@
  "anzahl": 3,
  "sha256": "bc467acfceb09332dfa628d964b9b1c638b29c858c585d5d380126a6860df2b7",
  "teile": [
-  "kamerawand|3000|kunstsicht|-nexusZiel wand",
-  "kamerawand2|3000|kunstsicht|-nexusZiel wand",
-  "kamerawand3|3000|kunstsicht|-nexusZiel wand"
+  "lava|2700|lava|",
+  "ilava|2700|lava|-nexusKarte insel",
+  "fallx|3600|reichblick|-nexusUltra -nexusHalmeEilig -nexusBilder 12 -nexusTakt 80 -nexusBlick fall1:-775.8,317.2,3,110,-20,10.5|1920",
+  "lavanx|3600|reichblick|-nexusUltra -nexusHalmeEilig -nexusBlick lavaseenacht:2519,452,3.5,0,8,22;lavastromlang:2210,722,4,120,2,18;lavaweit:2380,330,30,37,8,10.5|1920"
  ]
 }
