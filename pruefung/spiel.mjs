@@ -24,6 +24,16 @@ if (fs.existsSync('pruefung/Assembly-CSharp.dll')) {   // Messfassung der Skript
   fs.writeFileSync(j, JSON.stringify(l)); bericht('Messfassung eingesetzt, Vorlage ' + JSON.stringify(l.root.find((x) => x.className !== 'SpeicherBericht')));
 }
 const roh = path.join(process.env.RUNNER_TEMP, 'bilder'); fs.mkdirSync(roh);
+if (teile === 'ladezeit') {   // zwei Fassungen der Skripte im Wechsel auf demselben Rechner. schalter: Karte
+  const ziel = path.join(path.dirname(exe), 'Drachenflug_Data', 'Managed', 'Assembly-CSharp.dll'), werte = { alt: [], neu: [] }, warte = (x) => new Promise((ok) => setTimeout(ok, x * 1000));
+  for (const [i, f] of ['neu', 'alt', 'neu', 'neu', 'alt', 'alt', 'neu'].entries()) {   // der erste Lauf wärmt nur die Platte vor
+    fs.copyFileSync(`pruefung/${f}.dll_`, ziel); const lg = path.join(aus, `l${i}_${f}.txt`), p = spawn(exe, ['-screen-fullscreen', '0', '-screen-width', '640', '-screen-height', '360', '-nexusKarte', schalter, '-logFile', lg], { stdio: 'ignore' }); let m = null;
+    for (let k = 0; k < 180 && !m; k++) { await warte(1); m = fs.existsSync(lg) && fs.readFileSync(lg, 'utf8').match(/Karte da, seit dem Klick ([\d.]+) s/); }
+    p.kill(); await warte(4); const teil = [...fs.readFileSync(lg, 'utf8').matchAll(/\+\s+(\d+) ms\s+(Dateien gelesen|Szene aufgestellt|Ozean|Wald: einordnen)$/gm)].map((x) => x[2] + ' ' + x[1]).join(', ');
+    bericht(`Lauf ${i} ${f}: ${m ? m[1] : 'keine Karte'} s | ${teil}`); if (i && m) werte[f].push(Number(m[1]));
+  }
+  for (const f in werte) bericht(`LADEZEIT ${schalter} ${f}: Mitte ${werte[f].sort((x, y) => x - y)[1]} s aus ${werte[f].join(', ')}`); process.exit(0);
+}
 if (teile === 'huelle') {   // die echte App: hat die alte Spielversion, bekommt eine neue angeboten (pruefung/stand.json) und soll nur das Teil-Update laden. schalter: neue Version
   const daten = path.join(process.env.APPDATA, 'Drachenflug'), u = path.join(daten, 'unity'), warte = (x) => new Promise((ok) => setTimeout(ok, x * 1000)); let schlecht = 0; const P = (n, ok, m = '') => { bericht(`${ok ? 'OK ' : 'FEHLER'} ${n} ${m}`); if (!ok) schlecht++; };
   fs.mkdirSync(u, { recursive: true }); const alt = path.join(u, plan.version); fs.cpSync(ort, alt, { recursive: true }); fs.rmSync(ort, { recursive: true }); fs.writeFileSync(path.join(u, 'installiert.json'), JSON.stringify({ version: plan.version }));

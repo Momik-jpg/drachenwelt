@@ -1,8 +1,9 @@
 {
- "version": "0.6.1",
+ "version": "0.6.2",
  "anzahl": 3,
- "sha256": "93df58df89842751cfdbe986280856e9770607a7a806c6d9956736430587fb18",
+ "sha256": "964ffe7f779f9f083090dd1c115f6f9665a4e6c872d05b3aeb40e28c207c2da9",
  "teile": [
-  "huelle|3000|huelle|0.6.2"
+  "lade_reich|1800|ladezeit|reich",
+  "lade_insel|1800|ladezeit|insel"
  ]
 }
