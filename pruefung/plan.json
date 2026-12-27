@@ -3,9 +3,7 @@
  "anzahl": 3,
  "sha256": "93df58df89842751cfdbe986280856e9770607a7a806c6d9956736430587fb18",
  "teile": [
-  "nativ_wald|1500|mess|-nexusStufe 3 -nexusStark -nexusGenau -nexusNurBild -nexusSkala 1 -nexusOrt wald|1280",
-  "vierfach_wald|1500|mess|-nexusStufe 3 -nexusStark -nexusGenau -nexusNurBild -nexusSkala 1 -nexusOrt wald -nexusVierfach|1280",
-  "nativ_wiese|1500|mess|-nexusStufe 3 -nexusStark -nexusGenau -nexusNurBild -nexusSkala 1 -nexusOrt wiese|1280",
-  "vierfach_wiese|1500|mess|-nexusStufe 3 -nexusStark -nexusGenau -nexusNurBild -nexusSkala 1 -nexusOrt wiese -nexusVierfach|1280"
+  "updates59|1800|vergleich|0.5.9,3",
+  "updates60|1800|vergleich|0.6.0,3"
  ]
 }

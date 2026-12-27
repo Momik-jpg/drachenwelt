@@ -24,6 +24,25 @@ if (fs.existsSync('pruefung/Assembly-CSharp.dll')) {   // Messfassung der Skript
   fs.writeFileSync(j, JSON.stringify(l)); bericht('Messfassung eingesetzt, Vorlage ' + JSON.stringify(l.root.find((x) => x.className !== 'SpeicherBericht')));
 }
 const roh = path.join(process.env.RUNNER_TEMP, 'bilder'); fs.mkdirSync(roh);
+if (teile === 'vergleich') {   // wie viel müsste ein Update laden, wenn es nur geänderte Stücke holt? schalter: alte Version,Teile
+  const [alt, zahl] = schalter.split(','), ortAlt = path.join(process.env.RUNNER_TEMP, 'alt'), zipAlt = ortAlt + '.zip'; fs.mkdirSync(ortAlt, { recursive: true }); const d2 = fs.openSync(zipAlt, 'w');
+  for (let i = 1; i <= Number(zahl); i++) { const r = await fetch(`https://github.com/Momik-jpg/drachenwelt/releases/download/unity-v${alt}/Drachenflug-Unity-${alt}.zip.${String(i).padStart(3, '0')}`); if (!r.ok) throw new Error('Laden ' + r.status); for await (const b of r.body) fs.writeSync(d2, b); }
+  fs.closeSync(d2); spawnSync('C:\\Windows\\System32\\tar.exe', ['-xf', zipAlt, '-C', ortAlt], { stdio: 'inherit' }); fs.rmSync(zipAlt);
+  const zlib = await import('node:zlib'); let z = 123456789; const gear = new Uint32Array(256).map(() => { z ^= z << 13; z ^= z >>> 17; z ^= z << 5; return z >>> 0; });
+  const MIN = 1 << 17, MAX = 1 << 21, MASKE = ((1 << 19) - 1) << 12;   // im Mittel rund 0,6 MB
+  const stuecke = function* (f) {
+    const h = fs.openSync(f, 'r'), g = fs.fstatSync(h).size, buf = Buffer.allocUnsafe(1 << 26); let voll = 0, los = 0;
+    while (los < g || voll > 0) {
+      if (voll < buf.length && los < g) { const n = fs.readSync(h, buf, voll, Math.min(buf.length - voll, g - los), los); voll += n; los += n; }
+      let p = 0; while (p < voll) { const ende = Math.min(p + MAX, voll); if (ende === voll && los < g) break; let q = Math.min(p + MIN, ende), w = 0; while (q < ende) { w = ((w << 1) + gear[buf[q++]]) | 0; if ((w & MASKE) === 0) break; } yield buf.subarray(p, q); p = q; }
+      buf.copy(buf, 0, p, voll); voll -= p;
+    } fs.closeSync(h);
+  };
+  const liste = (o) => fs.readdirSync(o, { recursive: true, withFileTypes: true }).filter((e) => e.isFile()).map((e) => path.join(e.parentPath ?? e.path, e.name)), id = (b) => crypto.createHash('sha1').update(b).digest('base64');
+  const da = new Set(); let t0 = Date.now(); for (const f of liste(ortAlt)) for (const b of stuecke(f)) da.add(id(b)); bericht(`alt ${alt}: ${da.size} Stücke, ${Math.round((Date.now() - t0) / 1000)} s`);
+  let ges = 0, neu = 0, gepackt = 0; for (const f of liste(ort)) { let n = 0, g = 0; for (const b of stuecke(f)) { g += b.length; const k = id(b); if (da.has(k)) continue; da.add(k); n += b.length; gepackt += zlib.deflateRawSync(b, { level: 1 }).length; } ges += g; neu += n; if (g > 2e7) bericht(`${path.basename(f)}: ${(g / 1e6).toFixed(0)} MB, davon neu ${(n / 1e6).toFixed(0)} MB`); }
+  bericht(`VERGLEICH ${alt} auf ${plan.version}: ${(ges / 1e6).toFixed(0)} MB, neu ${(neu / 1e6).toFixed(0)} MB, gepackt ${(gepackt / 1e6).toFixed(0)} MB, ${Math.round((Date.now() - t0) / 1000)} s`); process.exit(0);
+}
 if (teile === 'zeile') {   // die Messzeile für Spieler genau so ausführen, nur kleiner und ohne die langen Teile
   const ad = path.join(process.env.RUNNER_TEMP, 'appdata'), z = path.join(ad, 'Drachenflug', 'unity'); fs.mkdirSync(z, { recursive: true }); fs.renameSync(ort, path.join(z, plan.version));
   const t = fs.readFileSync('pruefung/messen.ps1', 'utf8').replace('$a -logFile', '$a -nexusNurBild -screen-fullscreen 0 -screen-width 640 -screen-height 360 -logFile'); fs.writeFileSync('messen_test.ps1', t + '\nWrite-Host "ZWISCHENABLAGE"; Get-Clipboard\n');
