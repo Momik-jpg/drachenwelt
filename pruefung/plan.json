@@ -3,9 +3,6 @@
  "anzahl": 3,
  "sha256": "ee20573e88b8e7666e997259a5b61f0d045211829d308bc53e0835caeff1bb7f",
  "teile": [
-  "abl5|3000|ablaufspeicher|-nexusUltra",
-  "sammeln|2700|sammeln,sammelgriff|",
-  "schnee|2700|ernte,schnee|",
   "schweb|3000|schweb|",
   "ischweb|3000|schweb|-nexusKarte insel"
  ]
