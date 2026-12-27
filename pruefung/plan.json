@@ -3,6 +3,8 @@
  "anzahl": 3,
  "sha256": "93df58df89842751cfdbe986280856e9770607a7a806c6d9956736430587fb18",
  "teile": [
-  "speicher_u|1800|welt|-nexusUltra -nexusSpeicher 40"
+  "neu|200|start||1024",
+  "startinsel|160|start|-nexusKarte insel|1024",
+  "ozean|2400|ozean|"
  ]
 }
