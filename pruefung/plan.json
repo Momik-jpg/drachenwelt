@@ -3,7 +3,11 @@
  "anzahl": 3,
  "sha256": "964ffe7f779f9f083090dd1c115f6f9665a4e6c872d05b3aeb40e28c207c2da9",
  "teile": [
-  "lade_reich|1800|ladezeit|reich",
-  "lade_insel|1800|ladezeit|insel"
+  "mit1|900|start||1024",
+  "ohne1|900|start|-nexusOhneVorlesen|1024",
+  "mit2|900|start||1024",
+  "ohne2|900|start|-nexusOhneVorlesen|1024",
+  "mit3|900|start||1024",
+  "ohne3|900|start|-nexusOhneVorlesen|1024"
  ]
 }
