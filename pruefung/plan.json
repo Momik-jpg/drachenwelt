@@ -3,9 +3,11 @@
  "anzahl": 3,
  "sha256": "ee20573e88b8e7666e997259a5b61f0d045211829d308bc53e0835caeff1bb7f",
  "teile": [
-  "kamera2|3000|kunstsicht|-nexusBund frostwyrm",
-  "kamera3|3000|kunstsicht|-nexusBund giftlindwurm",
-  "kamera4|3000|kunstsicht|-nexusBund tiefsee",
-  "kamera5|3000|kunstsicht|-nexusZiel wand"
+  "wand1|3000|kunstsicht|-nexusZiel wand -nexusSaat 11 -nexusBund glut",
+  "wand2|3000|kunstsicht|-nexusZiel wand -nexusSaat 12 -nexusBund glut",
+  "wand3|3000|kunstsicht|-nexusZiel wand -nexusSaat 13 -nexusBund frostwyrm",
+  "wand4|3000|kunstsicht|-nexusZiel wand -nexusSaat 14 -nexusBund tiefsee",
+  "wand5|3000|kunstsicht|-nexusZiel wand -nexusSaat 15 -nexusBund giftlindwurm",
+  "wand6|3000|kunstsicht|-nexusZiel wand -nexusSaat 16 -nexusBund glut"
  ]
 }
