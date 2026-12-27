@@ -26,7 +26,7 @@ if (fs.existsSync('pruefung/Assembly-CSharp.dll')) {   // Messfassung der Skript
 const roh = path.join(process.env.RUNNER_TEMP, 'bilder'); fs.mkdirSync(roh);
 if (teile === 'vergleich') {   // wie viel müsste ein Update laden, wenn es nur geänderte Stücke holt? schalter: alte Version,Teile
   const [alt, zahl] = schalter.split(','), ortAlt = path.join(process.env.RUNNER_TEMP, 'alt'), zipAlt = ortAlt + '.zip'; fs.mkdirSync(ortAlt, { recursive: true }); const d2 = fs.openSync(zipAlt, 'w');
-  for (let i = 1; i <= Number(zahl); i++) { const r = await fetch(`https://github.com/Momik-jpg/drachenwelt/releases/download/unity-v${alt}/Drachenflug-Unity-${alt}.zip.${String(i).padStart(3, '0')}`); if (!r.ok) throw new Error('Laden ' + r.status); for await (const b of r.body) fs.writeSync(d2, b); }
+  for (let i = 1; i <= Number(zahl); i++) { const hole = async (u) => { for (let v = 0; ; v++) try { return await fetch(u); } catch (e) { if (v > 4) throw e; await new Promise((ok) => setTimeout(ok, 2000)); } }; const r = await hole(`https://github.com/Momik-jpg/drachenwelt/releases/download/unity-v${alt}/Drachenflug-Unity-${alt}.zip.${String(i).padStart(3, '0')}`); if (!r.ok) throw new Error('Laden ' + r.status); for await (const b of r.body) fs.writeSync(d2, b); }
   fs.closeSync(d2); spawnSync('C:\\Windows\\System32\\tar.exe', ['-xf', zipAlt, '-C', ortAlt], { stdio: 'inherit' }); fs.rmSync(zipAlt);
   const zlib = await import('node:zlib'); let z = 123456789; const gear = new Uint32Array(256).map(() => { z ^= z << 13; z ^= z >>> 17; z ^= z << 5; return z >>> 0; });
   const MIN = 1 << 17, MAX = 1 << 21, MASKE = ((1 << 19) - 1) << 12;   // im Mittel rund 0,6 MB
