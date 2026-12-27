@@ -1,9 +1,9 @@
 {
- "version": "0.5.9",
+ "version": "0.6.1",
  "anzahl": 3,
- "sha256": "6010c71e452318cf3a6df1a6a0e3676d8ebea8ad0660a09e5131864a3839a88f",
+ "sha256": "93df58df89842751cfdbe986280856e9770607a7a806c6d9956736430587fb18",
  "teile": [
-  "messkurz|1500|mess|-nexusStufe 3 -nexusGenau -nexusNurBild -nexusOrt wald|960",
-  "messganz|3000|mess|-nexusStufe 3 -nexusGenau -nexusOrt wald|640"
+  "neu|420|start||1024",
+  "startinsel|300|start|-nexusKarte insel|1024"
  ]
 }

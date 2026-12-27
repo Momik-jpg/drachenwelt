@@ -52,5 +52,6 @@ if (ende) {   // Absturz: Modul und Stelle stehen im Ereignisprotokoll von Windo
   const e = ps('-Command', "Get-WinEvent -FilterHashtable @{LogName='Application'; ProviderName='Application Error','Windows Error Reporting'} -MaxEvents 4 -ErrorAction SilentlyContinue | ForEach-Object { $_.Message }");
   for (const z of e.split('\n').filter((z) => z.trim()).slice(0, 40)) bericht('ABSTURZ ' + z.trim().slice(0, 200));
 }
+for (const z of log.filter((z) => /NEXUS (Start|Mess):/.test(z)).slice(0, 200)) bericht(z.trim().slice(0, 200));
 for (const z of log.filter((z) => /ENDE|FEHLER|Exception|Renderer:/.test(z)).slice(0, 30)) bericht(z.trim().slice(0, 220));
 spawnSync('powershell', ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', 'pruefung/klein.ps1', roh, aus], { stdio: 'inherit' });
