@@ -3,11 +3,7 @@
  "anzahl": 3,
  "sha256": "f425d3df2a0a0c086834dd5622814b71253d5c4fb701d42bf3fa0b97993f6098",
  "teile": [
-  "v4a|5400|reichblick|-nexusUltra -nexusHalmeEilig -nexusStark -nexusVierK -nexusBilder 16 -nexusTakt 80 -nexusBlick lavastrom:2210,722,4,120,2,18|1920",
-  "v4b|5400|reichblick|-nexusUltra -nexusHalmeEilig -nexusStark -nexusVierK -nexusBilder 16 -nexusTakt 80 -nexusBlick birken:2313,1262,2.6,180,6,10.5|1920",
-  "v4c|5400|reichblick|-nexusUltra -nexusHalmeEilig -nexusStark -nexusVierK -nexusBilder 16 -nexusTakt 80 -nexusBlick inselgruppe:671,592,40,330,-6,10.5|1920",
-  "v4d|5400|reichblick|-nexusUltra -nexusHalmeEilig -nexusStark -nexusVierK -nexusBilder 16 -nexusTakt 80 -nexusBlick berg:-240,2060,3,25,-4,10.5|1920",
-  "v4e|5400|reichblick|-nexusUltra -nexusHalmeEilig -nexusStark -nexusVierK -nexusBilder 16 -nexusTakt 80 -nexusBlick wasserfall:-775.8,317.2,3,110,-20,10.5|1920",
-  "v4f|5400|reichblick|-nexusUltra -nexusHalmeEilig -nexusStark -nexusVierK -nexusBilder 16 -nexusTakt 80 -nexusBlick wald:1060,820,2.2,60,2,17.5|1920"
+  "vier1|5400|reichblick|-nexusUltra -nexusHalmeEilig -nexusStark -nexusVierK -nexusBilder 16 -nexusTakt 80 -nexusBlick birken:2313,1262,2.6,180,6,10.5|1920",
+  "popup1|5400|reichblick|-popupwindow -nexusUltra -nexusHalmeEilig -nexusStark -nexusVierK -nexusBilder 16 -nexusTakt 80 -nexusBlick birken:2313,1262,2.6,180,6,10.5|1920"
  ]
 }
