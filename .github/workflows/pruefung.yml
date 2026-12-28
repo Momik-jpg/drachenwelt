@@ -36,6 +36,6 @@ jobs:
       - env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          cd ergebnis && git init -q -b pruefung-ergebnis-n && git add -A
+          cd ergebnis && git init -q -b pruefung-ergebnis && git add -A
           git -c user.name=Andrin -c user.email=178569394+Momik-jpg@users.noreply.github.com commit -q -m "Ergebnis der Prüfung"
-          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" pruefung-ergebnis-n
+          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" pruefung-ergebnis
