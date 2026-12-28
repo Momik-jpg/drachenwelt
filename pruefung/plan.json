@@ -3,9 +3,11 @@
  "anzahl": 3,
  "sha256": "9f0628245f263808a107265a92952b1ea9cb603332cb8995d78d965499952889",
  "teile": [
-  "ring_a|3600|reichblick|-nexusUltra -nexusHalmeEilig -nexusStark -nexusVergleich -nexusBlick birke2:2080,1520,1.8,120,-2,10.5;wieseweit:-555,1836,14,200,12,10.5|1920",
-  "ring_b|3600|reichblick|-nexusUltra -nexusHalmeEilig -nexusStark -nexusVergleich -nexusBlick rohrkolben:-569,480,2.2,0,6,10.5;birkeabend:2080,1520,1.8,250,-2,17.8|1920",
-  "ring_c|3600|reichblick|-nexusUltra -nexusHalmeEilig -nexusVergleich -nexusBlick wiese:-555,1836,2.6,45,4,8.2;birkeweit:2000,1520,40,80,8,10.5|1920",
-  "ring_d|3600|reichblick|-nexusKarte insel -nexusUltra -nexusHalmeEilig -nexusStark -nexusVergleich -nexusBlick kirsche:747,1619,2.2,45,0,10.5|1920"
+  "sammelna|2700|sammeln,sammelgriff|",
+  "sammelnb|2700|sammeln,sammelgriff|",
+  "schneea|2700|ernte,schnee|",
+  "schneeb|2700|ernte,schnee|",
+  "figura|2700|figur|",
+  "figurb|2700|figur|"
  ]
 }
