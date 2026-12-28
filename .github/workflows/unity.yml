@@ -43,20 +43,4 @@ jobs:
         run: |
           node -e "console.log(require('./unity/werkzeug/teilupdate.js').abdruck('basis','Drachenflug-Unity-$V.abdruck'),'Stücke')"; gzip -9 "Drachenflug-Unity-$V.abdruck"; ls -la *.abdruck.gz
           gh release upload "unity-v$V" "Drachenflug-Unity-$V.abdruck.gz" --clobber
-      - name: Teil-Updates bauen (nur die Unterschiede zur freigegebenen und zur vorigen Version)
-        if: env.ART == 'neu'
-        run: |
-          set -euo pipefail
-          mkdir -p w/app w/scripts; mv basis neu
-          curl -fsS --retry 3 -o w/app/teilupdate.js "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/main/app/teilupdate.js"
-          curl -fsS --retry 3 -o w/scripts/teilupdate-bauen.mjs "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/main/scripts/teilupdate-bauen.mjs"
-          for A in $(jq -r '[.version] + ((.von // {}) | keys) | unique | .[]' unity/stand.json); do
-            [ "$A" = "$V" ] && continue
-            mkdir -p alt teile && gh release download "unity-v$A" --pattern '*.zip.0*' --dir teile
-            cat teile/*.zip.0* > alt.zip && rm -r teile && unzip -q alt.zip -d alt && rm alt.zip
-            T="Drachenflug-Unity-$V-von-$A.teil"
-            node w/scripts/teilupdate-bauen.mjs alt neu "$T" "$A" "$V" probe
-            rm -r alt probe
-            if [ "$(stat -c %s "$T")" -lt 1900000000 ]; then gh release upload "unity-v$V" "$T" "$T.json" --clobber; fi
-            rm "$T" "$T.json"
-          done
+      # Teil-Updates baut ein eigener Lauf, je alte Fassung ein Rechner (teile72.sh)
