@@ -1,7 +1,7 @@
 {
- "version": "0.7.1",
+ "version": "0.7.2",
  "anzahl": 3,
- "sha256": "9241dda6b462eddafa4825e5fe4c319f6960acd5a2db6ce66bbf403388845895",
+ "sha256": "e3d3d1038ededa821359539a57ac2234ea621963c8266ce35de18a87631ad9ce",
  "teile": [
   "bild5|3300|ablaufbild|-nexusBilder 30|1600",
   "blick5|3600|reichblick|-nexusUltra -nexusHalmeEilig -nexusBlick berg:-240,2060,3,25,-4;hoehle:527,2316,5,0,8;hoehle2:527,2316,5,180,8;norrvik:1805,2184,6,45,2|1600",
@@ -118,6 +118,11 @@
   "n7_fels0|3600|reichblick|-nexusUltra -nexusHalmeEilig -nexusStark -nexusBilder 20 -nexusTakt 80 -nexusBlick schlucht_nah:2482,-843,2.2,340,-18,10.5;schlucht_mitte:2464,-866,2.2,40,-18,10.5;schlucht_weit:2483,-577,8,160,-16,10.5;alpen_nah:230,2212,2.2,160,-18,10.5;alpen_mitte:210,2238,2.2,120,-18,10.5;alpen_weit:110,2221,8,120,-18,10.5|1920",
   "n7_fels1|3600|reichblick|-nexusUltra -nexusHalmeEilig -nexusStark -nexusBilder 20 -nexusTakt 80 -nexusBlick karst_nah:-619,184,2.2,180,-18,10.5;karst_mitte:-589,214,2.2,200,-18,10.5;karst_weit:-707,64,8,40,-18,10.5;vulkan_nah:2640,478,2.2,40,-18,10.5;vulkan_mitte:2648,445,2.2,340,-18,10.5;vulkan_weit:2772,437,8,300,-15,10.5|1920",
   "n7_himmel|3600|reichblick|-nexusUltra -nexusHalmeEilig -nexusStark -nexusBilder 20 -nexusTakt 80 -nexusBlick hoch0:0,2125,30,200,-35,9.5;hoch1:0,2125,30,90,-25,13;hoch2:0,2125,30,270,-20,17.8;fluss:-339,1349,2.5,220,8,10.5;fluss2:-270,1290,6,200,12,10.5|1920",
-  "n7_wolken|3600|reichblick|-nexusUltra -nexusHalmeEilig -nexusStark -nexusBilder 20 -nexusTakt 80 -nexusBlick wo0:0,2125,30,0,-20,9.5;wo1:0,2125,30,120,-30,10.5;wo2:0,2125,30,240,-15,12;wo3:0,2125,30,300,-45,15|1920"
+  "n7_wolken|3600|reichblick|-nexusUltra -nexusHalmeEilig -nexusStark -nexusBilder 20 -nexusTakt 80 -nexusBlick wo0:0,2125,30,0,-20,9.5;wo1:0,2125,30,120,-30,10.5;wo2:0,2125,30,240,-15,12;wo3:0,2125,30,300,-45,15|1920",
+  "kraxeln|3300|kraxeln|",
+  "g72_a|3600|reichblick|-nexusUltra -nexusHalmeEilig -nexusStark -nexusBilder 20 -nexusTakt 80 -nexusBlick gl_see:300,2870,3,205,-6,10.5;gl_stirn:254,2805,2.4,180,-8,10.5;gl_zunge:215,2690,3,120,4,10.5;gl_oben:255,2640,14,10,14,10.5;gl_luft:380,2900,70,225,18,10.5|1920",
+  "g72_b|3600|reichblick|-nexusUltra -nexusHalmeEilig -nexusStark -nexusBilder 20 -nexusTakt 80 -nexusBlick gl_winter:300,2870,3,205,-6,10.5,3;gl_nacht:300,2870,3,205,-6,23;gl_abend:380,2900,40,225,10,18;gl_bruch:240,2650,6,180,2,10.5|1920",
+  "b72_a|3600|reichblick|-nexusUltra -nexusHalmeEilig -nexusStark -nexusBilder 20 -nexusTakt 80 -nexusBlick bu_wald:1060,820,8,60,12,10.5;bu_wiese:-555,1836,25,200,16,10.5;bu_misch:300,900,40,30,20,10.5;bu_taiga:1800,2100,30,60,16,10.5|1920",
+  "b72_i|3600|reichblick|-nexusKarte insel -nexusUltra -nexusHalmeEilig -nexusStark -nexusBilder 20 -nexusTakt 80 -nexusBlick bi_1:2241,4866,40,345,14,10.5;bi_2:-380,1670,35,225,14,10.5;bi_3:4600,2750,35,180,14,10.5|1920"
  ]
 }
