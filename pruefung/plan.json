@@ -1,8 +1,10 @@
 {
- "version": "0.6.6",
+ "version": "0.6.7",
  "anzahl": 3,
- "sha256": "ee20573e88b8e7666e997259a5b61f0d045211829d308bc53e0835caeff1bb7f",
+ "sha256": "9f0628245f263808a107265a92952b1ea9cb603332cb8995d78d965499952889",
  "teile": [
-  "huelle|3000|huelle|0.6.7"
+  "meer_a|3600|reichblick|-nexusUltra -nexusHalmeEilig -nexusStark -nexusVergleich -nexusZaehlen 1 -nexusBlick tief:3421,634,4,200,-5,10.5|1920",
+  "meer_b|3600|reichblick|-nexusKarte insel -nexusUltra -nexusHalmeEilig -nexusStark -nexusVergleich -nexusBlick riff:-48,1716,6,0,5,10.5;riff2:3440,1290,4,315,0,10.5|1920",
+  "ozean|2400|ozean|"
  ]
 }
