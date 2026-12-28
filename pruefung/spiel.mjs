@@ -108,5 +108,6 @@ if (ende) {   // Absturz: Modul und Stelle stehen im Ereignisprotokoll von Windo
   for (const z of e.split('\n').filter((z) => z.trim()).slice(0, 40)) bericht('ABSTURZ ' + z.trim().slice(0, 200));
 }
 for (const z of log.filter((z) => /NEXUS (Start|Mess):/.test(z)).slice(0, 200)) bericht(z.trim().slice(0, 200));
-for (const z of log.filter((z) => /ENDE|FEHLER|Exception|Renderer:/.test(z)).slice(0, 30)) bericht(z.trim().slice(0, 220));
+for (const z of log.filter((z) => /ENDE|FEHLER|Renderer:/.test(z)).slice(0, 30)) bericht(z.trim().slice(0, 220));
+const gesehen = new Set(); for (let i = 0; i < log.length && gesehen.size < 6; i++) if (log[i].includes('Exception')) { const t = log.slice(i, i + 9).map((z) => z.trim().slice(0, 200)).join(' | '); if (!gesehen.has(t)) { gesehen.add(t); bericht(`Ausnahme ${gesehen.size}: ${t}`); } }   // jede Ausnahme einmal, mit Fundstelle
 spawnSync('powershell', ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', 'pruefung/klein.ps1', roh, aus], { stdio: 'inherit' });
