@@ -35,7 +35,10 @@ jobs:
           (cd basis && zip -q -r -6 "../$Z" .); unzip -tq "$Z"; G=$(stat -c %s "$Z"); H=$(sha256sum "$Z" | cut -d' ' -f1)
           split -b 1900m -a 3 --numeric-suffixes=1 "$Z" "$Z."; N=$(ls "$Z".0* | wc -l); cat "$Z".0* | cmp - "$Z"; rm "$Z"
           jq -n --arg v "$V" --arg h "$H" --argjson n "$N" --argjson g "$G" --argjson e "$ENT" '{version:$v,sha256:$h,teile:$n,groesse:$g,entpackt:$e}' > "Drachenflug-Unity-$V.json"; cat "Drachenflug-Unity-$V.json"
-          gh release create "unity-v$V" "$Z".0* "Drachenflug-Unity-$V.json" --prerelease --target unity-build --title "Drachenflug Unity $V" --notes "Spielversion in Teilen. Die Drachenflug-App lädt sie von selbst."; rm "$Z".0*
+          gh release create "unity-v$V" --draft --prerelease --target unity-build --title "Drachenflug Unity $V" --notes "Spielversion in Teilen. Die Drachenflug-App lädt sie von selbst."
+          # GitHub bricht grosse Teile manchmal ab (HTTP 408): jedes einzeln, bis zu vier Versuche. Öffentlich erst, wenn alles da ist
+          for T in "$Z".0* "Drachenflug-Unity-$V.json"; do ok=; for n in 1 2 3 4; do gh release upload "unity-v$V" "$T" --clobber && ok=1 && break; sleep 20; done; [ -n "$ok" ]; done
+          gh release edit "unity-v$V" --draft=false; rm "$Z".0*
       - name: Abdruck für den nächsten Unterschied
         run: |
           node -e "console.log(require('./unity/werkzeug/teilupdate.js').abdruck('basis','Drachenflug-Unity-$V.abdruck'),'Stücke')"; gzip -9 "Drachenflug-Unity-$V.abdruck"; ls -la *.abdruck.gz
