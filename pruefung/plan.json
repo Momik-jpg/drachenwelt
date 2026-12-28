@@ -3,11 +3,10 @@
  "anzahl": 3,
  "sha256": "638b7376421d5549b020de02e0fe7652ea62627d5cdfcf5c484a98a826717710",
  "teile": [
-  "sammeln|2700|sammeln,sammelgriff|",
-  "abl3|3000|ablaufsuche,ablauftreffer,ablaufblick,ablaufkarte,ablaufumzug|",
-  "abl4|3000|ablaufstand,ablaufpause,ablauftempo,werdegang,menue|",
-  "schnee|2700|ernte,schnee|",
-  "abl12|3300|ablauftierkamera,ablaufkohle,ablaufbusch|",
-  "kunstkam|3000|kunstkamera,kunsttasten|"
+  "n1|3600|reichblick|-nexusUltra -nexusHalmeEilig -nexusStark -nexusBilder 24 -nexusTakt 80 -nexusBlick rose:1520,2340,2.5,0,14,10.5;roseabend:1520,2340,2.5,120,10,18;rosewinter:1520,2340,2.5,0,14,10.5,3|1920",
+  "n2|3600|reichblick|-nexusUltra -nexusHalmeEilig -nexusStark -nexusBilder 24 -nexusTakt 80 -nexusBlick kaskade:276,2130,4,0,-5,10.5;kaskadeb:276,2130,4,180,-5,10.5;kaskadec:276,2100,14,0,5,10.5|1920",
+  "n3|3600|reichblick|-nexusUltra -nexusHalmeEilig -nexusStark -nexusBilder 24 -nexusTakt 80 -nexusBlick strand:1831,2843,3,0,4,10.5;alpen:0,2125,4,90,-10,10.5;wolken:0,2125,30,200,-25,10.5|1920",
+  "n4|3600|reichblick|-nexusKarte insel -nexusUltra -nexusHalmeEilig -nexusStark -nexusBilder 24 -nexusTakt 80 -nexusBlick istrand:285,2628,3,0,6,10.5;istrandab:285,2628,3,250,-2,17.5|1920",
+  "n5|3600|reichblick|-nexusUltra -nexusHalmeEilig -nexusStark -nexusBilder 24 -nexusTakt 80 -nexusBlick see:-569,488,4,0,15,10.5;m1895:895,1431,5,0,18,10.5;schilfsee:1564,2394,2.2,0,6,10.5|1920"
  ]
 }
