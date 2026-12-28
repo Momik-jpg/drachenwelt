@@ -4,7 +4,10 @@
  "sha256": "638b7376421d5549b020de02e0fe7652ea62627d5cdfcf5c484a98a826717710",
  "teile": [
   "k1|3600|reichblick|-nexusUltra -nexusHalmeEilig -nexusStark -nexusBilder 24 -nexusTakt 80 -nexusBlick alpen:0,2125,4,90,-10,10.5;alpenabend:0,2125,4,90,-10,18|1920",
-  "k2|3600|reichblick|-nexusUltra -nexusHalmeEilig -nexusStark -nexusBilder 24 -nexusTakt 80 -nexusBlick kaskade:276,2130,4,180,-5,10.5;kaskadec:276,2100,14,0,5,10.5|1920",
-  "k3|3600|reichblick|-nexusUltra -nexusHalmeEilig -nexusStark -nexusBilder 24 -nexusTakt 80 -nexusBlick kirschast:-702,527,2.2,45,3,14;kirschwinter:-702,527,2.2,45,3,10.5,3|1920"
+  "k2|3600|reichblick|-nexusUltra -nexusHalmeEilig -nexusStark -nexusBilder 24 -nexusTakt 80 -nexusBlick see:-569,488,4,0,15,10.5;strand:1831,2843,3,250,-2,17.5|1920",
+  "k3|3600|reichblick|-nexusUltra -nexusHalmeEilig -nexusStark -nexusBilder 24 -nexusTakt 80 -nexusBlick kirschwinter:-702,527,2.2,45,3,10.5,3|1920",
+  "k4|3600|reichblick|-nexusUltra -nexusHalmeEilig -nexusStark -nexusBilder 24 -nexusTakt 80 -nexusBlick kirschast:-702,527,2.2,45,3,14|1920",
+  "k5|3600|reichblick|-nexusUltra -nexusHalmeEilig -nexusStark -nexusBilder 24 -nexusTakt 80 -nexusBlick rose:1520,2340,2.5,0,14,10.5|1920",
+  "k6|3600|reichblick|-nexusKarte insel -nexusUltra -nexusHalmeEilig -nexusStark -nexusBilder 24 -nexusTakt 80 -nexusBlick istrand:285,2628,3,0,6,10.5|1920"
  ]
 }
