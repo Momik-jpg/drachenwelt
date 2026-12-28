@@ -1,12 +1,10 @@
 name: Unity-Version veröffentlichen
 
-# Die Unity-Version (Windows-Build) liegt in Teilen auf dem Zweig "unity-build".
-# Dieser Workflow setzt sie zusammen und legt sie als Vorabversion unity-vX.Y.Z ab.
-# Die App lädt sie von dort (Vorabversionen stören das App-Update nicht).
+# Neue Fassungen kommen als Unterschied zur vorigen (unity/auftrag.json, unity/neu.teil.part*). Dieser Workflow baut daraus die ganze Fassung
+# und legt sie als Vorabversion unity-vX.Y.Z ab. auftrag.json: {"art":"abdruck","version":V} oder {"art":"neu","version":V,"basis":B,"sha256":Prüfsumme des Unterschieds}
 on:
   push:
     branches: [unity-build]
-  workflow_dispatch:
 
 permissions:
   contents: write
@@ -14,46 +12,41 @@ permissions:
 jobs:
   unity:
     runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
       - uses: actions/checkout@v4
-        with:
-          ref: unity-build
-      - name: Teile zusammensetzen, prüfen und für GitHub (höchstens 2 GB je Datei) neu teilen
-        id: zip
+        with: { ref: unity-build, sparse-checkout: "unity/auftrag.json\nunity/neu.teil.part*\nunity/stand.json\nunity/werkzeug", sparse-checkout-cone-mode: false, filter: "blob:none" }
+      - name: Basis holen
         run: |
-          V=$(jq -r .version unity/neu.json); N=$(jq -r .teile unity/neu.json)
-          echo "version=$V" >> "$GITHUB_OUTPUT"
-          Z="Drachenflug-Unity-$V.zip"
-          cat unity/Drachenflug-Unity.zip.part* > "$Z"
-          echo "$(jq -r .sha256 unity/neu.json)  $Z" | sha256sum -c -
-          [ "$(stat -c %s "$Z")" = "$(jq -r .groesse unity/neu.json)" ]
-          rm -f unity/Drachenflug-Unity.zip.part*
-          split -b 1900m -a 3 --numeric-suffixes=1 "$Z" "$Z."
-          [ "$(ls "$Z".0* | wc -l)" = "$N" ]
-          cat "$Z".0* | cmp - "$Z"
-          ls -la "$Z"*
-      - name: Vorabversion anlegen
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          set -euo pipefail
+          A=unity/auftrag.json; ART=$(jq -r .art $A); V=$(jq -r .version $A); [[ "$V" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          B=$V; [ "$ART" = abdruck ] || B=$(jq -r .basis $A); [[ "$B" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          printf 'ART=%s\nV=%s\nB=%s\n' "$ART" "$V" "$B" >> "$GITHUB_ENV"
+          mkdir teile basis && gh release download "unity-v$B" --pattern '*.zip.0*' --dir teile
+          cat teile/*.zip.0* > b.zip && rm -r teile && unzip -q b.zip -d basis && rm b.zip; df -h . | tail -1
+      - name: Neue Fassung aus Basis und Unterschied bauen
+        if: env.ART == 'neu'
         run: |
-          V=${{ steps.zip.outputs.version }}
-          if gh release view "unity-v$V" >/dev/null 2>&1; then
-            gh release upload "unity-v$V" Drachenflug-Unity-$V.zip.0* --clobber
-          else
-            gh release create "unity-v$V" Drachenflug-Unity-$V.zip.0* --prerelease --target unity-build \
-              --title "Drachenflug Unity $V" \
-              --notes "Unity-Version (volle Leistung) in Teilen. Wird von der Drachenflug-App (ab 0.5.2) über den Knopf „Unity-Version“ geladen und gestartet."
-          fi
+          set -euo pipefail
+          cat unity/neu.teil.part* > neu.teil; echo "$(jq -r .sha256 unity/auftrag.json)  neu.teil" | sha256sum -c -
+          mkdir neu; node -e "require('./unity/werkzeug/teilupdate.js').anwenden('neu.teil','basis','neu','$B','$V').then(n=>console.log(n,'Dateien geprüft'),e=>{console.error(e);process.exit(1)})"
+          rm -r basis neu.teil; mv neu basis; ENT=$(du -sb basis | cut -f1); Z="Drachenflug-Unity-$V.zip"
+          (cd basis && zip -q -r -6 "../$Z" .); unzip -tq "$Z"; G=$(stat -c %s "$Z"); H=$(sha256sum "$Z" | cut -d' ' -f1)
+          split -b 1900m -a 3 --numeric-suffixes=1 "$Z" "$Z."; N=$(ls "$Z".0* | wc -l); cat "$Z".0* | cmp - "$Z"; rm "$Z"
+          jq -n --arg v "$V" --arg h "$H" --argjson n "$N" --argjson g "$G" --argjson e "$ENT" '{version:$v,sha256:$h,teile:$n,groesse:$g,entpackt:$e}' > "Drachenflug-Unity-$V.json"; cat "Drachenflug-Unity-$V.json"
+          gh release create "unity-v$V" "$Z".0* "Drachenflug-Unity-$V.json" --prerelease --target unity-build --title "Drachenflug Unity $V" --notes "Spielversion in Teilen. Die Drachenflug-App lädt sie von selbst."; rm "$Z".0*
+      - name: Abdruck für den nächsten Unterschied
+        run: |
+          node -e "console.log(require('./unity/werkzeug/teilupdate.js').abdruck('basis','Drachenflug-Unity-$V.abdruck'),'Stücke')"; gzip -9 "Drachenflug-Unity-$V.abdruck"; ls -la *.abdruck.gz
+          gh release upload "unity-v$V" "Drachenflug-Unity-$V.abdruck.gz" --clobber
       - name: Teil-Updates bauen (nur die Unterschiede zur freigegebenen und zur vorigen Version)
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        if: env.ART == 'neu'
         run: |
-          V=${{ steps.zip.outputs.version }}
-          mkdir -p w/app w/scripts neu
+          set -euo pipefail
+          mkdir -p w/app w/scripts; mv basis neu
           curl -fsS --retry 3 -o w/app/teilupdate.js "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/main/app/teilupdate.js"
           curl -fsS --retry 3 -o w/scripts/teilupdate-bauen.mjs "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/main/scripts/teilupdate-bauen.mjs"
-          rm -f "Drachenflug-Unity-$V.zip".0*
-          unzip -q "Drachenflug-Unity-$V.zip" -d neu && rm "Drachenflug-Unity-$V.zip"
           for A in $(jq -r '[.version] + ((.von // {}) | keys) | unique | .[]' unity/stand.json); do
             [ "$A" = "$V" ] && continue
             mkdir -p alt teile && gh release download "unity-v$A" --pattern '*.zip.0*' --dir teile
@@ -62,5 +55,5 @@ jobs:
             node w/scripts/teilupdate-bauen.mjs alt neu "$T" "$A" "$V" probe
             rm -r alt probe
             if [ "$(stat -c %s "$T")" -lt 1900000000 ]; then gh release upload "unity-v$V" "$T" "$T.json" --clobber; fi
-            rm "$T" "$T.json"; df -h . | tail -1
+            rm "$T" "$T.json"
           done
