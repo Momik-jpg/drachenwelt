@@ -29,7 +29,9 @@ jobs:
         if: env.ART == 'neu'
         run: |
           set -euo pipefail
-          cat unity/neu.teil.part* > neu.teil; echo "$(jq -r .sha256 unity/auftrag.json)  neu.teil" | sha256sum -c -
+          # Grosse Pakete liegen seit 0.7.4 im Zwischenlager, damit dieses Projekt klein bleibt
+          P=unity; if [ "$(jq -r '.lager // empty' unity/auftrag.json)" = ja ]; then for n in 1 2 3 4; do git clone -q --depth 1 --single-branch -b "upload-$V" "https://github.com/$GITHUB_REPOSITORY_OWNER/drachenwelt-lager" lager && break; rm -rf lager; sleep 20; done; P=lager/unity; fi
+          cat "$P"/neu.teil.part* > neu.teil; rm -rf lager; echo "$(jq -r .sha256 unity/auftrag.json)  neu.teil" | sha256sum -c -
           mkdir neu; node -e "require('./unity/werkzeug/teilupdate.js').anwenden('neu.teil','basis','neu','$B','$V').then(n=>console.log(n,'Dateien geprüft'),e=>{console.error(e);process.exit(1)})"
           rm -r basis neu.teil; mv neu basis; ENT=$(du -sb basis | cut -f1); Z="Drachenflug-Unity-$V.zip"
           (cd basis && zip -q -r -6 "../$Z" .); unzip -tq "$Z"; G=$(stat -c %s "$Z"); H=$(sha256sum "$Z" | cut -d' ' -f1)
