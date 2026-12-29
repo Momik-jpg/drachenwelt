@@ -1,0 +1,53 @@
+19:48:38 Prüfsumme gut
+19:49:18 entpackt D:\a\_temp\spiel\Drachenflug.exe
+20:21:42 zahm: Endcode 0, 1944 s, Speicher höchstens 6.9 GB, Ausnahmen 0, OK 40
+20:21:42 NEXUS Start:   5.26 s  +  5260 ms  bis zur Kartenwahl und Klick
+20:21:42 NEXUS Start:   9.21 s  +  3948 ms  Szene aufgestellt
+20:21:42 NEXUS Start:   9.64 s  +   431 ms  Bausteine
+20:21:42 NEXUS Start:   9.65 s  +     7 ms  Reich laden
+20:21:42 NEXUS Start:   9.79 s  +   146 ms  Adern
+20:21:42 NEXUS Start:  10.42 s  +   623 ms  Sammeln, Dörfer vorbereiten
+20:21:42 NEXUS Start:  11.62 s  +  1205 ms  übrige Awake und Start davor
+20:21:42 NEXUS Start:  11.65 s  +    25 ms  Spielfigur
+20:21:42 NEXUS Start:  11.65 s  +     8 ms  Höhlen
+20:21:42 NEXUS Start:  11.83 s  +   179 ms  Orte
+20:21:42 NEXUS Start:  11.83 s  +     0 ms  Dörfer eintragen
+20:21:42 NEXUS Start:  11.83 s  +     1 ms  Brut
+20:21:42 NEXUS Start:  11.85 s  +    15 ms  Wilddrachen
+20:21:42 NEXUS Start:  12.19 s  +   339 ms  Wesen
+20:21:42 NEXUS Start:  12.19 s  +     1 ms  Dörfer umziehen
+20:21:42 NEXUS Start:  12.20 s  +     7 ms  Bestiarium, Aufgaben
+20:21:42 NEXUS Start:  12.20 s  +    10 ms  Leben
+20:21:42 NEXUS Start:  12.21 s  +     1 ms  Aufträge
+20:21:42 NEXUS Start:  12.27 s  +    63 ms  Händler
+20:21:42 NEXUS Start:  12.27 s  +     5 ms  Dörfer
+20:21:42 NEXUS Start:  12.28 s  +     2 ms  Horizont
+20:21:42 NEXUS Start:  12.29 s  +    13 ms    Ozean: Orte planen
+20:21:42 NEXUS Start:  12.41 s  +   118 ms    Ozean: Wellen und Ufer
+20:21:42 NEXUS Start:  12.41 s  +     3 ms    Ozean: Wasserstoff
+20:21:42 NEXUS Start:  12.49 s  +    76 ms    Ozean: Wassernetz
+20:21:42 NEXUS Start:  12.49 s  +     1 ms    Ozean: von unten
+20:21:42 NEXUS Start:  12.52 s  +    35 ms    Ozean: ferner Grund
+20:21:42 NEXUS Start:  12.53 s  +     5 ms    Ozean: Texturen
+20:21:42 NEXUS Start:  12.54 s  +    11 ms    Ozean: Schwebe, Blasen, Klang
+20:21:42 NEXUS Start:  12.59 s  +    50 ms    Ozean: Flora
+20:21:42 NEXUS Start:  12.60 s  +    13 ms    Ozean: Tiere
+20:21:42 NEXUS Start:  12.75 s  +   146 ms    Ozean: Orte bauen
+20:21:42 NEXUS Start:  12.75 s  +     1 ms  Ozean
+20:21:42 NEXUS Start:  14.18 s  +  1430 ms  Flüsse
+20:21:42 NEXUS Start:  14.33 s  +   155 ms  Lava
+20:21:42 NEXUS Start:  14.34 s  +     2 ms  Wesen ans Ufer
+20:21:42 NEXUS Start:  14.34 s  +     1 ms  Musik, Geschehen
+20:21:42 NEXUS Start:  14.55 s  +   208 ms  vor dem Wald
+20:21:42 NEXUS Start:  15.16 s  +   615 ms    Wald: einordnen
+20:21:42 NEXUS Start:  15.27 s  +   107 ms    Wald: Höhen
+20:21:42 NEXUS Start:  15.27 s  +     4 ms  Wald, 650860 Stück
+20:21:42 NEXUS Start:  15.29 s  +    17 ms  Karte da, seit dem Klick 10.0 s
+20:21:42 NEXUS Start:  51.19 s  Bild stand 35900 ms
+20:21:42 NEXUS Start:  51.75 s  + 36462 ms  erstes Bild und Roden
+20:21:42 NEXUS Start:  52.08 s  +   328 ms  Spielstand
+20:21:42 NEXUS Start:  61.95 s  Bild stand 10766 ms
+20:21:42 NEXUS Start:  85.67 s  Bild stand 23713 ms
+20:21:42 NEXUS Start: erste Minute 4 Bilder
+20:21:42 Renderer: Microsoft Basic Render Driver (ID=0x8c)
+20:21:42 NEXUS Spieltest: ENDE 40 gut, 0 Fehler, Bild 5952, 1930 s
