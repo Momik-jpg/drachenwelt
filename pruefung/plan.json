@@ -1,7 +1,7 @@
 {
- "version": "0.7.9",
+ "version": "0.7.11",
  "anzahl": 3,
- "sha256": "bead10ad3709e8bbd5b7de70570f792b933b7c38f0ad6bd8ebc932dfd05e9d1a",
+ "sha256": "4641dca88b5b5db9470ba1dd6aad9448fb9d0182b2f8545a713b91f21688b193",
  "teile": [
   "bild5|3300|ablaufbild|-nexusBilder 30|1600",
   "blick5|3600|reichblick|-nexusUltra -nexusHalmeEilig -nexusBlick berg:-240,2060,3,25,-4;hoehle:527,2316,5,0,8;hoehle2:527,2316,5,180,8;norrvik:1805,2184,6,45,2|1600",
@@ -195,12 +195,18 @@
   "probe_reich|4200|probe|-nexusKarte reich -nexusUltra",
   "probe_schnell|4200|probe|-nexusKarte insel -nexusSchnell",
   "reise|4200|weltreise|-nexusKarte insel -nexusSchnell",
-  "st_stele0|3600|reichblick|-nexusKarte insel -nexusUltra -nexusVierK -nexusHalmeEilig -nexusBilder 12 -nexusTakt 80 -nexusBlick b_stele0_nah:2670,1730,6,45,-8,11,0.5,1;b_stele0_fern:2240,1300,60,45,0,11,0.5,1;b_stele0_drin:2728,1788,2,45,-20,11,0.5,1;b_stele0_saeule:2710,1770,2,45,-45,11,0.5,1|1280",
-  "st_stele1|3600|reichblick|-nexusKarte insel -nexusUltra -nexusVierK -nexusHalmeEilig -nexusBilder 12 -nexusTakt 80 -nexusBlick b_stele1_nah:532,5532,6,45,-8,11,0.5,1;b_stele1_fern:102,5102,60,45,0,11,0.5,1;b_stele1_drin:590,5590,2,45,-20,11,0.5,1;b_stele1_saeule:572,5572,2,45,-45,11,0.5,1|1280",
-  "st_stele2|3600|reichblick|-nexusKarte insel -nexusUltra -nexusVierK -nexusHalmeEilig -nexusBilder 12 -nexusTakt 80 -nexusBlick b_stele2_nah:5258,-156,6,45,-8,11,0.5,1;b_stele2_fern:4828,-586,60,45,0,11,0.5,1;b_stele2_drin:5316,-98,2,45,-20,11,0.5,1;b_stele2_saeule:5298,-116,2,45,-45,11,0.5,1|1280",
   "ab_0|3600|reichblick|-nexusKarte insel -nexusUltra -nexusVierK -nexusHalmeEilig -nexusBlick b_g01_186:700,620,1.7,67,2,18.6,0.5,1;b_g01_225:700,620,1.7,67,2,22.5,0.5,1|1280",
   "ab_1|3600|reichblick|-nexusKarte insel -nexusUltra -nexusVierK -nexusHalmeEilig -nexusBlick b_g33_186:2250,5000,1.7,51,2,18.6,0.5,1;b_g33_65:2250,5000,1.7,51,2,6.5,0.5,1|1280",
   "ab_2|3600|reichblick|-nexusKarte insel -nexusUltra -nexusVierK -nexusHalmeEilig -nexusBlick b_g39_186:4961,2585,1.7,345,2,18.6,0.5,1;b_g39_225:4961,2585,1.7,345,2,22.5,0.5,1|1280",
-  "ab_3|3600|reichblick|-nexusKarte insel -nexusUltra -nexusVierK -nexusHalmeEilig -nexusBlick b_g11_186:760,2660,1.7,17,2,18.6,0.5,1;b_g11_65:760,2660,1.7,17,2,6.5,0.5,1|1280"
+  "ab_3|3600|reichblick|-nexusKarte insel -nexusUltra -nexusVierK -nexusHalmeEilig -nexusBlick b_g11_186:760,2660,1.7,17,2,18.6,0.5,1;b_g11_65:760,2660,1.7,17,2,6.5,0.5,1|1280",
+  "st_stele0|3600|reichblick|-nexusKarte insel -nexusUltra -nexusVierK -nexusHalmeEilig -nexusBilder 12 -nexusTakt 80 -nexusBlick b_stele0_fern:3020,2010,1100,233,-8,11,0.5,1;b_stele0_nah:2805,1913,1084,210,-20,11,0.5,1;b_stele0_saeule:2768,1800,1081,270,-38,11,0.5,1;b_stele0_drin:2740,1780,1172,0,5,11,0.5,1|1280",
+  "st_stele1|3600|reichblick|-nexusKarte insel -nexusUltra -nexusVierK -nexusHalmeEilig -nexusBilder 12 -nexusTakt 80 -nexusBlick b_stele1_nah:602,5732,1084,180,-20,11,0.5,1;b_stele1_saeule:602,5630,1081,180,-38,11,0.5,1;b_stele1_drin:602,5617,1158,200,-5,11,0.5,1|1280",
+  "st_stele2|3600|reichblick|-nexusKarte insel -nexusUltra -nexusVierK -nexusHalmeEilig -nexusBilder 12 -nexusTakt 80 -nexusBlick b_stele2_fern:5590,-330,1100,313,-8,11,0.5,1|1280",
+  "neu_orte|3600|reichblick|-nexusKarte insel -nexusUltra -nexusVierK -nexusHalmeEilig -nexusBilder 12 -nexusTakt 80 -nexusBlick b_g08_auge:890,3122,1.7,176,2,12,0.5,1;b_g54_auge:-492,1408,1.7,18,2,12,0.5,1|1280",
+  "hotbar|2700|hotbar|",
+  "taucher|3000|taucher|",
+  "hotbarschau|3600|hotbarschau|-nexusUltra",
+  "klang|2700|klang|",
+  "klang_i|3000|klang|-nexusKarte insel -nexusUltra"
  ]
 }
