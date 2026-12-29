@@ -1,7 +1,7 @@
 {
- "version": "0.7.7",
+ "version": "0.7.9",
  "anzahl": 3,
- "sha256": "6fc69aaf7fc664be7f1946f9cbec22610d7a099575cdb3848a4b7bc32edce0b9",
+ "sha256": "bead10ad3709e8bbd5b7de70570f792b933b7c38f0ad6bd8ebc932dfd05e9d1a",
  "teile": [
   "bild5|3300|ablaufbild|-nexusBilder 30|1600",
   "blick5|3600|reichblick|-nexusUltra -nexusHalmeEilig -nexusBlick berg:-240,2060,3,25,-4;hoehle:527,2316,5,0,8;hoehle2:527,2316,5,180,8;norrvik:1805,2184,6,45,2|1600",
@@ -160,7 +160,7 @@
   "iz02|3600|reichblick|-nexusUltra -nexusVierK -nexusKarte insel -nexusBlick b_g05_auge:3050,3160,1.7,335,2,12,0.5,1;b_g05_luft:3050,3160,90,335,14,12,0.5,1;b_g05_abend:3050,3160,1.7,335,2,19,0.5,1;b_g06_auge:2640,2850,1.7,42,2,12,0.5,1;b_g06_luft:2640,2850,90,42,14,12,0.5,1;b_g07_auge:3380,1390,1.7,109,2,12,0.5,1",
   "iz03|3600|reichblick|-nexusUltra -nexusVierK -nexusKarte insel -nexusBlick b_g07_luft:3380,1390,90,109,14,12,0.5,1;b_g08_auge:880,3130,1.7,176,2,12,0.5,1;b_g08_luft:880,3130,90,176,14,12,0.5,1;b_g08_abend:880,3130,1.7,176,2,19,0.5,1;b_g09_auge:440,3330,1.7,243,2,12,0.5,1;b_g09_luft:440,3330,90,243,14,12,0.5,1",
   "iz04|3600|reichblick|-nexusUltra -nexusVierK -nexusKarte insel -nexusBlick b_g10_auge:1320,2830,1.7,310,2,12,0.5,1;b_g10_luft:1320,2830,90,310,14,12,0.5,1;b_g11_auge:760,2660,1.7,17,2,12,0.5,1;b_g11_luft:760,2660,90,17,14,12,0.5,1;b_g12_auge:1960,3440,1.7,84,2,12,0.5,1;b_g12_luft:1960,3440,90,84,14,12,0.5,1",
-  "iz05|3600|reichblick|-nexusUltra -nexusVierK -nexusKarte insel -nexusBlick b_g13_auge:2230,3340,1.7,151,2,12,0.5,1;b_g13_luft:2230,3340,90,151,14,12,0.5,1;b_g14_auge:550,1600,1.7,218,2,12,0.5,1;b_g14_luft:550,1600,90,218,14,12,0.5,1;b_g14_abend:550,1600,1.7,218,2,19,0.5,1;b_g15_auge:580,2130,1.7,285,2,12,0.5,1",
+  "iz05|3600|reichblick|-nexusUltra -nexusVierK -nexusKarte insel -nexusBlick b_g13_auge:2230,3340,1.7,151,2,12,0.5,1;b_g13_luft:2230,3340,90,151,14,12,0.5,1;b_g14_vorab:550,1600,1.7,218,2,12,0.5,1;b_g14_auge:550,1600,1.7,218,2,12,0.5,1;b_g14_luft:550,1600,90,218,14,12,0.5,1;b_g14_abend:550,1600,1.7,218,2,19,0.5,1;b_g15_auge:580,2130,1.7,285,2,12,0.5,1",
   "iz06|3600|reichblick|-nexusUltra -nexusVierK -nexusKarte insel -nexusBlick b_g15_luft:580,2130,90,285,14,12,0.5,1;b_g16_auge:3520,620,1.7,352,2,12,0.5,1;b_g16_luft:3520,620,90,352,14,12,0.5,1;b_g17_auge:3120,360,1.7,59,2,12,0.5,1;b_g17_luft:3120,360,90,59,14,12,0.5,1;b_g18_auge:2850,690,1.7,126,2,12,0.5,1",
   "iz07|3600|reichblick|-nexusUltra -nexusVierK -nexusKarte insel -nexusBlick b_g18_luft:2850,690,90,126,14,12,0.5,1;b_g19_auge:2110,520,1.7,193,2,12,0.5,1;b_g19_luft:2110,520,90,193,14,12,0.5,1;b_g20_auge:3560,2300,1.7,260,2,12,0.5,1;b_g20_luft:3560,2300,90,260,14,12,0.5,1;b_g20_abend:3560,2300,1.7,260,2,19,0.5,1",
   "iz08|3600|reichblick|-nexusUltra -nexusVierK -nexusKarte insel -nexusBlick b_g21_auge:3440,1880,1.7,327,2,12,0.5,1;b_g21_luft:3440,1880,90,327,14,12,0.5,1;b_g22_auge:1270,2170,1.7,34,2,12,0.5,1;b_g22_luft:1270,2170,90,34,14,12,0.5,1;b_g23_auge:1610,2340,1.7,101,2,12,0.5,1;b_g23_luft:1610,2340,90,101,14,12,0.5,1",
@@ -178,7 +178,6 @@
   "iz20|3600|reichblick|-nexusUltra -nexusVierK -nexusKarte insel -nexusBlick b_g55_auge:838,-295,1.7,85,2,12,0.5,1;b_g55_luft:838,-295,90,85,14,12,0.5,1",
   "oz1|3600|reichblick|-nexusKarte insel -nexusUltra -nexusVierK -nexusBilder 12 -nexusTakt 80 -nexusBlick b_schiff:890,4185,10,135,5,11;b_schiff_oben:920,4190,16,190,30,11|1280",
   "oz2|3600|reichblick|-nexusKarte insel -nexusUltra -nexusVierK -nexusBilder 12 -nexusTakt 80 -nexusBlick b_traeger:-137,2829,11,188,0,11;b_traeger_insel:-128,2757,28,355,5,11|1280",
-  "oz3|3600|reichblick|-nexusKarte insel -nexusUltra -nexusVierK -nexusBilder 12 -nexusTakt 80 -nexusBlick b_stele:2225,2010,6,57,-10,11;b_stele_fern:1500,1400,60,50,0,11|1280",
   "ozi|3000|ozean|-nexusKarte insel",
   "wst1|3600|reichblick|-nexusKarte insel -nexusUltra -nexusVierK -nexusHalmeEilig -nexusBlick b_sandsturm:5291,562,2.4,120,-2,13,0.5,9;b_hitze:5291,562,2.4,120,-2,14,0.5,10|1280",
   "wst2|3600|reichblick|-nexusKarte insel -nexusUltra -nexusVierK -nexusHalmeEilig -nexusBlick b_sandsturm_luft:5166,584,40,105,4,16,0.5,9;b_canyon:5222,-979,2.4,330,-3,10.5,0.5,1|1280",
@@ -187,6 +186,21 @@
   "gr1|3600|reichblick|-nexusKarte insel -nexusUltra -nexusVierK -nexusHalmeEilig -nexusBlick b_heide:628,5069,2.4,150,-2,16,0.5,1;b_heide2:5361,4242,2.4,120,2,10.5,0.5,1|1280",
   "gr2|3600|reichblick|-nexusKarte insel -nexusUltra -nexusVierK -nexusHalmeEilig -nexusBlick b_herbst:4232,4157,2.4,345,-2,10.5,2.5,1;b_ikirsch:747,1619,2.2,45,3,10.5,0.2,1|1280",
   "fi_2_sichel|4200|lichtarten|-nexusUltra -nexusFabel finster -nexusPhasen 2_sichel",
-  "fi_4_total|4200|lichtarten|-nexusUltra -nexusFabel finster -nexusPhasen 4_total"
+  "fi_4_total|4200|lichtarten|-nexusUltra -nexusFabel finster -nexusPhasen 4_total",
+  "oz3|3600|reichblick|-nexusKarte insel -nexusUltra -nexusVierK -nexusBilder 12 -nexusTakt 80 -nexusBlick b_flut0:2400,1690,60,72,-6,11,0.5,1;b_flut0_fern:1500,1420,70,73,-2,11,0.5,1|1280",
+  "oz4|3600|reichblick|-nexusKarte insel -nexusUltra -nexusVierK -nexusBilder 12 -nexusTakt 80 -nexusBlick b_flut1:372,5372,60,45,-10,11,0.5,1;b_flut1_abend:372,5372,60,45,-10,18.5,0.5,1|1280",
+  "oz5|3600|reichblick|-nexusKarte insel -nexusUltra -nexusVierK -nexusBilder 12 -nexusTakt 80 -nexusBlick b_flut2:5098,144,60,135,-10,11,0.5,1;b_flut2_nacht:5098,144,60,135,-10,23,0.5,1|1280",
+  "mo1|3600|reichblick|-nexusKarte insel -nexusUltra -nexusVierK -nexusBilder 12 -nexusTakt 80 -nexusBlick b_tuempel1:1243,2229,1.7,45,10,10.5,0.5,1;b_tuempel2:1316,2136,1.7,45,10,16.5,0.5,1|1280",
+  "probe_insel|4200|probe|-nexusKarte insel -nexusUltra",
+  "probe_reich|4200|probe|-nexusKarte reich -nexusUltra",
+  "probe_schnell|4200|probe|-nexusKarte insel -nexusSchnell",
+  "reise|4200|weltreise|-nexusKarte insel -nexusSchnell",
+  "st_stele0|3600|reichblick|-nexusKarte insel -nexusUltra -nexusVierK -nexusHalmeEilig -nexusBilder 12 -nexusTakt 80 -nexusBlick b_stele0_nah:2670,1730,6,45,-8,11,0.5,1;b_stele0_fern:2240,1300,60,45,0,11,0.5,1;b_stele0_drin:2728,1788,2,45,-20,11,0.5,1;b_stele0_saeule:2710,1770,2,45,-45,11,0.5,1|1280",
+  "st_stele1|3600|reichblick|-nexusKarte insel -nexusUltra -nexusVierK -nexusHalmeEilig -nexusBilder 12 -nexusTakt 80 -nexusBlick b_stele1_nah:532,5532,6,45,-8,11,0.5,1;b_stele1_fern:102,5102,60,45,0,11,0.5,1;b_stele1_drin:590,5590,2,45,-20,11,0.5,1;b_stele1_saeule:572,5572,2,45,-45,11,0.5,1|1280",
+  "st_stele2|3600|reichblick|-nexusKarte insel -nexusUltra -nexusVierK -nexusHalmeEilig -nexusBilder 12 -nexusTakt 80 -nexusBlick b_stele2_nah:5258,-156,6,45,-8,11,0.5,1;b_stele2_fern:4828,-586,60,45,0,11,0.5,1;b_stele2_drin:5316,-98,2,45,-20,11,0.5,1;b_stele2_saeule:5298,-116,2,45,-45,11,0.5,1|1280",
+  "ab_0|3600|reichblick|-nexusKarte insel -nexusUltra -nexusVierK -nexusHalmeEilig -nexusBlick b_g01_186:700,620,1.7,67,2,18.6,0.5,1;b_g01_225:700,620,1.7,67,2,22.5,0.5,1|1280",
+  "ab_1|3600|reichblick|-nexusKarte insel -nexusUltra -nexusVierK -nexusHalmeEilig -nexusBlick b_g33_186:2250,5000,1.7,51,2,18.6,0.5,1;b_g33_65:2250,5000,1.7,51,2,6.5,0.5,1|1280",
+  "ab_2|3600|reichblick|-nexusKarte insel -nexusUltra -nexusVierK -nexusHalmeEilig -nexusBlick b_g39_186:4961,2585,1.7,345,2,18.6,0.5,1;b_g39_225:4961,2585,1.7,345,2,22.5,0.5,1|1280",
+  "ab_3|3600|reichblick|-nexusKarte insel -nexusUltra -nexusVierK -nexusHalmeEilig -nexusBlick b_g11_186:760,2660,1.7,17,2,18.6,0.5,1;b_g11_65:760,2660,1.7,17,2,6.5,0.5,1|1280"
  ]
 }
