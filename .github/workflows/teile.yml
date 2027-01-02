@@ -1,0 +1,19 @@
+name: Teil-Updates 0.7.21
+on: { push: { branches: [pruefung-spiel] } }
+permissions: { contents: write }
+jobs:
+  teil:
+    runs-on: ubuntu-latest
+    strategy: { fail-fast: false, matrix: { alt: ["0.7.20","0.7.19","0.7.18","0.7.16","0.7.15","0.7.11","0.7.10","0.7.9","0.7.8","0.7.7","0.7.6","0.7.3","0.7.1","0.6.9","0.6.8","0.6.7","0.6.6","0.6.4","0.6.1"] } }
+    env: { GH_TOKEN: "${{ secrets.GITHUB_TOKEN }}", GH_REPO: "${{ github.repository }}", V: "0.7.21", A: "${{ matrix.alt }}" }
+    steps:
+      - run: |
+          set -euo pipefail
+          hol() { mkdir t "$2"; gh release download "unity-v$1" --pattern '*.zip.0*' --dir t; cat t/*.zip.0* > b.zip; rm -r t; unzip -q b.zip -d "$2"; rm b.zip; }
+          hol "$V" neu; hol "$A" alt; df -h . | tail -1
+          mkdir -p w/app w/scripts
+          curl -fsS --retry 3 -o w/app/teilupdate.js "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/main/app/teilupdate.js"
+          curl -fsS --retry 3 -o w/scripts/teilupdate-bauen.mjs "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/main/scripts/teilupdate-bauen.mjs"
+          T="Drachenflug-Unity-$V-von-$A.teil"; node w/scripts/teilupdate-bauen.mjs alt neu "$T" "$A" "$V" probe; ls -la "$T"; cat "$T.json"
+          [ "$(stat -c %s "$T")" -lt 1900000000 ] || exit 0
+          for n in 1 2 3 4; do gh release upload "unity-v$V" "$T" "$T.json" --clobber && exit 0; sleep 20; done; exit 1
