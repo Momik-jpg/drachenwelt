@@ -1,5 +1,5 @@
 // Drachenflug als Windows-App: Startseite, lädt und startet das Unity-Spiel, automatische Updates der App über GitHub Releases.
-const { app, BrowserWindow, protocol, net, ipcMain, Menu, shell } = require('electron');
+const { app, BrowserWindow, protocol, net, ipcMain, Menu, screen, shell } = require('electron');
 const path = require('node:path');
 const { pathToFileURL } = require('node:url');
 const log = require('electron-log/main');
@@ -27,11 +27,15 @@ function sende(stand) {
 }
 
 function fensterOeffnen() {
+  // Zwei Drittel des Bildschirms: auf kleinen Laptops (1366 x 768 bei 125 %) war das feste Fenster breiter als der Platz, auf 4K winzig
+  const platz = screen.getPrimaryDisplay().workAreaSize;
+  const breit = Math.round(Math.min(platz.width * 0.92, Math.max(Math.min(platz.width * 0.67, platz.height * 1.2), 1280), (platz.height * 0.92 - 40) * 16 / 9));
   fenster = new BrowserWindow({
-    width: 1280,
-    height: 720,
-    minWidth: 960,
-    minHeight: 540,
+    width: breit,
+    height: Math.round(breit * 9 / 16),
+    useContentSize: true,
+    minWidth: Math.min(960, breit),
+    minHeight: Math.min(540, Math.round(breit * 9 / 16)),
     backgroundColor: '#0b0d10',
     title: 'Drachenflug',
     icon: path.join(__dirname, '..', 'build', 'icon.png'),
@@ -43,6 +47,10 @@ function fensterOeffnen() {
       sandbox: true,
     },
   });
+  // Schrift und Knöpfe wachsen mit dem Fenster mit
+  const passen = () => { if (fenster.isDestroyed()) return; const [b, h] = fenster.getContentSize(); fenster.webContents.setZoomFactor(Math.min(3, Math.max(0.75, Math.min(b / 1280, h / 720)))); };
+  fenster.on('resize', passen);
+  fenster.webContents.on('did-finish-load', passen);
   fenster.once('ready-to-show', () => { fenster.show(); });
   fenster.webContents.on('before-input-event', (e, ein) => {
     if (ein.type !== 'keyDown') return;
